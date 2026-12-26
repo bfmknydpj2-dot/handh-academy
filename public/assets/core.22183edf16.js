@@ -12,29 +12,29 @@ window.addEventListener("pageshow",function(e){if(e.persisted){$("mn").hidden=tr
 /* Chat. The conversation is kept for this visit, so it survives moving between pages. */
 (function(){
 var ab=$("ab"),ap=$("ap"),am=$("am"),ai=$("ai"),log=[];
-$("as").textContent="Quick answers about our courses.";
+$("as").textContent="Automatic replies, not a person";
 function add(c,t){var r=document.createElement("div");r.className="r "+c;if(c==="b"){var a=document.createElement("span");a.className="av";a.textContent="H";r.appendChild(a)}var d=document.createElement("div");d.className="m "+c;d.textContent=t;r.appendChild(d);am.appendChild(r);am.scrollTop=am.scrollHeight}
 function save(open){try{sessionStorage.setItem("hh_chat",JSON.stringify({open:open,log:log.slice(-30)}))}catch(e){}}
 function say(c,t){log.push([c,t]);add(c,t)}
 function kb(q){q=q.toLowerCase();
-if(/price|cost|fee|how much|pay|£/.test(q))return "B1 English is £199 (20 live classes), B2 English for ILR is £250 (20 live classes), and the Life in the UK Test course is £149 (10 live classes). After you enrol we email payment details. See the Prices page for more.";
-if(/b2|ilr|2027|march|settle/.test(q))return "From 26 March 2027, many settlement routes need B2 speaking and listening, subject to route-specific rules and exemptions. Our B2 English for ILR course has 20 live classes and covers B2 SELT preparation. Please check gov.uk for your own route, or take our free B2 level test to see where you stand.";
-if(/b1|citizen/.test(q))return "Our B1 English course (20 live classes) suits ILR applications made before 26 March 2027, visa extensions and British citizenship. It covers everyday speaking, listening and mock exam interviews.";
-if(/life in the uk|handbook|mock|history/.test(q))return "Our Life in the UK Test course has 10 live classes covering all 5 handbook chapters, memory techniques and 24-question timed mock tests. You book the official test separately with the UK government.";
-if(/which|choose|level|need|start|begin|how do i/.test(q))return "The best start is the free level test: 10 questions, a fresh set each time, instant result. Open the Free level test page, pick B1, B2 or Life in the UK, and then you can enrol if it suits you.";
+if(/price|cost|fee|how much|pay|£/.test(q))return "B1 English is £199 (20 live classes), B2 English for ILR is £250 (20 live classes), and the Life in the UK Test course is £149 (10 live classes). You do not pay on the website. We email payment details after you enrol.";
+if(/b2|ilr|2027|march|settle/.test(q))return "Many people who apply to settle from 26 March 2027 will need B2 speaking and listening. Some routes stay at B1, so check GOV.UK for yours. Our B2 course is 20 live classes. The free B2 test will show you where you stand.";
+if(/b1|citizen/.test(q))return "B1 is for British citizenship and for most ILR applications made before 26 March 2027. Our course is 20 live classes of speaking, listening and mock interviews. Check GOV.UK for your own route.";
+if(/life in the uk|handbook|mock|history/.test(q))return "Our Life in the UK course is 10 live classes. We cover all 5 handbook chapters and do timed mock tests. You book the official test yourself on GOV.UK.";
+if(/which|choose|level|need|start|begin|how do i/.test(q))return "Start with the free level test. It is 10 questions and you see your result straight away. If you are not sure which course you need, try the course finder on the Study tools page.";
 if(/test|quiz/.test(q))return "Each course has a free 10-question test with an instant result. Find it on the Free level test page.";
 if(/zoom|teams|online|platform|class|group|tutor|teacher/.test(q))return "Classes are live on Zoom or Microsoft Teams with a live tutor, in small groups. You receive the link by email.";
 if(/miss|cancel|resched|late/.test(q))return "Tell us at least 24 hours before and we will arrange another time.";
 if(/contact|email|phone|whatsapp|talk/.test(q))return "You can email info@handhacademy.com and we will reply as soon as we can.";
-return "I am not sure about that. You can ask about our courses, prices, the free level test or class times, or email info@handhacademy.com.";}
+return "Sorry, I do not have an answer for that one. Email info@handhacademy.com and a person will reply.";}
 function ask(q){q=q.trim();if(!q)return;say("u",q);say("b",kb(q));save(true)}
-function greet(){if(!log.length)say("b","Hello! Ask me about our courses, prices or the free level test.")}
+function greet(){if(!log.length)say("b","Hi! These are automatic answers about our courses, prices and the free test. For anything else, email us and a person will reply.")}
 ab.onclick=function(){ap.hidden=!ap.hidden;if(!ap.hidden){greet();am.scrollTop=am.scrollHeight;ai.focus()}save(!ap.hidden)};
 $("ax").onclick=function(){ap.hidden=true;save(false);ab.focus()};
 $("af").onsubmit=function(e){e.preventDefault();var v=ai.value;ai.value="";ask(v)};
 document.querySelectorAll(".c2").forEach(function(c){c.onclick=function(){ask(c.textContent)}});
 try{var s=JSON.parse(sessionStorage.getItem("hh_chat")||"null");if(s&&Array.isArray(s.log)){log=s.log;log.forEach(function(m){add(m[0]==="u"?"u":"b",String(m[1]))});if(s.open&&matchMedia("(min-width:900px)").matches){ap.hidden=false;am.scrollTop=am.scrollHeight}}}catch(e){}
-function chk(){var a=ab.getBoundingClientRect(),y=a.top+a.height/2,x=a.left+a.width/2,on=false;document.querySelectorAll(".band,.note,.tband").forEach(function(b){var r=b.getBoundingClientRect();if(y>=r.top&&y<=r.bottom&&x>=r.left&&x<=r.right)on=true});ab.classList.toggle("inv",on)}
+function chk(){var a=ab.getBoundingClientRect(),y=a.top+a.height/2,x=a.left+a.width/2,on=false;document.querySelectorAll(".band,.note,.tband,.fin").forEach(function(b){var r=b.getBoundingClientRect();if(y>=r.top&&y<=r.bottom&&x>=r.left&&x<=r.right)on=true});ab.classList.toggle("inv",on)}
 window.addEventListener("scroll",chk,{passive:true});window.addEventListener("resize",chk);chk();
 })();
 

@@ -258,3 +258,39 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#1B4332}
 
 /* Course pictures on phones: show the whole subject, never a cut-off detail */
 @media(max-width:899px){#pg-b2-english-ilr .chead img{height:auto;aspect-ratio:9/4}#pg-b1-english .chead img{height:auto;aspect-ratio:9/4;object-position:50% 100%}}
+
+/* One-colour headline, printed like the posters */
+.scene h1.big{color:var(--g);text-wrap:balance}
+.bs a+a{margin-left:20px}
+/* Page heading with a picture beside it (FAQ, Contact) */
+.phead{display:grid;gap:32px}.spot{display:block;width:min(56vw,230px);height:auto;margin:0 auto}
+@media(min-width:900px){.phead{grid-template-columns:1fr 300px;gap:72px;align-items:start}.phead .spot{width:300px;position:sticky;top:32px}}
+.phead .qs{margin-top:32px}
+.mail{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.55rem,4.4vw,2.5rem);line-height:1.2;margin:28px 0 14px}.mail a{color:var(--g);text-underline-offset:6px;text-decoration-thickness:1px}
+.small{font-size:.95rem;color:var(--muted);max-width:44em}
+/* Prices: travel tickets with a tear-off stub */
+.tickets{display:grid;gap:22px;margin:36px 0 28px}
+.tk{position:relative;display:grid;grid-template-columns:92px 1fr;background:#F3EAD3;border-radius:6px}
+.tk img{width:92px;height:100%;min-height:132px;object-fit:cover;object-position:50% 100%;border-radius:6px 0 0 0}
+.tkm{padding:20px 18px}.tkm h2{font-size:1.5rem;margin:0 0 6px}.tkm h2 a{color:var(--g);text-decoration:none}.tkm p{margin:0 0 8px}
+.tks{position:relative;grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-top:2px dashed #B08D57}
+.tks .price{font-size:2.4rem;line-height:1;color:var(--g);margin:0}
+.tks::before,.tks::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:var(--bg);top:-11px;left:-10px}.tks::after{left:auto;right:-10px}
+@media(min-width:760px){.tk{grid-template-columns:150px 1fr 250px}.tk img{width:150px;height:176px;border-radius:6px 0 0 6px}.tkm{padding:32px 36px;align-self:center}.tkm h2{font-size:2rem}
+.tks{grid-column:auto;flex-direction:column;justify-content:center;border-top:0;border-left:2px dashed #B08D57}.tks .price{font-size:3.2rem}.tks::before{left:-11px;top:-10px}.tks::after{left:-11px;right:auto;top:auto;bottom:-10px}}
+/* Study tools */
+.tools{margin-top:28px}.tl.cp{grid-template-columns:84px 1fr auto!important;gap:6px 28px}.tl img{width:84px;height:84px}.tl h2{font-size:clamp(1.3rem,3vw,1.7rem);margin:0 0 4px}.tl h2 a{color:var(--g);text-decoration:none}
+@media(max-width:699px){.tl.cp{grid-template-columns:60px 1fr!important;gap:4px 18px}.tl img{width:60px;height:60px;align-self:start}.tl .go{grid-column:2}}
+/* Every page ends at the river */
+footer{border:0;padding:0;margin-top:88px;color:#D5E1D7;overflow:hidden}
+.strip{display:block;position:relative;left:50%;transform:translateX(-50%);width:100vw;min-width:1100px;height:auto}
+.fin{background:var(--g);margin-top:-1px;padding:44px 0 96px}.fin p{margin:0 0 10px;max-width:20em}.fin .fn{font-family:"Newsreader",Georgia,serif;font-size:1.6rem;color:#F9F8F6}
+.fin a{color:#F9F8F6;text-decoration:none}.fin a:hover,.fin p a{text-decoration:underline;text-underline-offset:4px}
+.fin h2{font-size:1.15rem;color:#F9F8F6;margin:0 0 10px}.fin ul{list-style:none;margin:0;padding:0}.fin li{margin:0}.fin li a{display:block;padding:5px 0}
+.fin .w{display:grid;grid-template-columns:1fr 1fr;gap:30px 24px}.fin .w>div:first-child{grid-column:1/-1}
+@media(min-width:900px){.fin .w{grid-template-columns:1.7fr 1fr 1fr 1fr}.fin .w>div:first-child{grid-column:auto}.fin{padding-bottom:44px}}
+.fin .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:36px;color:#A9C4B2}.fin .fl a{color:#D5E1D7}
+#ap .an a{color:inherit}
+.pt{align-content:start}.tcard{align-content:start}
+.tcard::before,.tcard .tfig::before,.tcard .tnm::before,.tcard .tnm h3::before{content:none!important}
+.go::after{content:none!important}.cp .go{text-decoration:underline!important;text-underline-offset:4px}

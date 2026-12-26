@@ -152,10 +152,35 @@ const posters = {
     s += R(0, 660, 600, 24, '#8FAE9B') + R(0, 684, 600, 76, C.ink) + rep(6, (i) => R(i * 112 - 20, 730, 60, 5, C.gold));
     return frame(C.g, s + T(80, 712, 1.62, bus()) + T(505, 684, 1.7, lamp(C.ink, C.sun))); }
 };
+const svg = (w, h, b, k = 1) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w * k}" height="${h * k}">${b}</svg>`;
+// The end of every page: the skyline again, running into the green footer
+function strip() {
+  const W = 1600, H = 190, y = 172; let s = '', x = -10, i = 0; const hs = [34, 22, 44, 28, 50, 24, 38, 30];
+  while (x < W) { const w = 40 + (i * 37) % 48, h = hs[i % 8]; s += R(x, y - h, w + 1, h, i % 2 ? '#DDE7DF' : '#D2DFD5') + (i % 3 ? R(x + w * .6, y - h - 10, 6, 11, '#D2DFD5') : P(`M${x} ${y - h}L${x + w / 2} ${y - h - 14}L${x + w} ${y - h}Z`, '#DDE7DF')); x += w; i++; }
+  s += T(250, y, .46, towerBridge(far)) + T(560, y, .6, dome(far)) + T(1010, y, .52, palace(210, far)) + T(1140, y, .235, clockTower({ ...far, line: '#9DB8A6', deep: '#7B9D88', face: C.cream })) + T(1450, y, .46, towerBridge(far));
+  s += T(760, y - 1, .42, bus()) + T(735, y, .5, lamp(C.g, C.sun)) + T(870, y, .5, lamp(C.g, C.sun));
+  return svg(W, H, s + R(0, y, W, H - y, C.g) + rep(16, (j) => ripple((j * 173) % W, y + 5 + (j * 5) % 10, 26 + (j * 29) % 50, C.mid)));
+}
+const spots = {
+  phonebox: () => svg(300, 440, `<circle cx="150" cy="210" r="146" fill="${C.sun}"/>` + cloud(6, 130, 80, C.cream) + cloud(214, 250, 80, C.cream) +
+    R(62, 414, 176, 14, C.g) + R(72, 402, 156, 13, C.redD) + R(78, 82, 144, 322, C.red) + R(192, 82, 30, 322, C.redD) + P('M70 82V62Q150 26 230 62V82Z', C.red) + P('M192 82V48Q214 52 230 62V82Z', C.redD) + R(66, 78, 168, 8, C.redD) +
+    R(92, 94, 116, 24, C.cream) + `<text x="150" y="112" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="15.5" letter-spacing="1.5" fill="${C.ink}">TELEPHONE</text>` +
+    R(92, 128, 116, 226, C.g) + rep(8, (i) => R(92, 128 + i * 28.2, 116, 4.5, C.red)) + [92, 110, 185.5, 203].map((x) => R(x, 128, 4.8, 226, C.red)).join('') + rep(7, (i) => P(`M116 ${134 + i * 28.2}H140L122 ${156 + i * 28.2}H116Z`, C.soft, 'opacity=".55"')) + R(92, 362, 116, 30, C.redD) + R(196, 250, 6, 26, C.gold), 2),
+  postbox: () => svg(300, 440, `<circle cx="150" cy="210" r="146" fill="${C.sun}"/>` + cloud(4, 110, 84, C.cream) + cloud(220, 290, 76, C.cream) +
+    R(72, 392, 156, 34, C.ink) + R(84, 112, 132, 282, C.red) + R(176, 112, 40, 282, C.redD) + R(84, 112, 12, 282, '#BF5F52') + P('M72 112V96Q72 82 88 80Q96 50 150 48Q204 50 212 80Q228 82 228 96V112Z', C.red) + P('M176 112V52Q206 58 212 80Q228 82 228 96V112Z', C.redD) + R(68, 106, 164, 10, C.redD) + R(78, 376, 144, 18, C.redD) +
+    R(108, 140, 84, 16, C.ink) + R(102, 134, 96, 6, C.redD) + R(116, 176, 62, 74, C.cream) + rep(5, (i) => R(124, 188 + i * 12, i % 2 ? 34 : 46, 4, C.soft)) + L('M106 262H190V362H106Z', C.redD, 3.5) + `<circle cx="182" cy="312" r="4.5" fill="${C.gold}"/>` +
+    `<g transform="rotate(-9 158 134)">${R(126, 98, 66, 44, C.cream)}${L('M126 98L159 122L192 98', C.gold, 3)}</g>` + R(102, 141, 96, 15, C.ink) + R(102, 156, 96, 5, C.redD), 2),
+  finder: () => icon(R(76, 34, 8, 104, C.g) + P('M58 44H122L136 57L122 70H58Z', C.red) + P('M102 78H42L28 91L42 104H102Z', C.mid) + R(70, 57, 38, 4, C.cream) + R(52, 89, 38, 4, C.cream) + `<circle cx="80" cy="32" r="6" fill="${C.brass}"/>`),
+  planner: () => icon(clock(80, 82, 46, C.brass, C.cream, C.g)),
+  mock: () => icon(`<g transform="rotate(-5 80 80)">${R(46, 34, 66, 92, C.cream)}${rep(4, (i) => L(`M54 ${50 + i * 19}l5 5l9 -10`, C.red, 3.4) + R(74, 48 + i * 19, i % 2 ? 22 : 30, 4, C.soft))}</g><g transform="rotate(38 116 96)">${R(111, 52, 11, 66, C.brass)}${R(111, 46, 11, 8, C.red)}${P('M111 118L116.500 133L122 118Z', C.ink)}</g>`),
+  cards: () => icon(`<g transform="rotate(-13 70 86)">${R(36, 50, 60, 78, C.mid)}${R(42, 56, 48, 66, C.soft)}</g><g transform="rotate(9 96 84)">${R(66, 40, 60, 80, C.cream)}${T(66, 104, .235, bus())}${R(76, 56, 40, 4, C.soft)}${R(76, 65, 26, 4, C.soft)}</g>`),
+  level: () => icon(P('M30 128V108H54V88H78V68H102V48H128V128Z', C.g) + P('M30 108H54V113H30ZM54 88H78V93H54ZM78 68H102V73H78ZM102 48H128V53H102Z', C.gold) + R(113, 16, 3.5, 33, C.ink) + P('M116 17H138L132 25L138 33H116Z', C.red))
+};
+const icon = (b) => svg(160, 160, `<circle cx="80" cy="80" r="76" fill="${C.pale}"/>` + b, 1.5);
 (async () => {
   const out = path.join(__dirname, 'png'); fs.mkdirSync(out, { recursive: true });
-  const art = { 'skyline': skyline(1600, 760), 'skyline-phone': skylineTall(), 'wide-b2': posters.b2wide(), 'poster-library': posters.library(), 'poster-b2': posters.b2(), 'poster-uk': posters.uk() };
+  const art = { 'strip': strip(), ...Object.fromEntries(Object.entries(spots).map(([k, f]) => ['spot-' + k, f()])), 'skyline': skyline(1600, 760), 'skyline-phone': skylineTall(), 'wide-b2': posters.b2wide(), 'poster-library': posters.library(), 'poster-b2': posters.b2(), 'poster-uk': posters.uk() };
   const b = await chromium.launch(), p = await b.newPage({ deviceScaleFactor: 2 });
-  for (const [n, svg] of Object.entries(art)) { const [, w, h] = svg.match(/width="(\d+)" height="(\d+)"/); await p.setViewportSize({ width: +w, height: +h }); await p.setContent('<style>*{margin:0}svg{display:block}</style>' + svg); await p.screenshot({ path: `${out}/${n}.png`, omitBackground: true }); }
+  for (const [n, svg] of Object.entries(art)) { const [, w, h] = svg.match(/width="(\d+)" height="(\d+)"/); await p.setViewportSize({ width: +w, height: +h }); await p.setContent('<style>' + (process.env.FONTS ? fs.readFileSync(process.env.FONTS, 'utf8') : '') + '</style><style>*{margin:0}svg{display:block}</style>' + svg); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: `${out}/${n}.png`, omitBackground: true }); }
   await b.close();
 })();

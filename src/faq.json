@@ -7,7 +7,7 @@
    "name": "Which course should I choose?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Compare the course content and learning goals, or email us with questions. The free tests are short written practice checks only; they do not establish an official CEFR level or assess speaking and listening."
+    "text": "It depends on what you are applying for, and when. Try the course finder, which takes four questions, or email us and tell us your situation."
    }
   },
   {
@@ -15,7 +15,7 @@
    "name": "Is B2 English required for ILR?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "For a number of settlement routes, the Immigration Rules change on 26 March 2027 from B1 to B2 speaking and listening, unless an exemption applies. The exact requirement depends on your route and circumstances. Check the current Immigration Rules and official GOV.UK guidance before making an application."
+    "text": "For many settlement routes, yes, if you apply on or after 26 March 2027. The rules move from B1 to B2 for speaking and listening. Some routes stay at B1 and some people are exempt, so check GOV.UK for your own route before you apply."
    }
   },
   {
@@ -23,15 +23,15 @@
    "name": "How do I pay?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "After you enrol we confirm by email and send payment details."
+    "text": "You do not pay on this website. After you enrol, we email you to confirm your place and send payment details."
    }
   },
   {
    "@type": "Question",
-   "name": "Which platform do you use?",
+   "name": "Do you teach on Zoom or Teams?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Classes run live on Zoom or Microsoft Teams. You receive the link by email."
+    "text": "Both. We email you the link before your class."
    }
   },
   {
@@ -47,23 +47,23 @@
    "name": "Is the Life in the UK course the official test?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. H&H Academy provides preparation only. The official test is booked separately through the official booking service."
+    "text": "No. We help you prepare. You book the official test yourself on GOV.UK."
    }
   },
   {
    "@type": "Question",
-   "name": "Is H&H Academy a SELT test centre?",
+   "name": "Can I take my English test with you?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. H&H Academy is an independent preparation provider, not an official SELT examination centre. Any required official test must be booked with an approved test provider."
+    "text": "No. We are not a test centre. You book your English test with an approved provider, and we help you get ready for it."
    }
   },
   {
    "@type": "Question",
-   "name": "Does the free test confirm my CEFR level?",
+   "name": "Does the free test confirm my English level?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. It is a short written practice quiz. It does not assess speaking or listening and cannot confirm an official CEFR level or guarantee a test result."
+    "text": "No. It is ten written questions, so it cannot check your speaking or listening. It gives you a rough idea and shows which topics to work on. It is not an official CEFR level."
    }
   }
  ]
