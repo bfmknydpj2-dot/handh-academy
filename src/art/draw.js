@@ -1,0 +1,126 @@
+// Draws the retro London artwork. Run: node src/art/draw.js  (writes src/images/art/*.webp via draw.py)
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+const C = { ink: '#12301F', g: '#1B4332', mid: '#3F6B55', soft: '#7FA28D', sage: '#A9C4B2', pale: '#D5E1D7', cream: '#F9F8F6', paper: '#F1E8D2', brass: '#B08D57', gold: '#D9BE8C', sun: '#EBD9B0', red: '#A5463A', redD: '#7F3229' };
+const R = (x, y, w, h, f, o = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const P = (d, f, o = '') => `<path d="${d}" fill="${f}" ${o}/>`;
+const L = (d, s, w, o = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" ${o}/>`;
+const T = (x, y, s, b) => `<g transform="translate(${x} ${y}) scale(${s})">${b}</g>`;
+const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+const lancet = (x, y, w, h, f) => P(`M${x} ${y + h}V${y + w * .7}Q${x} ${y + w * .2} ${x + w / 2} ${y}Q${x + w} ${y + w * .2} ${x + w} ${y + w * .7}V${y + h}Z`, f);
+const spire = (x, y, w, h, f) => P(`M${x - w / 2} ${y}L${x} ${y - h}L${x + w / 2} ${y}Z`, f);
+
+function clock(x, y, r, rim, face, ink) {
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${rim}"/><circle cx="${x}" cy="${y}" r="${r * .86}" fill="${face}"/>` +
+    rep(12, (i) => { const a = i * Math.PI / 6, s = Math.sin(a), c = -Math.cos(a), k = i % 3 ? .7 : .62; return L(`M${x + s * r * k} ${y + c * r * k}L${x + s * r * .79} ${y + c * r * .79}`, ink, r * .055); }) +
+    L(`M${x} ${y}L${x - r * .34} ${y - r * .3}M${x} ${y}L${x + r * .3} ${y - r * .55}`, ink, r * .085, 'stroke-linecap="round"') + `<circle cx="${x}" cy="${y}" r="${r * .08}" fill="${ink}"/>`;
+}
+// Clock tower, origin at base centre, 620 tall
+function clockTower(k) {
+  const { lit, body, dark, line, roof, roofD, gold, face } = k; let s = '';
+  s += R(-40, -400, 80, 400, body) + R(-40, -400, 14, 400, lit) + R(14, -400, 26, 400, dark);
+  s += rep(5, (i) => R(-34 + i * 15, -385, 5, 370, i > 2 ? k.deep : line));
+  s += rep(6, (i) => R(-42, -62 - i * 62, 84, 5, i % 2 ? dark : lit));
+  s += R(-46, -418, 92, 20, lit) + R(14, -418, 32, 20, dark);
+  s += R(-48, -506, 96, 90, body) + R(-48, -506, 10, 90, lit) + R(24, -506, 24, 90, dark);
+  s += clock(0, -461, 38, gold, face, k.ink);
+  s += R(-52, -514, 104, 10, lit) + R(16, -514, 36, 10, dark);
+  s += [-46, 46].map((x) => R(x - 4, -536, 8, 24, x < 0 ? lit : dark) + spire(x, -536, 10, 22, gold)).join('');
+  s += R(-40, -548, 80, 36, body) + R(14, -548, 26, 36, dark) + rep(6, (i) => lancet(-35 + i * 12.2, -543, 7.5, 28, k.ink));
+  s += P('M-46 -548L-27 -590H27L46 -548Z', roof) + P('M8 -548L6 -590H27L46 -548Z', roofD);
+  s += R(-24, -604, 48, 15, gold) + rep(5, (i) => lancet(-20 + i * 8.6, -602, 5, 12, k.ink));
+  s += P('M-27 -604L-3 -668H3L27 -604Z', roof) + P('M4 -604L0 -668H3L27 -604Z', roofD);
+  s += R(-1.6, -694, 3.2, 28, gold) + `<circle cx="0" cy="-680" r="4.5" fill="${gold}"/>`;
+  return s;
+}
+// Parliament range, origin bottom left
+function palace(w, k) {
+  const n = Math.round(w / 34); let s = R(0, -92, w, 92, k.body);
+  s += P(`M0 -92L10 -108H${w - 10}L${w} -92Z`, k.roof);
+  s += rep(n, (i) => { const x = i * w / n; return R(x + w / n - 9, -92, 9, 92, k.dark) + R(x, -112, 5, 112, k.lit) + spire(x + 2.5, -112, 7, 16, k.lit) + rep(3, (j) => lancet(x + 9, -84 + j * 28, 7, 20, k.ink) + lancet(x + 18, -84 + j * 28, 7, 20, k.ink)); });
+  s += R(0, -60, w, 3, k.lit) + R(0, -32, w, 3, k.lit) + R(w - 5, -112, 5, 112, k.dark) + spire(w - 2.5, -112, 7, 16, k.dark);
+  return s;
+}
+function squareTower(k) {
+  return R(-34, -210, 68, 210, k.body) + R(10, -210, 24, 210, k.dark) + rep(3, (j) => rep(3, (i) => lancet(-25 + i * 18, -196 + j * 62, 11, 48, k.ink))) + [-34, 34].map((x) => R(x - 6, -228, 12, 228, x < 0 ? k.lit : k.dark) + spire(x, -228, 13, 30, k.roof)).join('') + rep(5, (i) => R(-24 + i * 11, -217, 5, 8, k.body)) + R(-.8, -262, 1.6, 52, k.ink) + P('M1 -262H24L18 -255L24 -248H1Z', k.flag || k.roof);
+}
+function dome(k) {
+  return R(-86, -62, 172, 62, k.body) + R(40, -62, 46, 62, k.dark) + rep(9, (i) => lancet(-78 + i * 18, -50, 9, 34, k.ink)) + [-74, 74].map((x) => R(x - 11, -100, 22, 40, k.lit) + lancet(x - 4, -94, 8, 26, k.ink) + P(`M${x - 11} -100Q${x} -128 ${x + 11} -100Z`, k.roof) + R(x - 1, -132, 2, 16, k.roof)).join('') +
+    R(-46, -98, 92, 38, k.lit) + rep(9, (i) => R(-42 + i * 9.6, -94, 4.5, 32, k.dark)) + R(-50, -102, 100, 5, k.lit) + P('M-44 -102C-44 -146 -22 -166 0 -166S44 -146 44 -102Z', k.roof) + P('M10 -102C14 -140 10 -158 0 -166C22 -166 44 -146 44 -102Z', k.roofD) + rep(3, (i) => L(`M${-26 + i * 14} -102Q${-24 + i * 13} -146 -2 -165`, k.roofD, 1.3)) + R(-9, -186, 18, 22, k.lit) + P('M-9 -186Q0 -202 9 -186Z', k.roof) + R(-1.2, -214, 2.4, 20, k.gold) + R(-5, -209, 10, 2.4, k.gold);
+}
+// Tower bridge, origin deck centre at water line; towers at +-150
+function bridgeTower(k) {
+  let s = P('M-48 0L-42 -34H42L48 0Z', k.stone) + P('M16 0L16 -34H42L48 0Z', k.dark);
+  s += R(-32, -236, 64, 204, k.body) + R(10, -236, 22, 204, k.dark);
+  s += P('M-15 -34V-74Q-15 -94 0 -100Q15 -94 15 -74V-34Z', k.ink);
+  s += rep(2, (j) => rep(3, (i) => lancet(-20 + i * 15, -226 + j * 50, 9, 34, k.ink))) + R(-34, -178, 68, 4, k.lit) + R(-34, -126, 68, 4, k.lit) + R(-36, -240, 72, 6, k.lit);
+  s += P('M-26 -240L-8 -292H8L26 -240Z', k.roof) + P('M4 -240L2 -292H8L26 -240Z', k.roofD) + P('M-9 -240V-258L0 -270L9 -258V-240Z', k.lit) + lancet(-3.5, -258, 7, 16, k.ink) + R(-1.2, -312, 2.4, 22, k.gold) + `<circle cx="0" cy="-306" r="3" fill="${k.gold}"/>`;
+  s += [-34, 34].map((x) => R(x - 7, -256, 14, 224, x < 0 ? k.lit : k.dark) + rep(4, (j) => R(x - 1.6, -244 + j * 50, 3.2, 22, k.ink)) + spire(x, -256, 16, 34, k.roof) + R(x - .8, -298, 1.6, 10, k.gold)).join('');
+  return s;
+}
+function towerBridge(k, open) {
+  let s = '';
+  s += [[-1, k], [1, k]].map(([d]) => { const a = 185 * d, b = 420 * d; return L(`M${a} -232Q${a + 120 * d} -60 ${b} -84`, k.steel, 7) + L(`M${a} -200Q${a + 100 * d} -52 ${b} -58`, k.steel, 4) + rep(11, (i) => { const t = (i + 1) / 12, x = (1 - t) ** 2 * a + 2 * t * (1 - t) * (a + 120 * d) + t * t * b, y = (1 - t) ** 2 * -232 + 2 * t * (1 - t) * -60 + t * t * -84; return R(x - 1, y, 2, Math.max(0, -44 - y), k.steel); }) + R(Math.min(a, b), -46, 235, 12, k.steel) + R(Math.min(a, b), -36, 235, 4, k.roofD) + P(`M${b - 30} 0V-112H${b + 30}V0Z`, k.body) + R(b + 8, -112, 22, 112, k.dark) + P(`M${b - 14} 0V-44Q${b} -66 ${b + 14} -44V0Z`, k.ink) + rep(4, (i) => R(b - 30 + i * 17, -122, 9, 12, k.lit)) + spire(b - 22, -122, 12, 20, k.roof) + spire(b + 22, -122, 12, 20, k.roof); }).join('');
+  s += R(-120, -222, 240, 11, k.steel) + R(-120, -196, 240, 5, k.steel) + rep(12, (i) => L(`M${-118 + i * 20} -196L${-108 + i * 20} -212L${-98 + i * 20} -196`, k.steel, 2.4));
+  if (open) s += P('M-108 -34L-108 -48L-38 -128L-31 -122L-84 -34Z', k.steel) + P('M108 -34L108 -48L38 -128L31 -122L84 -34Z', k.steel) + rep(4, (i) => L(`M${-101 + i * 15} ${-38 - i * 17}l12 -2M${101 - i * 15} ${-38 - i * 17}l-12 -2`, k.lit, 2.4));
+  else s += R(-112, -46, 224, 11, k.steel) + P('M-112 -36Q0 -20 112 -36Z', k.steel);
+  return s + T(-150, 0, 1, bridgeTower(k)) + T(150, 0, 1, bridgeTower(k));
+}
+function bus(k = {}) {
+  const r = k.r || C.red, d = k.d || C.redD, win = k.win || C.paper, ink = k.ink || C.ink; let s = '';
+  s += P('M0 -14V-100Q0 -112 12 -112H172Q184 -112 184 -98V-60L196 -52Q204 -48 204 -38V-14Z', r);
+  s += R(0, -64, 184, 7, C.gold) + R(0, -22, 204, 8, d);
+  s += rep(6, (i) => R(12 + i * 28, -99, 23, 26, win, 'rx="3"')) + rep(5, (i) => R(40 + i * 27, -53, 22, 23, win, 'rx="3"')) + R(5, -56, 27, 38, ink) + R(17, -56, 3, 38, C.gold) + P('M178 -52H186L194 -44V-34H178Z', win);
+  s += [48, 164].map((x) => `<circle cx="${x}" cy="-13" r="15" fill="${ink}"/><circle cx="${x}" cy="-13" r="7" fill="${C.gold}"/>`).join('') + `<circle cx="201" cy="-27" r="3.4" fill="${C.sun}"/>`;
+  return `<g transform="translate(204 0) scale(-1 1)">${s}</g>`; // kerb side: a British bus drives to the left
+}
+function lamp(f, glow, h = 150) {
+  return R(-2.5, -h, 5, h, f) + R(-8, -10, 16, 10, f) + R(-5, -34, 10, 26, f) + R(-15, -h + 12, 30, 3.5, f) + P(`M-9 ${-h}L-13 ${-h - 28}H13L9 ${-h}Z`, glow) + L(`M-9 ${-h}L-13 ${-h - 28}H13L9 ${-h}Z M0 ${-h}V${-h - 28}`, f, 2.4) + P(`M-16 ${-h - 28}L0 ${-h - 42}L16 ${-h - 28}Z`, f) + `<circle cx="0" cy="${-h - 45}" r="3.4" fill="${f}"/>`;
+}
+const cloud = (x, y, w, f) => R(x, y, w, 9, f, 'rx="4.5"') + R(x + w * .18, y - 13, w * .5, 9, f, 'rx="4.5"') + R(x + w * .3, y + 13, w * .55, 9, f, 'rx="4.5"');
+const gulls = (x, y, s, c) => T(x, y, s, L('M0 0Q8 -9 15 0Q22 -9 30 0M44 -20Q51 -28 57 -20Q63 -28 70 -20M60 14Q66 7 71 14Q76 7 82 14', c, 2.6, 'stroke-linecap="round"'));
+const ripple = (x, y, w, c, o = 1) => R(x, y, w, 3, c, `rx="1.5" opacity="${o}"`);
+const day = { lit: '#E6D3A6', body: '#C9A96E', dark: '#6C8A74', deep: '#4B6F5A', line: '#A98A52', roof: C.mid, roofD: C.g, gold: C.brass, face: C.cream, ink: C.g };
+const far = { lit: '#D3DFD5', body: '#BACDBF', dark: '#9DB8A6', roof: '#8DAC99', roofD: '#7B9D88', gold: C.brass, ink: '#86A693', stone: '#B0C6B7', steel: '#7B9D88' };
+const near = { lit: '#EAD9B0', body: '#CDB07A', dark: '#5F8069', roof: C.mid, roofD: C.g, gold: C.brass, ink: C.g, stone: '#9FB9A8', steel: C.mid, flag: C.red };
+
+function skyline(W, H, phone) {
+  const y = H - 34; let s = '';
+  const tx = phone ? 560 : 1236, r = phone ? 190 : 235;
+  s += `<circle cx="${tx + (phone ? -50 : 60)}" cy="${y - (phone ? 330 : 370)}" r="${r}" fill="${C.sun}"/>`;
+  s += phone ? cloud(300, y - 350, 170, C.cream) + cloud(610, y - 250, 170, C.cream) : cloud(1040, y - 300, 210, C.cream) + cloud(1330, y - 420, 240, C.cream) + cloud(1370, y - 240, 170, C.cream);
+  s += gulls(phone ? 210 : 1410, y - (phone ? 420 : 560), phone ? 1 : 1.1, C.mid);
+  // far roofs
+  const roofs = [60, 38, 74, 50, 88, 44, 66, 54, 80, 40]; let x = -10, i = 0; while (x < W) { const w = 44 + (i * 37) % 52, h = roofs[i % 10] * .72; s += R(x, y - h, w + 1, h, i % 2 ? '#DDE7DF' : '#D2DFD5') + (i % 3 ? R(x + w * .6, y - h - 13, 7, 14, '#D2DFD5') : P(`M${x} ${y - h}L${x + w / 2} ${y - h - 18}L${x + w} ${y - h}Z`, '#DDE7DF')); x += w; i++; }
+  if (phone) { s += T(150, y, .62, towerBridge(far)); s += T(410, y, .92, palace(170, near)); s += T(tx, y, .84, clockTower(day)); }
+  else { s += T(300, y, .62, towerBridge(far)); s += T(690, y, .82, dome(far)); s += T(852, y, .9, squareTower(near)); s += T(884, y, 1, palace(318, near)); s += T(tx, y, 1, clockTower(day)); }
+  // stone bridge on the right with the bus
+  const bx = phone ? tx + 34 : tx + 42, bw = W - bx + 10, n = phone ? 2 : 4, a = bw / n; s += R(bx, y - 46, bw, 46, C.mid) + R(bx, y - 54, bw, 9, C.soft) + rep(Math.ceil(bw / 12), (j) => R(bx + j * 12, y - 66, 3.5, 13, C.mid)) + R(bx, y - 68, bw, 3.5, C.mid);
+  s += rep(n, (j) => P(`M${bx + j * a + 9} ${y + 2}Q${bx + j * a + a / 2} ${y - 66} ${bx + (j + 1) * a - 9} ${y + 2}Z`, C.pale) + P(`M${bx + j * a + 9} ${y + 2}Q${bx + j * a + a / 2} ${y - 66} ${bx + (j + 1) * a - 9} ${y + 2}L${bx + (j + 1) * a - 20} ${y + 2}Q${bx + j * a + a / 2} ${y - 48} ${bx + j * a + 20} ${y + 2}Z`, C.ink));
+  s += T(phone ? 618 : 1382, y - 66, phone ? .62 : .72, bus()) + (phone ? '' : T(1345, y - 54, .62, lamp(C.g, C.sun)) + T(1562, y - 54, .62, lamp(C.g, C.sun)));
+  // river, the same green as the countdown band below it
+  s += R(0, y, W, H - y, C.g) + rep(phone ? 9 : 20, (j) => ripple((j * 173) % W, y + 8 + (j * 7) % 20, 30 + (j * 29) % 60, j % 3 ? C.mid : C.soft, .8)) + rep(4, (j) => ripple(tx - 26 + j * 5, y + 5 + j * 7, 46 - j * 9, C.gold, .8));
+  s += T(phone ? 60 : 560, y + 9, phone ? .8 : .95, P('M0 0L10 16H112L128 -3H20L18 0Z', C.ink) + R(24, -16, 58, 15, C.gold) + rep(4, (j) => R(29 + j * 13, -12, 8, 7, C.g)) + R(88, -30, 11, 28, C.red) + R(88, -26, 11, 5, C.gold));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${s}</svg>`;
+}
+const rays = (cx, cy, n, r, f, from, to) => rep(n, (i) => { const a = from + (to - from) * i / n, b = a + (to - from) / n / 2; return P(`M${cx} ${cy}L${cx + Math.cos(a) * r} ${cy + Math.sin(a) * r}L${cx + Math.cos(b) * r} ${cy + Math.sin(b) * r}Z`, f); });
+const frame = (bg, b) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760">${R(0, 0, 600, 760, bg)}${b}</svg>`;
+const posters = {
+  b1: () => frame('#C5D6CA', rays(330, 330, 18, 900, '#D3E0D6', 0, Math.PI * 2) + cloud(40, 180, 150, C.cream) + cloud(430, 110, 150, C.cream) + cloud(20, 440, 120, C.cream) + gulls(80, 290, 1.2, C.mid) +
+    T(-30, 760, 1.55, palace(260, { ...near, body: '#8FAE9B', dark: '#6E927D', lit: '#B7CDBE', roof: C.mid, ink: C.mid })) + T(355, 960, 1.42, clockTower(day)) + P('M0 760V690Q60 640 120 690Q170 650 230 700Q270 680 300 760Z', C.g) + P('M440 760Q470 670 540 690Q580 660 600 680V760Z', C.g)),
+  b2: () => frame('#D9BE8C', `<circle cx="300" cy="400" r="330" fill="#E2CB9E"/><circle cx="300" cy="400" r="235" fill="#EBD9B0"/><circle cx="300" cy="400" r="140" fill="${C.cream}"/>` + cloud(20, 120, 170, '#F1E4C6') + cloud(420, 170, 150, '#F1E4C6') +
+    T(300, 610, 1.18, towerBridge({ ...near, lit: '#8FB09C', body: C.mid, dark: '#2A5541', roof: C.g, roofD: C.ink, ink: C.ink, stone: C.mid, steel: C.g }, true)) +
+    R(0, 608, 600, 152, C.g) + rep(8, (j) => ripple(300 - (120 - j * 12) / 2, 620 + j * 17, 120 - j * 12, C.gold)) + rep(16, (j) => ripple((j * 151) % 600, 624 + (j * 23) % 126, 40 + (j * 17) % 50, C.mid)) +
+    T(248, 690, 1, P('M-4 0L8 24H100L114 0Z', C.ink) + R(52, -86, 3.5, 88, C.ink) + P('M49 -84V-8H8Q38 -40 49 -84Z', C.red) + P('M59 -78V-8H98Q70 -36 59 -78Z', C.redD)) + gulls(262, 60, 1.2, C.mid)),
+  uk: () => { let s = `<circle cx="455" cy="130" r="58" fill="${C.sun}"/><circle cx="480" cy="116" r="52" fill="${C.g}"/>` + rep(16, (i) => `<circle cx="${(i * 137 + 30) % 600}" cy="${(i * 53) % 210 + 14}" r="${1.4 + i % 3 * .6}" fill="${C.gold}"/>`);
+    s += T(150, 330, 1.05, dome({ lit: '#4C7560', body: '#3F6B55', dark: '#315A46', roof: '#2F5844', roofD: '#274E3B', gold: C.brass, ink: '#274E3B' }));
+    s += rep(4, (i) => { const x = i * 156 - 14, b = i % 2 ? '#CDB07A' : '#E2CFA2', q = i % 2 ? '#A98A52' : '#C3A668'; return R(x, 330, 156, 330, b) + R(x + 148, 330, 8, 330, q) + R(x, 322, 156, 13, C.cream) + P(`M${x + 6} 322L${x + 20} 284H${x + 136}L${x + 150} 322Z`, C.ink) + R(x + 112, 246, 26, 44, q) + rep(3, (c) => R(x + 114 + c * 8, 237, 5, 10, C.red)) + R(x + 58, 294, 38, 28, i == 1 ? C.sun : C.mid) + L(`M${x + 77} 294V322M${x + 58} 308H${x + 96}`, C.cream, 2.5) + rep(2, (j) => rep(2, (c) => { const wx = x + 22 + c * 66, wy = 352 + j * 92, on = (i * 3 + j * 2 + c) % 4 == 1; return R(wx - 5, wy - 7, 52, 7, C.cream) + R(wx, wy, 42, 66, on ? C.sun : C.g) + L(`M${wx + 21} ${wy}V${wy + 66}M${wx} ${wy + 33}H${wx + 42}`, C.cream, 3) + R(wx - 5, wy + 66, 52, 5, C.cream); })) + R(x, 526, 156, 134, C.cream) + R(x + 148, 526, 8, 134, '#DAD5C8') + P(`M${x + 88} 660V566Q${x + 108} 544 ${x + 128} 566V660Z`, i % 2 ? C.red : C.mid) + R(x + 22, 556, 46, 62, C.g) + L(`M${x + 45} 556V618M${x + 22} 587H${x + 68}`, C.cream, 3); });
+    s += R(0, 660, 600, 24, '#8FAE9B') + R(0, 684, 600, 76, C.ink) + rep(6, (i) => R(i * 112 - 20, 730, 60, 5, C.gold));
+    return frame(C.g, s + T(80, 712, 1.62, bus()) + T(505, 684, 1.7, lamp(C.ink, C.sun))); }
+};
+(async () => {
+  const out = path.join(__dirname, 'png'); fs.mkdirSync(out, { recursive: true });
+  const art = { 'skyline': skyline(1600, 760), 'skyline-phone': skyline(780, 640, true), 'poster-b1': posters.b1(), 'poster-b2': posters.b2(), 'poster-uk': posters.uk() };
+  const b = await chromium.launch(), p = await b.newPage({ deviceScaleFactor: 2 });
+  for (const [n, svg] of Object.entries(art)) { const [, w, h] = svg.match(/width="(\d+)" height="(\d+)"/); await p.setViewportSize({ width: +w, height: +h }); await p.setContent('<style>*{margin:0}svg{display:block}</style>' + svg); await p.screenshot({ path: `${out}/${n}.png`, omitBackground: true }); }
+  await b.close();
+})();
