@@ -296,9 +296,8 @@ footer{border:0;padding:0;margin-top:88px;color:#D5E1D7;overflow:hidden}
 .tcard::before,.tcard .tfig::before,.tcard .tnm::before,.tcard .tnm h3::before{content:none!important}
 .go::after{content:none!important}.cp .go{text-decoration:underline!important;text-underline-offset:4px}
 
-/* Headings: Young Serif in black. The logo keeps its own letters. */
+/* Headings: Young Serif in black. */
 h1,h2,h3,.num,.price,.lv,.band .bt,.big-n,.tm,.cdc .cdn,.rn,.sn,.pt b,.mail,.fin .fn,.ah b,.fc{font-weight:400;font-synthesis:none}
-.logo{font-family:"Newsreader",Georgia,serif}
 h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.12}h2{font-size:clamp(1.45rem,3.2vw,1.9rem)}h3{font-size:1.2rem}
 .pt b,.tkm h2 a,.tl h2 a,.tks .price,.row h3 a{color:var(--text)}.pc:hover b,.tkm h2 a:hover,.tl h2 a:hover{color:var(--g)}
 .pt b{font-size:1.5rem}.band .bt{font-size:clamp(1.5rem,3.4vw,2.35rem);line-height:1.22;letter-spacing:-.01em}
@@ -312,3 +311,6 @@ summary,.note,.s3 p{font-family:"DM Sans",system-ui,sans-serif;letter-spacing:0}
 /* Full-height numbers, so B1 never reads as a small letter */
 body{font-variant-numeric:lining-nums}
 h1{text-wrap:balance}.pc{align-content:start}.tcard .tnm h3{font-size:clamp(1.6rem,2.8vw,2.05rem);line-height:1.12}
+/* Logo words: H&H in green, Academy in black, in the heading font */
+.logo .lh,.logo .la,#mn .mlg .lh{font-family:"Young Serif",Georgia,serif;font-weight:400;font-synthesis:none}
+.logo .lh i,#mn .mlg .lh i{font-style:normal}.logo .la{color:var(--text)}

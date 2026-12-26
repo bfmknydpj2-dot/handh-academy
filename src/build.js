@@ -52,7 +52,7 @@ const header = read('header.html').trim(), footer = read('footer.html').trim(), 
 
 function render(id, p, body) {
   const nav = header.replace(/<nav[\s\S]*<\/nav>/, (n) => n.replace(`<a href="${url(id)}"`, `<a aria-current="page" href="${url(id)}"`).replace(`<a class="navcta" href="${url(id)}"`, `<a class="navcta" aria-current="page" href="${url(id)}"`));
-  const share = SITE + '/' + (p.share || 'share.jpg'), address = SITE + url(id);
+  const share = SITE + '/' + (p.share || 'share-home-2.jpg'), address = SITE + url(id);
   return `<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${id === 'home' ? oldLinks : ''}<title>${esc(p.title)}</title>
