@@ -48,7 +48,8 @@ hc();setInterval(hc,60000);document.addEventListener("visibilitychange",hc)})();
 (function(){if(!("IntersectionObserver" in window))return;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 document.documentElement.classList.add("js");
 var sel=".pg .sec>h2,.pg>article>h2,.pg .row,.pg .cols>div,.pg .g>*,.pg details,.pg .two>div,.pg .tcard,.pg .panel,.pg dl,.pg .cta";
-var fsel=".pg .band,.pg .note";
+/* The home band is the river under the skyline, so it must show straight away. */
+var fsel=".pg .band:not(.scene+.band),.pg .note";
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var t=en.target;t.classList.add("in");io.unobserve(t);setTimeout(function(){t.classList.remove("rv","rvf","in");t.style.removeProperty("--d");t.removeAttribute("data-rv")},1300)})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
 function prep(q,c){document.querySelectorAll(q).forEach(function(e){if(e.closest(".hero")||e.hasAttribute("data-rv")||(e.parentElement&&e.parentElement.closest("[data-rv]")))return;
 var i=Array.prototype.indexOf.call(e.parentNode.children,e);e.style.setProperty("--d",(Math.min(i,4)*0.08)+"s");e.setAttribute("data-rv","1");e.classList.add(c);io.observe(e)})}
