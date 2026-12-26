@@ -2,8 +2,10 @@
 // Secrets are read from Vercel environment variables, never stored in the code:
 //   TELEGRAM_BOT_TOKEN  - the token from @BotFather
 //   TELEGRAM_CHAT_ID    - the chat ID that should receive enquiries
+//   RESEND_API_KEY      - optional, sends the student an automatic reply
 
 const { checkEmail } = require('./_lib/checks');
+const { sendReply } = require('./_lib/reply');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
@@ -73,8 +75,11 @@ module.exports = async (req, res) => {
     if (!response.ok) {
       return res.status(502).json({ ok: false, error: 'telegram_failed' });
     }
-    return res.status(200).json({ ok: true });
   } catch (e) {
     return res.status(502).json({ ok: false, error: 'telegram_unreachable' });
   }
+
+  // The enquiry is safely with us, so now thank the student by email.
+  await sendReply({ name, email, course: clean(body.course, 100) });
+  return res.status(200).json({ ok: true });
 };
