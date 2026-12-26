@@ -1,11 +1,16 @@
 {
-  "rewrites": [
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "outputDirectory": "public",
+  "headers": [
     {
-      "source": "/",
-      "has": [
-        { "type": "header", "key": "content-type", "value": "application/x-www-form-urlencoded.*" }
-      ],
-      "destination": "/api/enquiry"
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }

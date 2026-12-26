@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Anamul Haque Sabbir",
+    "photo": "anamul-haque-sabbir.jpg",
+    "photoAlt": "Portrait of Anamul Haque Sabbir",
+    "location": "London, United Kingdom",
+    "qualifications": [
+      "Studied business management at Kingston University"
+    ],
+    "experience": [
+      "Former faculty member of Aqua IELTS Care"
+    ]
+  },
+  {
+    "name": "K.A. Faisal",
+    "photo": "ka-faisal.jpg",
+    "photoAlt": "Portrait of K.A. Faisal",
+    "location": "Essen, Germany",
+    "qualifications": [
+      "Master of Social Science (MSS) in Sociology, Murari Chand (MC) College, Sylhet, Bangladesh",
+      "Bachelor of Social Science (BSS) in Sociology, Murari Chand (MC) College, Sylhet, Bangladesh"
+    ],
+    "experience": [
+      "Former faculty member at Hexa's Education"
+    ]
+  }
+]

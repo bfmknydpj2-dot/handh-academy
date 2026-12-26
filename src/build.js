@@ -1,0 +1,90 @@
+// Builds the website into /public. Run: node src/build.js
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const SRC = __dirname, OUT = path.join(SRC, '..', 'public'), SITE = 'https://handhacademy.com';
+const read = (f) => fs.readFileSync(path.join(SRC, f), 'utf8');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const pages = JSON.parse(read('site.json')), ids = Object.keys(pages);
+const url = (id) => (id === 'home' ? '/' : '/' + id);
+
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
+fs.cpSync(path.join(SRC, 'static'), OUT, { recursive: true });
+fs.cpSync(path.join(SRC, 'images'), path.join(OUT, 'images'), { recursive: true });
+
+// The file name changes whenever the content does, so visitors never see an old copy.
+function asset(name) {
+  const body = read(name), ext = path.extname(name), hash = crypto.createHash('sha256').update(body).digest('hex').slice(0, 10);
+  const file = `/assets/${path.basename(name, ext)}.${hash}${ext}`;
+  fs.writeFileSync(path.join(OUT, file), body);
+  return file;
+}
+const css = asset('site.css'), core = asset('core.js'), practice = asset('practice.js');
+
+function team() {
+  const list = JSON.parse(read('teachers.json')).filter((t) => t.name);
+  const has = (v) => (Array.isArray(v) ? v.some(Boolean) : !!v);
+  const rows = [['Qualifications', 'qualifications'], ['Experience', 'experience'], ['Subject expertise', 'expertise'], ['Teaching approach', 'approach']];
+  return `<div id="team" class="team${list.length === 1 ? ' one' : ''}">` + list.map((t) => {
+    const photo = has(t.photo) ? `<div class="tph"><img src="/images/${esc(t.photo)}" alt="${esc(t.photoAlt || t.name)}" width="640" height="800" loading="lazy"></div>` : '';
+    const dl = rows.filter((r) => has(t[r[1]])).map(([k, f]) => `<div><dt>${k}</dt><dd>${Array.isArray(t[f]) ? '<ul>' + t[f].filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>' : esc(t[f])}</dd></div>`).join('');
+    return `<article class="tcard${photo ? ' ph1' : ''}"><div class="tfig">${photo}<div class="tnm"><h3>${esc(t.name)}</h3>${has(t.location) ? `<p class="loc">${esc(t.location)}</p>` : ''}</div></div><div class="tbody">${has(t.role) ? `<p class="role">${esc(t.role)}</p>` : ''}${has(t.bio) ? `<p>${esc(t.bio)}</p>` : ''}${dl ? `<dl>${dl}</dl>` : ''}</div></article>`;
+  }).join('') + '</div>';
+}
+
+const org = { '@type': 'EducationalOrganization', '@id': SITE + '/#academy', name: 'H&H Academy', url: SITE + '/', logo: SITE + '/apple-touch-icon.png', email: 'info@handhacademy.com' };
+function schema(id, p) {
+  const out = [];
+  if (id === 'home') out.push(org, { '@type': 'WebSite', name: 'H&H Academy', url: SITE + '/' });
+  else {
+    const trail = [['Home', '/']];
+    if (p.parent) trail.push([pages[p.parent].crumb, url(p.parent)]);
+    trail.push([p.crumb, url(id)]);
+    out.push({ '@type': 'BreadcrumbList', itemListElement: trail.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + u })) });
+  }
+  if (p.course) out.push({ '@type': 'Course', name: p.course.name, description: p.description, url: SITE + url(id), provider: org, offers: { '@type': 'Offer', price: p.course.price, priceCurrency: 'GBP', category: 'Paid', url: SITE + url(id) } });
+  if (id === 'faq') { const f = JSON.parse(read('faq.json')); delete f['@context']; out.push(f); }
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': out }).replace(/</g, '\\u003c')}</script>`;
+}
+
+// Links saved or shared before the site had separate pages, such as /#prices.
+const oldLinks = `<script>(function(){var h=location.hash.slice(1);if(h==="home"||${JSON.stringify(ids.filter((i) => i !== 'home'))}.indexOf(h)>-1)location.replace(h==="home"?"/":"/"+h)})()</script>\n`;
+const header = read('header.html').trim(), footer = read('footer.html').trim(), chat = read('chat.html').trim();
+
+function render(id, p, body) {
+  const nav = header.replace(/<nav[\s\S]*<\/nav>/, (n) => n.replace(`<a href="${url(id)}"`, `<a aria-current="page" href="${url(id)}"`).replace(`<a class="navcta" href="${url(id)}"`, `<a class="navcta" aria-current="page" href="${url(id)}"`));
+  const share = SITE + '/' + (p.share || 'share.jpg'), address = SITE + url(id);
+  return `<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+${id === 'home' ? oldLinks : ''}<title>${esc(p.title)}</title>
+<meta name="description" content="${esc(p.description)}">
+<meta name="robots" content="${p.noindex ? 'noindex' : 'index,follow'}">
+${p.noindex ? '' : `<link rel="canonical" href="${address}">\n`}<meta name="theme-color" content="#1B4332">
+<link rel="icon" type="image/svg+xml" href="/icon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="H&amp;H Academy"><meta property="og:locale" content="en_GB">
+<meta property="og:url" content="${address}"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.description)}">
+<meta property="og:image" content="${share}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(p.title)}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="${css}">
+${p.noindex ? '' : schema(id, p) + '\n'}<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
+</head><body>
+${nav}
+<main class="w">
+<div class="pg on" id="pg-${id}">${body.trim()}</div>
+</main>
+${footer}
+${chat}
+<script src="${core}"></script>${p.practice ? `\n<script src="${practice}"></script>` : ''}
+</body></html>
+`;
+}
+
+for (const id of ids) {
+  const body = read(`pages/${id}.html`).replace('<div id="team"></div>', team);
+  fs.writeFileSync(path.join(OUT, id === 'home' ? 'index.html' : id + '.html'), render(id, pages[id], body));
+}
+const lost = '<article><h1>We cannot find that page</h1><p class="lead">The link may be old or mistyped. Try one of these instead.</p><div class="cta"><a class="btn" href="/">Go to the home page</a><a class="btn o" href="/courses">See our courses</a></div></article>';
+fs.writeFileSync(path.join(OUT, '404.html'), render('404', { title: 'Page not found | H&H Academy', description: 'This page does not exist.', noindex: true }, lost));
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ids.filter((i) => pages[i].sitemap !== false).map((i) => `  <url><loc>${SITE}${url(i)}</loc></url>`).join('\n') + '\n</urlset>\n');
+console.log(`Built ${ids.length} pages`);
