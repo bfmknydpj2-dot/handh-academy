@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const A = path.join(__dirname, '../images/art'), OUT = path.join(__dirname, '../static');
 const img = (f) => 'data:image/webp;base64,' + fs.readFileSync(path.join(A, f)).toString('base64');
-const font = 'data:font/woff2;base64,' + fs.readFileSync(path.join(OUT, 'fonts/cabin.woff2')).toString('base64');
+const font = 'data:font/woff2;base64,' + fs.readFileSync(path.join(OUT, '../fonts/cabin.woff2')).toString('base64');
 const css = `@font-face{font-family:CB;src:url(${font})}*{box-sizing:border-box;margin:0}
 body{width:1200px;height:630px;position:relative;overflow:hidden;background:#F9F8F6;color:#1a1a1a;font-family:"DM Sans",sans-serif}
 .lg{position:absolute;left:60px;top:44px;display:flex;align-items:center;gap:16px;font:400 38px/1 CB}.lg svg{width:62px}.lg b{font-weight:400;color:#1B4332}

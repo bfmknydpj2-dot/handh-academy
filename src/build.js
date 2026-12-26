@@ -18,7 +18,18 @@ function asset(name) {
   fs.writeFileSync(path.join(OUT, file), body);
   return file;
 }
-const css = asset('site.css'), core = asset('core.js'), practice = asset('practice.js');
+// Fonts travel inside this stylesheet, so text is never drawn before its font has arrived.
+const b64 = (f) => fs.readFileSync(path.join(SRC, 'fonts', f)).toString('base64');
+function fontSheet() {
+  const face = (name, weight, file, extra = '') => `@font-face{font-family:"${name}";font-style:normal;font-weight:${weight};font-display:block;${extra}src:url(data:font/woff2;base64,${b64(file)}) format("woff2")}`;
+  const body = face('Cabin', '400 700', 'cabin.woff2', 'size-adjust:97%;') + '\n' + face('DM Sans', '100 1000', 'dm-sans-latin-wght-normal.woff2') + '\n';
+  const file = `/assets/fonts.${crypto.createHash('sha256').update(body).digest('hex').slice(0, 10)}.css`;
+  fs.writeFileSync(path.join(OUT, file), body);
+  return file;
+}
+// Pictures carry a short code that changes with the picture, so phones can keep them.
+const stamp = (html) => html.replace(/\/images\/[\w./-]+\.(?:webp|jpe?g|png|svg)/g, (u) => { const f = path.join(SRC, u); if (!fs.existsSync(f)) throw new Error('Missing picture ' + u); return `${u}?v=${crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 8)}`; });
+const fonts = fontSheet(), css = asset('site.css'), core = asset('core.js'), practice = asset('practice.js');
 
 function team() {
   const list = JSON.parse(read('teachers.json')).filter((t) => t.name);
@@ -64,9 +75,8 @@ ${p.noindex ? '' : `<link rel="canonical" href="${address}">\n`}<meta name="them
 <meta property="og:url" content="${address}"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.description)}">
 <meta property="og:image" content="${share}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(p.title)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
-<link rel="preload" href="/fonts/cabin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${fonts}">
+<script>document.fonts&&document.fonts.forEach(function(f){f.load()})</script>
 <link rel="stylesheet" href="${css}">
 ${p.noindex ? '' : schema(id, p) + '\n'}<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
 </head><body>
@@ -83,9 +93,9 @@ ${chat}
 
 for (const id of ids) {
   const body = read(`pages/${id}.html`).replace('<div id="team"></div>', team);
-  fs.writeFileSync(path.join(OUT, id === 'home' ? 'index.html' : id + '.html'), render(id, pages[id], body));
+  fs.writeFileSync(path.join(OUT, id === 'home' ? 'index.html' : id + '.html'), stamp(render(id, pages[id], body)));
 }
 const lost = '<article><h1>We cannot find that page</h1><p class="lead">The link may be old or mistyped. Try one of these instead.</p><div class="cta"><a class="btn" href="/">Go to the home page</a><a class="btn o" href="/courses">See our courses</a></div></article>';
-fs.writeFileSync(path.join(OUT, '404.html'), render('404', { title: 'Page not found | H&H Academy', description: 'This page does not exist.', noindex: true }, lost));
+fs.writeFileSync(path.join(OUT, '404.html'), stamp(render('404', { title: 'Page not found | H&H Academy', description: 'This page does not exist.', noindex: true }, lost)));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ids.filter((i) => pages[i].sitemap !== false).map((i) => `  <url><loc>${SITE}${url(i)}</loc></url>`).join('\n') + '\n</urlset>\n');
 console.log(`Built ${ids.length} pages`);
