@@ -3,6 +3,8 @@
 //   TELEGRAM_BOT_TOKEN  - the token from @BotFather
 //   TELEGRAM_CHAT_ID    - the chat ID that should receive enquiries
 
+const { checkEmail, allow } = require('./_lib/checks');
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -41,6 +43,18 @@ module.exports = async (req, res) => {
   const phone = clean(body.phone, 40);
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !phone) {
     return res.status(400).json({ ok: false, error: 'invalid' });
+  }
+
+  const problem = await checkEmail(email);
+  if (problem) {
+    return res.status(400).json({ ok: false, ...problem });
+  }
+
+  // At most 5 enquiries per visitor and 3 per email address every 10 minutes.
+  const ip = String(req.headers['x-real-ip'] || 'unknown');
+  const tenMinutes = 10 * 60 * 1000;
+  if (!allow('ip:' + ip, 5, tenMinutes) || !allow('email:' + email.toLowerCase(), 3, tenMinutes)) {
+    return res.status(429).json({ ok: false, error: 'too_many' });
   }
 
   const lines = [
