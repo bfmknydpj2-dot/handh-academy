@@ -153,11 +153,36 @@ const posters = {
     return frame(C.g, s + T(80, 712, 1.62, bus()) + T(505, 684, 1.7, lamp(C.ink, C.sun))); }
 };
 const svg = (w, h, b, k = 1) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w * k}" height="${h * k}">${b}</svg>`;
+// Home: one simple object for each course
+const E = (x, y, a, b, f, e = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${e}/>`;
+const RR = (x, y, w, h, r, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const obj = {
+  // a cup of tea and a speech bubble
+  cup: [400, 440, RR(150, 18, 210, 120, 34, C.cream) + P('M196 130L180 178L240 132Z', C.cream) + [212, 255, 298].map((x) => `<circle cx="${x}" cy="78" r="11" fill="${C.g}"/>`).join('')
+    + E(182, 412, 172, 24, C.gold) + E(182, 404, 172, 24, C.cream) + E(182, 401, 104, 12, '#E3DCCB')
+    + `<path d="M292 250C372 236 380 340 276 344" fill="none" stroke="${C.red}" stroke-width="22"/>`
+    + P('M60 218H304C304 320 270 398 214 398H150C94 398 60 320 60 218Z', C.red) + P('M214 218H304C304 320 270 398 214 398H196C236 380 226 280 214 218Z', C.redD) + P('M63 256H301Q299 274 296 288H68Q65 274 63 256Z', C.cream) + P('M220 256H301Q299 274 296 288H224Q223 272 220 256Z', '#E3DCCB')
+    + E(182, 218, 122, 17, C.cream) + E(182, 220, 108, 12, C.brass) + L('M96 330Q104 356 122 372', '#C9766A', 6)],
+  // an old broadcasting microphone
+  mic: [300, 440, RR(70, 412, 160, 28, 6, C.ink) + P('M100 412Q104 388 150 386Q196 388 200 412Z', C.g) + R(141, 300, 18, 92, C.brass) + R(150, 300, 9, 92, '#8E6D40')
+    + `<path d="M46 150V196A104 104 0 0 0 254 196V150" fill="none" stroke="${C.ink}" stroke-width="13"/>` + RR(34, 128, 24, 40, 8, C.brass) + RR(242, 128, 24, 40, 8, C.brass) + RR(128, 292, 44, 22, 6, C.ink)
+    + `<clipPath id="m"><rect x="74" y="14" width="152" height="254" rx="74"/></clipPath><g clip-path="url(#m)">` + R(74, 14, 152, 254, C.mid) + R(168, 14, 58, 254, C.g) + rep(6, (j) => R(74, 40 + j * 17, 152, 7, C.ink)) + R(74, 142, 152, 30, C.red) + R(168, 142, 58, 30, C.redD) + R(74, 138, 152, 5, C.gold) + R(74, 171, 152, 5, C.gold) + rep(5, (j) => R(74, 186 + j * 17, 152, 7, C.ink)) + R(142, 14, 16, 124, C.sage) + R(142, 176, 16, 100, C.sage) + '</g>'],
+  // a guard in a bearskin hat
+  guard: [360, 440, P('M20 440C22 352 70 326 140 316H220C290 326 338 352 340 440Z', C.red) + P('M220 316C290 326 338 352 340 440H262C268 380 250 340 220 316Z', C.redD)
+    + P('M20 440C21 396 34 366 58 348L92 440Z', C.ink) + P('M340 440C339 396 326 366 302 348L268 440Z', C.ink) + L('M58 350L90 440M302 350L270 440', C.gold, 5)
+    + P('M142 296H218V340Q180 362 142 340Z', C.ink) + L('M143 330Q180 352 217 330', C.gold, 5) + R(173, 352, 14, 88, C.cream) + [0, 1, 2].map((j) => `<circle cx="154" cy="${374 + j * 26}" r="6.5" fill="${C.gold}"/><circle cx="206" cy="${374 + j * 26}" r="6.5" fill="${C.gold}"/>`).join('')
+    + P('M126 200H234V262Q230 312 180 316Q130 312 126 262Z', '#C99A73') + P('M196 200H234V262Q230 312 180 316Q206 300 204 262Z', '#B58560')
+    + L('M126 236Q132 304 180 306Q228 304 234 236', C.gold, 7) + P('M174 246H190V268H170Z', '#B58560') + L('M166 285H196', '#8A5F43', 5)
+    + P('M84 232C66 90 100 12 180 12S294 90 276 232Q256 246 236 236Q180 216 124 236Q104 246 84 232Z', C.ink) + P('M120 70Q132 36 168 30Q134 58 128 112Q116 96 120 70Z', '#2B4A3A')],
+};
+// London Eye and Battersea Power Station, so the footer has only one Tower Bridge
+const londonEye = (p) => { let r = P('M-8 -150L-62 0H-52L0 -140L52 0H62L8 -150Z', p.dark); r += `<circle cx="0" cy="-150" r="118" fill="none" stroke="${p.dark}" stroke-width="7"/><circle cx="0" cy="-150" r="104" fill="none" stroke="${p.body}" stroke-width="3"/>`; for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, c = Math.cos(a), q = Math.sin(a); r += L(`M0 -150L${c * 116} ${-150 + q * 116}`, p.body, 1.8) + `<circle cx="${c * 128}" cy="${-150 + q * 128}" r="7.5" fill="${p.roof}"/>`; } return r + `<circle cx="0" cy="-150" r="11" fill="${p.roofD}"/>`; };
+const battersea = (p) => { const ch = (x) => R(x, -250, 26, 110, p.lit) + R(x + 17, -250, 9, 110, p.body) + R(x - 2, -254, 30, 7, p.roof) + R(x - 10, -146, 46, 146, p.body) + R(x + 22, -146, 14, 146, p.dark) + R(x - 13, -152, 52, 8, p.roof); return R(-120, -104, 240, 104, p.body) + rep(9, (i) => R(-98 + i * 23, -84, 9, 62, p.dark)) + R(-124, -110, 248, 8, p.roof) + ch(-150) + ch(124) + R(-78, -196, 22, 92, p.lit) + R(56, -196, 22, 92, p.lit); };
 // The end of every page: the skyline again, running into the green footer
 function strip() {
   const W = 1600, H = 190, y = 172; let s = '', x = -10, i = 0; const hs = [34, 22, 44, 28, 50, 24, 38, 30];
   while (x < W) { const w = 40 + (i * 37) % 48, h = hs[i % 8]; s += R(x, y - h, w + 1, h, i % 2 ? '#DDE7DF' : '#D2DFD5') + (i % 3 ? R(x + w * .6, y - h - 10, 6, 11, '#D2DFD5') : P(`M${x} ${y - h}L${x + w / 2} ${y - h - 14}L${x + w} ${y - h}Z`, '#DDE7DF')); x += w; i++; }
-  s += T(250, y, .46, towerBridge(far)) + T(560, y, .6, dome(far)) + T(1010, y, .52, palace(210, far)) + T(1140, y, .235, clockTower({ ...far, line: '#9DB8A6', deep: '#7B9D88', face: C.cream })) + T(1450, y, .46, towerBridge(far));
+  s += T(250, y, .46, towerBridge(far)) + T(560, y, .6, dome(far)) + T(1010, y, .52, palace(210, far)) + T(1140, y, .235, clockTower({ ...far, line: '#9DB8A6', deep: '#7B9D88', face: C.cream })) + T(1262, y, .42, londonEye(far)) + T(1455, y, .42, battersea(far));
   s += T(760, y - 1, .42, bus()) + T(735, y, .5, lamp(C.g, C.sun)) + T(870, y, .5, lamp(C.g, C.sun));
   return svg(W, H, s + R(0, y, W, H - y, C.g) + rep(16, (j) => ripple((j * 173) % W, y + 5 + (j * 5) % 10, 26 + (j * 29) % 50, C.mid)));
 }
@@ -230,7 +255,7 @@ const mix = (h, k, bg) => { const p = (x) => [1, 3, 5].map((i) => parseInt(x.sli
 const softLondon = (W, H, o) => { const y = H - o.w, m = (h) => mix(h, o.f, o.bg), k = Object.fromEntries(Object.entries(soft2).map(([a, v]) => [a, m(v)])); return svg(W, H, `<circle cx="${o.sx}" cy="${y - 70}" r="${o.r}" fill="${mix(C.sun, o.f * .75, o.bg)}"/>` + T(o.bx, y, o.s, towerBridge(k)) + T(o.dx, y, o.s * 1.05, dome(k)) + R(0, y, W, o.w, m('#A9C4B2')) + rep(Math.round(W / 60), (j) => ripple((j * 151) % W, y + 8 + (j * 13) % (o.w - 14), 24 + (j * 17) % 40, m('#D3E0D6'))) + T(o.bus, y - 30 * o.s * 1.05, o.s * .62, bus({ r: mix(C.red, o.f * .55, o.bg), d: mix(C.redD, o.f * .55, o.bg), ink: mix(C.ink, o.f * .55, o.bg), win: '#F6F0E2' })), 1); };
 (async () => {
   const out = path.join(__dirname, 'png'); fs.mkdirSync(out, { recursive: true });
-  const art = { 'strip': strip(), ...Object.fromEntries(Object.entries(spots).filter(([k]) => !k.endsWith('box')).map(([k, f]) => ['spot-' + k, f()])), 'skyline': skyline(1600, 760), 'skyline-phone': skylineTall(), 'poster-library': posters.library(), 'poster-b2': posters.b2(), 'poster-uk': posters.uk(), 'skyline-list-phone': softLondon(720, 250, { w: 46, sx: 560, r: 100, bx: 250, dx: 610, s: .6, bus: 180, bg: '#F9F8F6', f: .45 }), 'skyline-list': softLondon(1200, 330, { w: 46, sx: 960, r: 135, bx: 850, dx: 1125, s: .78, bus: 765, bg: '#F9F8F6', f: .45 }), ...Object.fromEntries(Object.entries(scenes).map(([k, f]) => [k, f()])) };
+  const art = { 'strip': strip(), ...Object.fromEntries(Object.entries(obj).map(([k, [w, h, b]]) => ['spot-' + k, svg(w, h, b, 1)])), ...Object.fromEntries(Object.entries(spots).filter(([k]) => !k.endsWith('box')).map(([k, f]) => ['spot-' + k, f()])), 'skyline': skyline(1600, 760), 'skyline-phone': skylineTall(), 'poster-library': posters.library(), 'poster-b2': posters.b2(), 'poster-uk': posters.uk(), 'skyline-list-phone': softLondon(720, 250, { w: 46, sx: 560, r: 100, bx: 250, dx: 610, s: .6, bus: 180, bg: '#F9F8F6', f: .45 }), 'skyline-list': softLondon(1200, 330, { w: 46, sx: 960, r: 135, bx: 850, dx: 1125, s: .78, bus: 765, bg: '#F9F8F6', f: .45 }), ...Object.fromEntries(Object.entries(scenes).map(([k, f]) => [k, f()])) };
   const b = await chromium.launch(), p = await b.newPage({ deviceScaleFactor: 2 });
   for (const [n, svg] of Object.entries(art)) { const [, w, h] = svg.match(/width="(\d+)" height="(\d+)"/); await p.setViewportSize({ width: +w, height: +h }); await p.setContent('<style>' + (process.env.FONTS ? fs.readFileSync(process.env.FONTS, 'utf8') : '') + '</style><style>*{margin:0}svg{display:block}</style>' + svg); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: `${out}/${n}.png`, omitBackground: true }); }
   await b.close();
