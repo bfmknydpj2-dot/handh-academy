@@ -119,6 +119,8 @@ const frame = (bg, b) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6
 const posters = {
   b1: () => frame('#C5D6CA', rays(330, 330, 18, 900, '#D3E0D6', 0, Math.PI * 2) + cloud(40, 180, 150, C.cream) + cloud(430, 110, 150, C.cream) + cloud(20, 440, 120, C.cream) + gulls(80, 290, 1.2, C.mid) +
     T(-30, 760, 1.55, palace(260, { ...near, body: '#8FAE9B', dark: '#6E927D', lit: '#B7CDBE', roof: C.mid, ink: C.mid })) + T(355, 960, 1.42, clockTower(day)) + P('M0 760V690Q60 640 120 690Q170 650 230 700Q270 680 300 760Z', C.g) + P('M440 760Q470 670 540 690Q580 660 600 680V760Z', C.g)),
+  b2wide: () => { const k = { ...near, lit: '#8FB09C', body: C.mid, dark: '#2A5541', roof: C.g, roofD: C.ink, ink: C.ink, stone: C.mid, steel: C.g };
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400">${R(0, 0, 900, 400, '#D9BE8C')}<circle cx="450" cy="235" r="300" fill="#E2CB9E"/><circle cx="450" cy="235" r="210" fill="${C.sun}"/><circle cx="450" cy="235" r="118" fill="${C.cream}"/>` + cloud(30, 70, 150, '#F1E4C6') + cloud(720, 100, 140, '#F1E4C6') + gulls(395, 62, .8, C.mid) + T(450, 338, .94, towerBridge(k, true)) + R(0, 336, 900, 64, C.g) + rep(4, (j) => ripple(450 - (110 - j * 22) / 2, 344 + j * 14, 110 - j * 22, C.gold)) + rep(18, (j) => ripple((j * 151) % 900, 346 + (j * 13) % 48, 36 + (j * 17) % 50, C.mid)) + T(416, 362, .62, P('M-4 0L8 24H100L114 0Z', C.ink) + R(52, -86, 3.5, 88, C.ink) + P('M49 -84V-8H8Q38 -40 49 -84Z', C.red) + P('M59 -78V-8H98Q70 -36 59 -78Z', C.redD)) + '</svg>'; },
   library: () => { // the old British Library reading room, with its round dome
     const pt = (u, v) => { const c = Math.cos(v * Math.PI / 2), q = Math.sin(v * Math.PI / 2), b = 330 - 74 * u * u; return [300 + (62 + 330 * c) * u, b + (44 - b) * q]; };
     const poly = (u0, u1, v0, v1, f, o = '') => { const up = rep(9, (i) => 'L' + pt(u0, v0 + (v1 - v0) * i / 8).join(' ')), dn = rep(9, (i) => 'L' + pt(u1, v1 - (v1 - v0) * i / 8).join(' ')); return P('M' + (up + dn).slice(1) + 'Z', f, o); };
@@ -152,7 +154,7 @@ const posters = {
 };
 (async () => {
   const out = path.join(__dirname, 'png'); fs.mkdirSync(out, { recursive: true });
-  const art = { 'skyline': skyline(1600, 760), 'skyline-phone': skylineTall(), 'poster-library': posters.library(), 'poster-b2': posters.b2(), 'poster-uk': posters.uk() };
+  const art = { 'skyline': skyline(1600, 760), 'skyline-phone': skylineTall(), 'wide-b2': posters.b2wide(), 'poster-library': posters.library(), 'poster-b2': posters.b2(), 'poster-uk': posters.uk() };
   const b = await chromium.launch(), p = await b.newPage({ deviceScaleFactor: 2 });
   for (const [n, svg] of Object.entries(art)) { const [, w, h] = svg.match(/width="(\d+)" height="(\d+)"/); await p.setViewportSize({ width: +w, height: +h }); await p.setContent('<style>*{margin:0}svg{display:block}</style>' + svg); await p.screenshot({ path: `${out}/${n}.png`, omitBackground: true }); }
   await b.close();
