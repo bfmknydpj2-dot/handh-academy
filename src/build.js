@@ -52,7 +52,7 @@ const header = read('header.html').trim(), footer = read('footer.html').trim(), 
 
 function render(id, p, body) {
   const nav = header.replace(/<nav[\s\S]*<\/nav>/, (n) => n.replace(`<a href="${url(id)}"`, `<a aria-current="page" href="${url(id)}"`).replace(`<a class="navcta" href="${url(id)}"`, `<a class="navcta" aria-current="page" href="${url(id)}"`));
-  const share = SITE + '/' + (p.share || 'share-home-2.jpg'), address = SITE + url(id);
+  const share = SITE + '/' + (p.share || 'share-home-3.jpg'), address = SITE + url(id);
   return `<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${id === 'home' ? oldLinks : ''}<title>${esc(p.title)}</title>
@@ -65,8 +65,8 @@ ${p.noindex ? '' : `<link rel="canonical" href="${address}">\n`}<meta name="them
 <meta property="og:image" content="${share}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(p.title)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="preload" href="/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="preload" href="/fonts/cabin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${css}">
 ${p.noindex ? '' : schema(id, p) + '\n'}<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
 </head><body>
