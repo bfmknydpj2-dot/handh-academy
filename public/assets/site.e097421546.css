@@ -325,7 +325,7 @@ h1{text-wrap:balance}.pc{align-content:start}.tcard .tnm h3{font-size:clamp(1.6r
 .crs img{display:block;width:100%;height:auto}.crs picture{display:block}.crs+.cta{margin-top:28px}.crs+.cta+.small{margin-top:24px}
 @media(max-width:899px){.crs picture{margin:-6px -24px 0}}@media(max-width:600px){.crs picture{margin:14px -18px 0}}
 @media(min-width:900px){.crs{min-height:410px}.crs ul{width:40%;padding-bottom:64px}.crs a{padding:19px 0}.crs b{font-size:1.5rem}.crs .p{font-size:1.8rem}.crs picture{position:absolute;inset:auto 0 0}.crs img{-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 92%,transparent)}}
-main:has(#pg-prices,#pg-courses)+footer .strip{display:none}
+main:has(#pg-courses)+footer .strip{display:none}
 /* Phones: a small round button, so it does not cover links */
 @media(max-width:600px){#ab{width:54px;height:54px;min-width:0;padding:0;border-radius:50%;justify-content:center}#ab span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#ab svg{width:26px;height:26px;margin:0}}
 /* Home: one simple object for each course */

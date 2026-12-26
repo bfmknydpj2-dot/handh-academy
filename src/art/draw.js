@@ -253,9 +253,47 @@ Object.assign(scenes, {
 const soft2 = { ...far, lit: '#C6D6CB', body: '#A9C2B1', dark: '#8FAD9B', roof: '#7FA28D', roofD: '#6E927D', ink: '#7A9D88', stone: '#9FBBA9', steel: '#7FA28D' };
 const mix = (h, k, bg) => { const p = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)), q = p(bg); return '#' + p(h).map((v, i) => Math.round(v + (q[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
 const softLondon = (W, H, o) => { const y = H - o.w, m = (h) => mix(h, o.f, o.bg), k = Object.fromEntries(Object.entries(soft2).map(([a, v]) => [a, m(v)])); return svg(W, H, `<circle cx="${o.sx}" cy="${y - 70}" r="${o.r}" fill="${mix(C.sun, o.f * .75, o.bg)}"/>` + T(o.bx, y, o.s, towerBridge(k)) + T(o.dx, y, o.s * 1.05, dome(k)) + R(0, y, W, o.w, m('#A9C4B2')) + rep(Math.round(W / 60), (j) => ripple((j * 151) % W, y + 8 + (j * 13) % (o.w - 14), 24 + (j * 17) % 40, m('#D3E0D6'))) + T(o.bus, y - 30 * o.s * 1.05, o.s * .62, bus({ r: mix(C.red, o.f * .55, o.bg), d: mix(C.redD, o.f * .55, o.bg), ink: mix(C.ink, o.f * .55, o.bg), win: '#F6F0E2' })), 1); };
+// Brighton's Palace Pier for the Prices page. Origin: sea end of the deck, at the water line. The shore is off to the right.
+const pier = (k, len) => {
+  const d = -64, flag = (x, y, c) => R(x - 1, y - 30, 2, 30, k.ink) + P(`M${x + 1} ${y - 30}L${x + 21} ${y - 24}L${x + 1} ${y - 17}Z`, c);
+  const onion = (x, y, r) => P(`M${x - r} ${y}C${x - r * 1.12} ${y - r * .85} ${x - r * .35} ${y - r * 1.05} ${x} ${y - r * 1.75}C${x + r * .35} ${y - r * 1.05} ${x + r * 1.12} ${y - r * .85} ${x + r} ${y}Z`, k.roof) + P(`M${x + r * .25} ${y}C${x + r * .5} ${y - r * .8} ${x + r * .2} ${y - r * 1.1} ${x} ${y - r * 1.75}C${x + r * .35} ${y - r * 1.05} ${x + r * 1.12} ${y - r * .85} ${x + r} ${y}Z`, k.roofD);
+  const post = (x, w, h) => R(x - w / 2, d - h, w, h, k.lit) + R(x + w * .1, d - h, w * .4, h, k.dark) + lancet(x - w * .22, d - h + 10, w * .44, h * .42, k.ink) + R(x - w / 2 - 3, d - h - 4, w + 6, 5, k.roof);
+  let s = '';
+  // iron legs and cross-bracing
+  const n = Math.ceil(len / 44);
+  s += rep(n, (i) => { const x = 10 + i * 44; return L(`M${x + 4} -52L${x + 44} 2M${x + 44} -52L${x + 4} 2`, k.body, 2) + R(x, -56, 7, 70, k.dark) + R(x, -56, 3, 70, k.roof); });
+  s += L(`M10 -24H${len}`, k.body, 2.5);
+  // roller coaster at the sea end
+  const c = 'M22 -66C40 -66 44 -150 74 -150S104 -84 126 -84S150 -122 172 -122S196 -70 222 -70';
+  s += rep(13, (i) => { const x = 34 + i * 14, y = [-88, -128, -146, -150, -140, -108, -86, -86, -106, -121, -119, -100, -76][i]; return R(x, y, 2.4, d - y, k.body) + (i < 12 ? L(`M${x + 1} ${d}L${x + 15} ${Math.max(y, -112)}`, k.body, 1.4) : ''); }) + L(c, k.red, 5.5) + L(c, k.cream, 1.4);
+  // helter skelter
+  s += P(`M262 ${d}L276 -178H304L318 ${d}Z`, k.cream) + P(`M296 ${d}L292 -178H304L318 ${d}Z`, k.lit);
+  s += rep(4, (i) => { const y = -90 - i * 25, w = 24 - i * 3.2; return P(`M${290 - w - 7} ${y + 14}Q290 ${y + 22} ${290 + w + 7} ${y - 6}V${y - 16}Q290 ${y + 10} ${290 - w - 7} ${y + 3}Z`, k.red); });
+  s += R(273, -188, 34, 11, k.roof) + rep(4, (i) => R(276 + i * 8, -200, 3, 13, k.body)) + P('M268 -199L290 -228L312 -199Z', k.red) + P('M293 -199L290 -228L312 -199Z', k.redD) + flag(290, -226, k.roof);
+  // the great domed pavilion
+  const x0 = 366, w = 300, m = x0 + w / 2;
+  s += R(x0, d - 58, w, 58, k.body) + R(x0, d - 58, w, 7, k.lit) + rep(14, (i) => lancet(x0 + 9 + i * 20.6, d - 44, 13, 40, k.ink));
+  s += P(`M${x0 - 6} ${d - 58}Q${x0 + 20} ${d - 84} ${m - 62} ${d - 86}H${m + 62}Q${x0 + w - 20} ${d - 84} ${x0 + w + 6} ${d - 58}Z`, k.roof) + L(`M${x0 - 4} ${d - 59}H${x0 + w + 4}`, k.roofD, 3);
+  s += R(m - 50, d - 104, 100, 46, k.lit) + R(m + 18, d - 104, 32, 46, k.dark) + rep(6, (i) => lancet(m - 43 + i * 15.4, d - 98, 9, 32, k.ink)) + R(m - 54, d - 108, 108, 6, k.roof);
+  s += onion(m, d - 107, 42) + flag(m, d - 178, k.red) + [x0 + 2, x0 + w - 2].map((x) => post(x, 26, 84) + onion(x, d - 88, 14) + flag(x, d - 111, k.red)).join('');
+  // kiosks, then the clock tower
+  s += rep(2, (i) => { const x = 716 + i * 150; return R(x, d - 34, 44, 34, k.lit) + R(x + 28, d - 34, 16, 34, k.dark) + lancet(x + 8, d - 27, 11, 27, k.ink) + rep(5, (j) => R(x - 5 + j * 10.8, d - 42, 10.9, 11, j % 2 ? k.cream : k.red)) + onion(x + 22, d - 42, 13); });
+  s += post(812, 30, 104) + `<circle cx="812" cy="${d - 86}" r="11.5" fill="${k.cream}" stroke="${k.gold}" stroke-width="2.5"/>` + L(`M812 ${d - 86}V${d - 93}M812 ${d - 86}L817 ${d - 83}`, k.ink, 1.8) + onion(812, d - 108, 17) + flag(812, d - 136, k.red);
+  // deck, railings and lamps
+  s += rep(Math.ceil(len / 9), (i) => R(i * 9, d - 11, 1.6, 11, k.dark)) + R(0, d - 12, len, 2.4, k.roofD);
+  s += [6, 240, 340, 692, 784, 842, 930].map((x) => R(x - 1.3, d - 46, 2.6, 46, k.ink) + `<circle cx="${x}" cy="${d - 49}" r="5.5" fill="${k.sun}" stroke="${k.gold}" stroke-width="1.6"/>`).join('');
+  return s + R(-4, d, len + 4, 9, k.roofD) + R(-4, d, len + 4, 3, k.ink) + rep(Math.ceil(len / 22), (i) => P(`M${i * 22} ${d + 9}Q${i * 22 + 11} ${d + 19} ${i * 22 + 22} ${d + 9}Z`, k.dark));
+};
+const gull = (x, y, s, c) => L(`M${x - 13 * s} ${y - 4 * s}Q${x - 6 * s} ${y - 9 * s} ${x} ${y}Q${x + 6 * s} ${y - 9 * s} ${x + 13 * s} ${y - 4 * s}`, c, 2.4 * s, 'stroke-linecap="round"');
+const brighton = (W, H, o) => {
+  const y = H - o.w, m = (h, f = o.f) => mix(h, f, o.bg), k = Object.fromEntries(Object.entries(soft2).map(([a, v]) => [a, m(v)]));
+  Object.assign(k, { red: m(C.red, o.f * .7), redD: m(C.redD, o.f * .7), cream: '#FBF7EC', sun: m('#F3DFAE', .1), gold: m(C.brass), ink: m('#6B8E7D') });
+  return svg(W, H, `<circle cx="${o.sx}" cy="${y - o.r * .55}" r="${o.r}" fill="${m(C.sun, o.f * .75)}"/>` + T(o.x, y, o.s, pier(k, (W - o.x) / o.s + 10)) + P(`M0 ${y + 3}` + rep(Math.ceil(W / 40), () => 'q10 -7 20 0t20 0') + `V${H}H0Z`, m('#A9C4B2')) +
+    rep(Math.round(W / 60), (j) => ripple((j * 151) % W, y + 12 + (j * 13) % (o.w - 18), 24 + (j * 17) % 40, m('#D3E0D6'))) + o.gulls.map((g) => gull(...g, m('#6B8E7D'))).join(''), 1);
+};
 (async () => {
   const out = path.join(__dirname, 'png'); fs.mkdirSync(out, { recursive: true });
-  const art = { 'strip': strip(), ...Object.fromEntries(Object.entries(obj).map(([k, [w, h, b]]) => ['spot-' + k, svg(w, h, b, 1)])), ...Object.fromEntries(Object.entries(spots).filter(([k]) => !k.endsWith('box')).map(([k, f]) => ['spot-' + k, f()])), 'skyline': skyline(1600, 760), 'skyline-phone': skylineTall(), 'poster-library': posters.library(), 'poster-b2': posters.b2(), 'poster-uk': posters.uk(), 'skyline-list-phone': softLondon(720, 250, { w: 46, sx: 560, r: 100, bx: 250, dx: 610, s: .6, bus: 180, bg: '#F9F8F6', f: .45 }), 'skyline-list': softLondon(1200, 330, { w: 46, sx: 960, r: 135, bx: 850, dx: 1125, s: .78, bus: 765, bg: '#F9F8F6', f: .45 }), ...Object.fromEntries(Object.entries(scenes).map(([k, f]) => [k, f()])) };
+  const art = { 'skyline-pier': brighton(1200, 330, { w: 46, x: 500, s: .74, sx: 690, r: 105, bg: '#F9F8F6', f: .36, gulls: [[560, 118, 1], [604, 92, .75], [1010, 60, .9]] }), 'skyline-pier-phone': brighton(720, 270, { w: 44, x: 26, s: .72, sx: 160, r: 92, bg: '#F9F8F6', f: .36, gulls: [[54, 62, 1], [96, 36, .75], [560, 58, .9]] }), 'strip': strip(), ...Object.fromEntries(Object.entries(obj).map(([k, [w, h, b]]) => ['spot-' + k, svg(w, h, b, 1)])), ...Object.fromEntries(Object.entries(spots).filter(([k]) => !k.endsWith('box')).map(([k, f]) => ['spot-' + k, f()])), 'skyline': skyline(1600, 760), 'skyline-phone': skylineTall(), 'poster-library': posters.library(), 'poster-b2': posters.b2(), 'poster-uk': posters.uk(), 'skyline-list-phone': softLondon(720, 250, { w: 46, sx: 560, r: 100, bx: 250, dx: 610, s: .6, bus: 180, bg: '#F9F8F6', f: .45 }), 'skyline-list': softLondon(1200, 330, { w: 46, sx: 960, r: 135, bx: 850, dx: 1125, s: .78, bus: 765, bg: '#F9F8F6', f: .45 }), ...Object.fromEntries(Object.entries(scenes).map(([k, f]) => [k, f()])) };
   const b = await chromium.launch(), p = await b.newPage({ deviceScaleFactor: 2 });
   for (const [n, svg] of Object.entries(art)) { const [, w, h] = svg.match(/width="(\d+)" height="(\d+)"/); await p.setViewportSize({ width: +w, height: +h }); await p.setContent('<style>' + (process.env.FONTS ? fs.readFileSync(process.env.FONTS, 'utf8') : '') + '</style><style>*{margin:0}svg{display:block}</style>' + svg); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: `${out}/${n}.png`, omitBackground: true }); }
   await b.close();
