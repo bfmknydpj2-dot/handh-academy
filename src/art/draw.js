@@ -253,47 +253,62 @@ Object.assign(scenes, {
 const soft2 = { ...far, lit: '#C6D6CB', body: '#A9C2B1', dark: '#8FAD9B', roof: '#7FA28D', roofD: '#6E927D', ink: '#7A9D88', stone: '#9FBBA9', steel: '#7FA28D' };
 const mix = (h, k, bg) => { const p = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)), q = p(bg); return '#' + p(h).map((v, i) => Math.round(v + (q[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
 const softLondon = (W, H, o) => { const y = H - o.w, m = (h) => mix(h, o.f, o.bg), k = Object.fromEntries(Object.entries(soft2).map(([a, v]) => [a, m(v)])); return svg(W, H, `<circle cx="${o.sx}" cy="${y - 70}" r="${o.r}" fill="${mix(C.sun, o.f * .75, o.bg)}"/>` + T(o.bx, y, o.s, towerBridge(k)) + T(o.dx, y, o.s * 1.05, dome(k)) + R(0, y, W, o.w, m('#A9C4B2')) + rep(Math.round(W / 60), (j) => ripple((j * 151) % W, y + 8 + (j * 13) % (o.w - 14), 24 + (j * 17) % 40, m('#D3E0D6'))) + T(o.bus, y - 30 * o.s * 1.05, o.s * .62, bus({ r: mix(C.red, o.f * .55, o.bg), d: mix(C.redD, o.f * .55, o.bg), ink: mix(C.ink, o.f * .55, o.bg), win: '#F6F0E2' })), 1); };
-// Brighton's Palace Pier for the Prices page. Origin: sea end of the deck, at the water line. The shore is off to the right.
-const pier = (k, len) => {
-  const d = -64, flag = (x, y, c) => R(x - 1, y - 30, 2, 30, k.ink) + P(`M${x + 1} ${y - 30}L${x + 21} ${y - 24}L${x + 1} ${y - 17}Z`, c);
-  const onion = (x, y, r) => P(`M${x - r} ${y}C${x - r * 1.12} ${y - r * .85} ${x - r * .35} ${y - r * 1.05} ${x} ${y - r * 1.75}C${x + r * .35} ${y - r * 1.05} ${x + r * 1.12} ${y - r * .85} ${x + r} ${y}Z`, k.roof) + P(`M${x + r * .25} ${y}C${x + r * .5} ${y - r * .8} ${x + r * .2} ${y - r * 1.1} ${x} ${y - r * 1.75}C${x + r * .35} ${y - r * 1.05} ${x + r * 1.12} ${y - r * .85} ${x + r} ${y}Z`, k.roofD);
-  const post = (x, w, h) => R(x - w / 2, d - h, w, h, k.lit) + R(x + w * .1, d - h, w * .4, h, k.dark) + lancet(x - w * .22, d - h + 10, w * .44, h * .42, k.ink) + R(x - w / 2 - 3, d - h - 4, w + 6, 5, k.roof);
-  let s = '';
-  // iron legs and cross-bracing
-  const n = Math.ceil(len / 44);
-  s += rep(n, (i) => { const x = 10 + i * 44; return L(`M${x + 4} -52L${x + 44} 2M${x + 44} -52L${x + 4} 2`, k.body, 2) + R(x, -56, 7, 70, k.dark) + R(x, -56, 3, 70, k.roof); });
-  s += L(`M10 -24H${len}`, k.body, 2.5);
-  // roller coaster at the sea end
-  const c = 'M22 -66C40 -66 44 -150 74 -150S104 -84 126 -84S150 -122 172 -122S196 -70 222 -70';
-  s += rep(13, (i) => { const x = 34 + i * 14, y = [-88, -128, -146, -150, -140, -108, -86, -86, -106, -121, -119, -100, -76][i]; return R(x, y, 2.4, d - y, k.body) + (i < 12 ? L(`M${x + 1} ${d}L${x + 15} ${Math.max(y, -112)}`, k.body, 1.4) : ''); }) + L(c, k.red, 5.5) + L(c, k.cream, 1.4);
-  // helter skelter
-  s += P(`M262 ${d}L276 -178H304L318 ${d}Z`, k.cream) + P(`M296 ${d}L292 -178H304L318 ${d}Z`, k.lit);
-  s += rep(4, (i) => { const y = -90 - i * 25, w = 24 - i * 3.2; return P(`M${290 - w - 7} ${y + 14}Q290 ${y + 22} ${290 + w + 7} ${y - 6}V${y - 16}Q290 ${y + 10} ${290 - w - 7} ${y + 3}Z`, k.red); });
-  s += R(273, -188, 34, 11, k.roof) + rep(4, (i) => R(276 + i * 8, -200, 3, 13, k.body)) + P('M268 -199L290 -228L312 -199Z', k.red) + P('M293 -199L290 -228L312 -199Z', k.redD) + flag(290, -226, k.roof);
-  // the great domed pavilion
-  const x0 = 366, w = 300, m = x0 + w / 2;
-  s += R(x0, d - 58, w, 58, k.body) + R(x0, d - 58, w, 7, k.lit) + rep(14, (i) => lancet(x0 + 9 + i * 20.6, d - 44, 13, 40, k.ink));
-  s += P(`M${x0 - 6} ${d - 58}Q${x0 + 20} ${d - 84} ${m - 62} ${d - 86}H${m + 62}Q${x0 + w - 20} ${d - 84} ${x0 + w + 6} ${d - 58}Z`, k.roof) + L(`M${x0 - 4} ${d - 59}H${x0 + w + 4}`, k.roofD, 3);
-  s += R(m - 50, d - 104, 100, 46, k.lit) + R(m + 18, d - 104, 32, 46, k.dark) + rep(6, (i) => lancet(m - 43 + i * 15.4, d - 98, 9, 32, k.ink)) + R(m - 54, d - 108, 108, 6, k.roof);
-  s += onion(m, d - 107, 42) + flag(m, d - 178, k.red) + [x0 + 2, x0 + w - 2].map((x) => post(x, 26, 84) + onion(x, d - 88, 14) + flag(x, d - 111, k.red)).join('');
-  // kiosks, then the clock tower
-  s += rep(2, (i) => { const x = 716 + i * 150; return R(x, d - 34, 44, 34, k.lit) + R(x + 28, d - 34, 16, 34, k.dark) + lancet(x + 8, d - 27, 11, 27, k.ink) + rep(5, (j) => R(x - 5 + j * 10.8, d - 42, 10.9, 11, j % 2 ? k.cream : k.red)) + onion(x + 22, d - 42, 13); });
-  s += post(812, 30, 104) + `<circle cx="812" cy="${d - 86}" r="11.5" fill="${k.cream}" stroke="${k.gold}" stroke-width="2.5"/>` + L(`M812 ${d - 86}V${d - 93}M812 ${d - 86}L817 ${d - 83}`, k.ink, 1.8) + onion(812, d - 108, 17) + flag(812, d - 136, k.red);
-  // deck, railings and lamps
-  s += rep(Math.ceil(len / 9), (i) => R(i * 9, d - 11, 1.6, 11, k.dark)) + R(0, d - 12, len, 2.4, k.roofD);
-  s += [6, 240, 340, 692, 784, 842, 930].map((x) => R(x - 1.3, d - 46, 2.6, 46, k.ink) + `<circle cx="${x}" cy="${d - 49}" r="5.5" fill="${k.sun}" stroke="${k.gold}" stroke-width="1.6"/>`).join('');
-  return s + R(-4, d, len + 4, 9, k.roofD) + R(-4, d, len + 4, 3, k.ink) + rep(Math.ceil(len / 22), (i) => P(`M${i * 22} ${d + 9}Q${i * 22 + 11} ${d + 19} ${i * 22 + 22} ${d + 9}Z`, k.dark));
+// Brighton for the Prices page. Origin: sea end of the Palace Pier, at the water line. From the sea to the shore:
+// looping coaster, helter-skelter, white Pleasure Dome, Palace of Fun with the name sign, clock at the entrance.
+const unionFlag = (x, y, k, s = 1) => R(x - 1.1, y - 40 * s, 2.2, 40 * s, k.ink) + T(x + 1, y - 40 * s, s, R(0, 0, 30, 19, k.navy) + L('M0 0L30 19M30 0L0 19', k.white, 4.4) + L('M0 0L30 19M30 0L0 19', k.red, 1.6) + L('M15 0V19M0 9.500H30', k.white, 6.4) + L('M15 0V19M0 9.500H30', k.red, 3.6));
+const palacePier = (k, len) => {
+  const d = -60, n = Math.ceil(len / 40); let s = '';
+  const legs = rep(n, (i) => { const x = 8 + i * 40; return L(`M${x + 3} -48L${x + 43} 4M${x + 43} -48L${x + 3} 4`, k.body, 1.8) + R(x, -52, 6, 74, k.dark) + R(x, -52, 2.5, 74, k.roof); });
+  // coaster with its loop
+  const track = `M14 ${d - 4}C34 ${d - 6} 34 -168 62 -168S88 ${d - 14} 116 ${d - 10}C156 ${d - 6} 164 -146 134 -146S108 ${d - 8} 152 ${d - 10}S196 -110 216 ${d - 4}`;
+  s += [[30, -92], [40, -130], [50, -158], [62, -166], [74, -156], [84, -118], [94, -86], [200, -80]].map(([x, y]) => R(x - 1.2, y, 2.4, d - y, k.dark)).join('') + L('M31 -76L50 -112M50 -76L74 -112M74 -76L50 -112M50 -112L74 -150M74 -112L50 -150', k.dark, 1.5);
+  s += L(track, k.red, 5.5) + L(track, k.white, 1.3);
+  // helter-skelter: white tower like a lighthouse with the slide winding down
+  s += P(`M236 ${d}L250 -196H278L292 ${d}Z`, k.white) + P(`M270 ${d}L267 -196H278L292 ${d}Z`, k.lit);
+  s += rep(4, (i) => { const y = -88 - i * 29, w = 25 - i * 3.3; return P(`M${264 - w - 5} ${y + 13}Q264 ${y + 23} ${264 + w + 5} ${y - 9}V${y - 20}Q264 ${y + 10} ${264 - w - 5} ${y + 1}Z`, k.red); });
+  s += R(246, -204, 36, 9, k.navy) + rep(4, (i) => R(250 + i * 8.4, -218, 3, 14, k.dark)) + P('M241 -217L264 -246L287 -217Z', k.navy) + unionFlag(264, -244, k, .72);
+  // Pleasure Dome: a white geodesic dome
+  const cx = 384, r = 82, sq = .92, pt = (a, q) => [cx + r * Math.cos(a) * q, d - r * sq * Math.sin(a) * q];
+  s += P(`M${cx - r} ${d}A${r} ${r * sq} 0 0 1 ${cx + r} ${d}Z`, k.white) + P(`M${cx + 18} ${d}Q${cx + 44} ${d - 50} ${cx} ${d - r * sq}A${r} ${r * sq} 0 0 1 ${cx + r} ${d}Z`, k.lit);
+  const rows = [[0, 9], [.27, 8], [.53, 7], [.77, 5], [1, 1]].map(([h, c]) => { const w = r * Math.sqrt(1 - h * h); return Array.from({ length: c }, (_, i) => c === 1 ? [cx, d - r * sq] : [cx - w * Math.cos(Math.PI * i / (c - 1)), d - r * sq * h]); });
+  s += rows.map((q, i) => L('M' + q.map((v) => v.map((z) => z.toFixed(1)).join(' ')).join('L'), k.body, 1.7) + (rows[i + 1] ? q.map((a) => rows[i + 1].slice().sort((b, c) => Math.abs(b[0] - a[0]) - Math.abs(c[0] - a[0])).slice(0, 2).map((b) => L(`M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`, k.body, 1.5)).join('')).join('') : '')).join('');
+  s += L(`M${cx - r} ${d}A${r} ${r * sq} 0 0 1 ${cx + r} ${d}`, k.dark, 3) + unionFlag(cx, d - r * sq, k, .8);
+  // Palace of Fun: long halls either side of a round middle, with the name in big letters
+  const x0 = 486, w = 356, m = x0 + w / 2;
+  s += P(`M${x0} ${d - 82}Q${x0 + 8} ${d - 104} ${x0 + 34} ${d - 106}H${x0 + w - 34}Q${x0 + w - 8} ${d - 104} ${x0 + w} ${d - 82}Z`, k.roof) + R(x0, d - 84, w, 84, k.wall);
+  s += R(m - 62, d - 122, 124, 24, k.wall) + rep(9, (i) => R(m - 56 + i * 13, d - 117, 8, 15, k.navy)) + P(`M${m - 68} ${d - 122}Q${m - 52} ${d - 158} ${m} ${d - 162}Q${m + 52} ${d - 158} ${m + 68} ${d - 122}Z`, k.roof) + P(`M${m + 14} ${d - 122}Q${m + 22} ${d - 150} ${m} ${d - 162}Q${m + 52} ${d - 158} ${m + 68} ${d - 122}Z`, k.roofD) + R(m - 11, d - 174, 22, 14, k.lit) + P(`M${m - 14} ${d - 174}Q${m} ${d - 190} ${m + 14} ${d - 174}Z`, k.gold) + unionFlag(m, d - 181, k);
+  s += rep(15, (i) => { const x = x0 + 10 + i * 22.8; return P(`M${x} ${d}V${d - 27}A8.500 10 0 0 1 ${x + 17} ${d - 27}V${d}Z`, k.navy) + R(x + 7.6, d - 37, 1.8, 37, k.white); });
+  s += R(x0 - 5, d - 84, w + 10, 38, k.red) + R(x0 - 5, d - 84, w + 10, 3, k.gold) + R(x0 - 5, d - 49, w + 10, 3, k.gold) + `<text x="${m}" y="${d - 56.500}" text-anchor="middle" textLength="${w - 18}" lengthAdjust="spacingAndGlyphs" font-family="Cabin,DM Sans,sans-serif" font-weight="700" font-size="29" fill="${k.white}">BRIGHTON PALACE PIER</text>`;
+  s += [x0 + 6, x0 + w - 6].map((x) => unionFlag(x, d - 92, k, .8)).join('');
+  // the entrance: flat arch, mansard roof and the clock tower
+  const e = 914;
+  s += R(e - 48, d - 62, 96, 62, k.wall) + R(e + 30, d - 62, 18, 62, k.lit) + R(e - 34, d - 50, 68, 50, k.white) + R(e - 26, d - 44, 52, 44, k.navy) + R(e - 1.5, d - 44, 3, 44, k.white) + P(`M${e - 54} ${d - 62}L${e - 42} ${d - 86}H${e + 42}L${e + 54} ${d - 62}Z`, k.roof) + P(`M${e + 16} ${d - 62}L${e + 14} ${d - 86}H${e + 42}L${e + 54} ${d - 62}Z`, k.roofD);
+  s += R(e - 19, d - 136, 38, 52, k.wall) + R(e + 7, d - 136, 12, 52, k.lit) + clock(e, d - 110, 15.5, k.gold, k.white, k.ink) + R(e - 23, d - 140, 46, 5, k.gold) + R(e - 13, d - 158, 26, 18, k.white) + rep(3, (i) => R(e - 10 + i * 7.6, d - 156, 4.6, 16, k.navy)) + P(`M${e - 18} ${d - 157}C${e - 17} ${d - 172} ${e - 4} ${d - 174} ${e} ${d - 190}C${e + 4} ${d - 174} ${e + 17} ${d - 172} ${e + 18} ${d - 157}Z`, k.roof) + R(e - 1, d - 206, 2, 18, k.gold) + `<circle cx="${e}" cy="${d - 191}" r="3" fill="${k.gold}"/>` + P(`M${e - 13} ${d - 207}L${e - 4} ${d - 202}H${e + 6}V${d - 206}L${e + 14} ${d - 201}L${e + 6} ${d - 196}V${d - 200}H${e - 4}L${e - 13} ${d - 195}Z`, k.gold);
+  // strings of lights, railings, deck
+  const px = [2, 226, 300, 474]; s += px.map((x) => R(x - 1.2, d - 44, 2.4, 44, k.ink) + `<circle cx="${x}" cy="${d - 46}" r="4.6" fill="${k.sun}" stroke="${k.gold}" stroke-width="1.5"/>`).join('');
+  s += R(0, d - 12, len, 2.2, k.roofD) + rep(Math.ceil(len / 8), (i) => R(i * 8, d - 11, 1.4, 11, k.dark));
+  return legs + s + R(-4, d, len + 8, 9, k.roofD) + R(-4, d, len + 8, 2.6, k.white) + rep(Math.ceil(len / 20), (i) => P(`M${i * 20} ${d + 9}Q${i * 20 + 10} ${d + 18} ${i * 20 + 20} ${d + 9}Z`, k.dark) + `<circle cx="${i * 20}" cy="${d + 12}" r="2.3" fill="${k.sun}"/>`);
 };
-const gull = (x, y, s, c) => L(`M${x - 13 * s} ${y - 4 * s}Q${x - 6 * s} ${y - 9 * s} ${x} ${y}Q${x + 6 * s} ${y - 9 * s} ${x + 13 * s} ${y - 4 * s}`, c, 2.4 * s, 'stroke-linecap="round"');
+// The West Pier: the bare iron frame left standing in the sea, with the starlings that fly over it
+const westPier = (k) => {
+  const c = k.iron, hs = [34, 58, 74, 84, 88, 86, 78, 66, 40]; let s = '';
+  s += rep(10, (i) => R(i * 13 - 1, -30, 2.4, 40, c)) + rep(9, (i) => L(`M${i * 13} -28L${i * 13 + 13} 4M${i * 13 + 13} -28L${i * 13} 4`, c, .9)) + R(-6, -34, 130, 4, c);
+  s += hs.map((h, i) => R(i * 14.4, -34 - h * .62, 2, h * .62, c)).join('') + L('M0 -55C16 -84 40 -91 60 -91S104 -84 117 -58', c, 2.4) + L('M10 -56C26 -76 42 -80 60 -80S92 -76 106 -58M0 -55H72M84 -55H117M14 -44H58M72 -44H100', c, 1.6) + L('M43 -89V-34M58 -91L72 -56M29 -86L44 -56M86 -88L74 -56', c, 1.2);
+  s += rep(150, (i) => { const a = i * 2.39996, q = Math.sqrt(i / 150), u = Math.cos(a) * q, v = Math.sin(a) * q; return `<circle cx="${(62 + u * 66 + v * 16).toFixed(1)}" cy="${(-142 + v * 19 - u * 14 + Math.sin(u * 3.4) * 13).toFixed(1)}" r="${(.9 + (i * 7 % 5) * .17).toFixed(2)}" fill="${k.ink}"/>`; });
+  return s;
+};
+const deckchair = (k) => L('M-13 0L9 -32M13 0L-10 -20M-4 0L10 -14', k.wood, 2.6, 'stroke-linecap="round"') + P('M-12 -20Q-2 -6 9 -32L18 -30Q4 2 -4 -17Z', k.white) + P('M-9 -18Q0 -5 12 -31.500L15 -31Q3 0 -7 -17.500Z', k.navy);
 const brighton = (W, H, o) => {
   const y = H - o.w, m = (h, f = o.f) => mix(h, f, o.bg), k = Object.fromEntries(Object.entries(soft2).map(([a, v]) => [a, m(v)]));
-  Object.assign(k, { red: m(C.red, o.f * .7), redD: m(C.redD, o.f * .7), cream: '#FBF7EC', sun: m('#F3DFAE', .1), gold: m(C.brass), ink: m('#6B8E7D') });
-  return svg(W, H, `<circle cx="${o.sx}" cy="${y - o.r * .55}" r="${o.r}" fill="${m(C.sun, o.f * .75)}"/>` + T(o.x, y, o.s, pier(k, (W - o.x) / o.s + 10)) + P(`M0 ${y + 3}` + rep(Math.ceil(W / 40), () => 'q10 -7 20 0t20 0') + `V${H}H0Z`, m('#A9C4B2')) +
-    rep(Math.round(W / 60), (j) => ripple((j * 151) % W, y + 12 + (j * 13) % (o.w - 18), 24 + (j * 17) % 40, m('#D3E0D6'))) + o.gulls.map((g) => gull(...g, m('#6B8E7D'))).join(''), 1);
+  Object.assign(k, { white: '#FFFDF6', wall: '#E9EFE6', lit: m('#C9DACF', .1), red: m(C.red, .16), navy: m('#456F69', .22), gold: m(C.brass, .1), sun: '#F1DCA6', ink: m('#4E7566'), iron: m('#5F8071', .3), wood: m('#9A7A4E', .1) });
+  const bx = o.beach;
+  return svg(W, H, `<circle cx="${o.sx}" cy="${y - o.r * .5}" r="${o.r}" fill="${m(C.sun, .12)}"/>` + T(o.wx, y, o.ws, westPier(k)) + T(o.x, y, o.s, palacePier(k, (W - o.x) / o.s + 10)) + P(`M0 ${y + 3}` + rep(Math.ceil(W / 40), () => 'q10 -7 20 0t20 0') + `V${H}H0Z`, m('#A9C4B2', .28)) +
+    rep(Math.round(W / 60), (j) => ripple((j * 151) % W, y + 12 + (j * 13) % (o.w - 18), 24 + (j * 17) % 40, m('#D3E0D6'))) +
+    P(`M${bx} ${H}C${bx + 60} ${H - 6} ${bx + 90} ${y + 8} ${bx + 170} ${y + 2}S${W} ${y - 10} ${W} ${y - 10}V${H}Z`, m('#E3D2AC', .05)) + rep(90, (i) => { const px = bx + 60 + (i * 97) % (W - bx - 60), f = (px - bx) / (W - bx), top = y + 12 - f * 16 + Math.max(0, .45 - f) * 60; return `<ellipse cx="${px}" cy="${(top + ((i * 53) % 100) / 100 * (H - top - 3)).toFixed(1)}" rx="${2 + i % 3 * .7}" ry="${1.3 + i % 2 * .5}" fill="${['#C9B083', '#F3E8CE', '#B9A98A'][i % 3]}"/>`; }) + o.chairs.map((c) => T(c, H - o.w * .34, o.cs, deckchair(k))).join(''), 1);
 };
 (async () => {
   const out = path.join(__dirname, 'png'); fs.mkdirSync(out, { recursive: true });
-  const art = { 'skyline-pier': brighton(1200, 330, { w: 46, x: 500, s: .74, sx: 690, r: 105, bg: '#F9F8F6', f: .36, gulls: [[560, 118, 1], [604, 92, .75], [1010, 60, .9]] }), 'skyline-pier-phone': brighton(720, 270, { w: 44, x: 26, s: .72, sx: 160, r: 92, bg: '#F9F8F6', f: .36, gulls: [[54, 62, 1], [96, 36, .75], [560, 58, .9]] }), 'strip': strip(), ...Object.fromEntries(Object.entries(obj).map(([k, [w, h, b]]) => ['spot-' + k, svg(w, h, b, 1)])), ...Object.fromEntries(Object.entries(spots).filter(([k]) => !k.endsWith('box')).map(([k, f]) => ['spot-' + k, f()])), 'skyline': skyline(1600, 760), 'skyline-phone': skylineTall(), 'poster-library': posters.library(), 'poster-b2': posters.b2(), 'poster-uk': posters.uk(), 'skyline-list-phone': softLondon(720, 250, { w: 46, sx: 560, r: 100, bx: 250, dx: 610, s: .6, bus: 180, bg: '#F9F8F6', f: .45 }), 'skyline-list': softLondon(1200, 330, { w: 46, sx: 960, r: 135, bx: 850, dx: 1125, s: .78, bus: 765, bg: '#F9F8F6', f: .45 }), ...Object.fromEntries(Object.entries(scenes).map(([k, f]) => [k, f()])) };
+  const art = { 'skyline-pier': brighton(1200, 330, { w: 50, x: 470, s: .67, sx: 700, r: 118, wx: 330, ws: .66, beach: 880, chairs: [1022, 1060], cs: .8, bg: '#F9F8F6', f: .2 }), 'skyline-pier-phone': brighton(720, 256, { w: 52, x: 98, s: .635, sx: 330, r: 118, wx: 8, ws: .62, beach: 440, chairs: [596, 640], cs: .85, bg: '#F9F8F6', f: .2 }), 'strip': strip(), ...Object.fromEntries(Object.entries(obj).map(([k, [w, h, b]]) => ['spot-' + k, svg(w, h, b, 1)])), ...Object.fromEntries(Object.entries(spots).filter(([k]) => !k.endsWith('box')).map(([k, f]) => ['spot-' + k, f()])), 'skyline': skyline(1600, 760), 'skyline-phone': skylineTall(), 'poster-library': posters.library(), 'poster-b2': posters.b2(), 'poster-uk': posters.uk(), 'skyline-list-phone': softLondon(720, 250, { w: 46, sx: 560, r: 100, bx: 250, dx: 610, s: .6, bus: 180, bg: '#F9F8F6', f: .45 }), 'skyline-list': softLondon(1200, 330, { w: 46, sx: 960, r: 135, bx: 850, dx: 1125, s: .78, bus: 765, bg: '#F9F8F6', f: .45 }), ...Object.fromEntries(Object.entries(scenes).map(([k, f]) => [k, f()])) };
   const b = await chromium.launch(), p = await b.newPage({ deviceScaleFactor: 2 });
   for (const [n, svg] of Object.entries(art)) { const [, w, h] = svg.match(/width="(\d+)" height="(\d+)"/); await p.setViewportSize({ width: +w, height: +h }); await p.setContent('<style>' + (process.env.FONTS ? fs.readFileSync(process.env.FONTS, 'utf8') : '') + '</style><style>*{margin:0}svg{display:block}</style>' + svg); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: `${out}/${n}.png`, omitBackground: true }); }
   await b.close();
