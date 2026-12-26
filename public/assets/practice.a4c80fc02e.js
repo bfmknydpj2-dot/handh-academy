@@ -78,7 +78,7 @@ if(!lv)["b1","b2"].forEach(function(c){mk("button","btn o","Take the free "+Z[c]
 L.forEach(function(c){var r=mk("div","row","",h);r.style.gridTemplateColumns="1fr auto";var d=mk("div","","",r);mk("h3","",Z[c].n,d);mk("p","",Z[c].c+", live online",d);var p=mk("div","","",r);p.style.textAlign="right";mk("p","price",Z[c].p,p);mk("button","btn o","Take the free test",p).onclick=function(){location.href="/free-level-test?course="+c}});
 if(L.length==2)mk("p","","Both together: £"+(parseInt(Z[L[0]].p.slice(1))+parseInt(Z[L[1]].p.slice(1)))+".",h);
 if(u==2&&g<2)mk("p","","The Life in the UK test is often required for settlement and citizenship. Check GOV.UK for your route.",h);
-mk("p","","General guidance, not immigration advice. Check GOV.UK for your own route. Prices are examples and may change.",h).style.color="var(--muted)";
+mk("p","","General guidance, not immigration advice. Check GOV.UK for your own route. Prices may change.",h).style.color="var(--muted)";
 mk("button","btn o","Start again",h).onclick=function(){cfa=[];cf()}}
 /* 2: countdown and planner */
 function cd(){var N=new Date(),t0=new Date(N.getFullYear(),N.getMonth(),N.getDate()),d=Math.round((new Date(2027,2,26)-t0)/864e5),h=+$("ch").value,g=Math.max(1,+$("cg").value||200);$("chv").textContent=h;

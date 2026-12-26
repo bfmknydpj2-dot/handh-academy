@@ -226,11 +226,23 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#1B4332}
 .pt .pg2{margin-top:10px;color:var(--g);font-weight:500;text-decoration:underline;text-underline-offset:4px}
 .pc:hover{border-color:var(--g)}.pc:hover .pg2{text-decoration-thickness:2px}.pc:focus-visible{outline:3px solid var(--g);outline-offset:3px}
 .chead{display:grid;gap:28px}.chead img{display:block;width:100%;height:300px;object-fit:cover;object-position:50% 100%;border:10px solid #fff;outline:1px solid var(--line)}
-@media(min-width:900px){
+@media(min-width:600px){
 .scene{min-height:min(47.5vw,910px);padding-bottom:0}
 .scene .htext{position:relative;z-index:1;max-width:800px;padding-bottom:calc(16vw + 24px)}
 .scene picture{position:absolute;bottom:0;margin:0}
 .scene h1.big{font-size:clamp(3rem,6vw,5.6rem);max-width:8.4em}.scene .htext{max-width:min(800px,57vw)}
+}
+@media(min-width:600px) and (max-width:899px){.scene{padding-top:36px}.scene h1.big{font-size:clamp(2.4rem,6vw,3.4rem)}}
+@media(max-width:599px){
+.scene{min-height:179.5vw;padding-top:34px}
+.scene picture{position:absolute;bottom:0;margin:0}
+.scene .htext{position:relative;z-index:1;max-width:60vw;padding-bottom:41vw}
+.scene h1.big{font-size:min(11.2vw,3.1rem);line-height:1.03;margin-bottom:20px}
+.scene .lead{font-size:1.12rem;line-height:1.55}
+.scene .cta{display:grid;justify-items:start;gap:12px;margin-top:22px}.scene .btn{padding:13px 18px;white-space:nowrap}
+}
+@media(max-width:350px){.scene .btn{padding:12px 14px;font-size:.92rem}}
+@media(min-width:900px){
 .posters{grid-template-columns:repeat(3,1fr);gap:28px}
 .chead{grid-template-columns:1fr 340px;gap:64px;align-items:center}.chead img{height:auto}
 }
@@ -239,3 +251,6 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#1B4332}
 @media(min-width:700px) and (max-width:899px){.posters{grid-template-columns:repeat(3,1fr);gap:16px}.pt b{font-size:1.35rem}}
 @media(min-width:1920px){.scene picture{background:linear-gradient(var(--g),var(--g)) 0 100%/100% 40px no-repeat}.scene .sky{width:1916px;margin:0 auto;-webkit-mask:linear-gradient(90deg,transparent,#000 90px calc(100% - 90px),transparent);mask:linear-gradient(90deg,transparent,#000 90px calc(100% - 90px),transparent)}}
 .band .cdd i{background:rgba(249,248,246,.28)}.band .cdd i.on{background:#F9F8F6}
+
+/* Closes a hairline gap on screens with an odd width */
+.band,.scene picture{width:calc(100vw + 2px)}

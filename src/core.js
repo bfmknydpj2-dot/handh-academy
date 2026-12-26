@@ -23,7 +23,7 @@ if(/b1|citizen/.test(q))return "Our B1 English course (20 live classes) suits IL
 if(/life in the uk|handbook|mock|history/.test(q))return "Our Life in the UK Test course has 10 live classes covering all 5 handbook chapters, memory techniques and 24-question timed mock tests. You book the official test separately with the UK government.";
 if(/which|choose|level|need|start|begin|how do i/.test(q))return "The best start is the free level test: 10 questions, a fresh set each time, instant result. Open the Free level test page, pick B1, B2 or Life in the UK, and then you can enrol if it suits you.";
 if(/test|quiz/.test(q))return "Each course has a free 10-question test with an instant result. Find it on the Free level test page.";
-if(/zoom|teams|online|platform|class|group|tutor|teacher/.test(q))return "Classes are live on Zoom or Microsoft Teams with a UK-based tutor, in small groups. You receive the link by email.";
+if(/zoom|teams|online|platform|class|group|tutor|teacher/.test(q))return "Classes are live on Zoom or Microsoft Teams with a live tutor, in small groups. You receive the link by email.";
 if(/miss|cancel|resched|late/.test(q))return "Tell us at least 24 hours before and we will arrange another time.";
 if(/contact|email|phone|whatsapp|talk/.test(q))return "You can email info@handhacademy.com and we will reply as soon as we can.";
 return "I am not sure about that. You can ask about our courses, prices, the free level test or class times, or email info@handhacademy.com.";}

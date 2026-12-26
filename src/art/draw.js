@@ -102,6 +102,18 @@ function skyline(W, H, phone) {
   s += T(phone ? 60 : 560, y + 9, phone ? .8 : .95, P('M0 0L10 16H112L128 -3H20L18 0Z', C.ink) + R(24, -16, 58, 15, C.gold) + rep(4, (j) => R(29 + j * 13, -12, 8, 7, C.g)) + R(88, -30, 11, 28, C.red) + R(88, -26, 11, 5, C.gold));
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${s}</svg>`;
 }
+// Phones: a tall picture, so the clock tower stands beside the headline
+function skylineTall() {
+  const W = 390, H = 700, y = 672, tx = 334; let s = `<circle cx="${tx + 6}" cy="${y - 402}" r="104" fill="${C.sun}"/>`;
+  s += cloud(266, y - 338, 60, C.cream) + cloud(350, y - 455, 70, C.cream) + gulls(236, y - 560, .62, C.mid);
+  const roofs = [30, 20, 36, 24, 40, 22, 32]; let x = -6, i = 0; while (x < W) { const w = 24 + (i * 17) % 22, h = roofs[i % 7]; s += R(x, y - h, w + 1, h, i % 2 ? '#DDE7DF' : '#D2DFD5') + (i % 3 ? '' : P(`M${x} ${y - h}L${x + w / 2} ${y - h - 9}L${x + w} ${y - h}Z`, '#DDE7DF')); x += w; i++; }
+  s += T(92, y, .4, towerBridge(far)) + T(68, y - 17, .235, bus());
+  s += T(214, y, .42, dome(far)) + T(248, y, .5, palace(124, near)) + T(tx, y, .9, clockTower(day));
+  s += R(tx + 38, y - 24, 40, 24, C.mid) + R(tx + 38, y - 28, 40, 5, C.soft) + rep(4, (j) => R(tx + 41 + j * 6, y - 35, 1.8, 8, C.mid)) + R(tx + 38, y - 36, 40, 2, C.mid);
+  s += R(0, y, W, H - y, C.g) + rep(9, (j) => ripple((j * 83) % W, y + 6 + (j * 5) % 16, 18 + (j * 17) % 30, j % 3 ? C.mid : C.soft, .8)) + rep(4, (j) => ripple(tx - 20 + j * 4, y + 4 + j * 6, 40 - j * 8, C.gold, .8));
+  s += T(150, y + 6, .52, P('M0 0L10 16H112L128 -3H20L18 0Z', C.ink) + R(24, -16, 58, 15, C.gold) + rep(4, (j) => R(29 + j * 13, -12, 8, 7, C.g)) + R(88, -30, 11, 28, C.red) + R(88, -26, 11, 5, C.gold));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W * 2}" height="${H * 2}">${s}</svg>`;
+}
 const rays = (cx, cy, n, r, f, from, to) => rep(n, (i) => { const a = from + (to - from) * i / n, b = a + (to - from) / n / 2; return P(`M${cx} ${cy}L${cx + Math.cos(a) * r} ${cy + Math.sin(a) * r}L${cx + Math.cos(b) * r} ${cy + Math.sin(b) * r}Z`, f); });
 const frame = (bg, b) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760">${R(0, 0, 600, 760, bg)}${b}</svg>`;
 const posters = {
@@ -140,7 +152,7 @@ const posters = {
 };
 (async () => {
   const out = path.join(__dirname, 'png'); fs.mkdirSync(out, { recursive: true });
-  const art = { 'skyline': skyline(1600, 760), 'skyline-phone': skyline(780, 640, true), 'poster-library': posters.library(), 'poster-b2': posters.b2(), 'poster-uk': posters.uk() };
+  const art = { 'skyline': skyline(1600, 760), 'skyline-phone': skylineTall(), 'poster-library': posters.library(), 'poster-b2': posters.b2(), 'poster-uk': posters.uk() };
   const b = await chromium.launch(), p = await b.newPage({ deviceScaleFactor: 2 });
   for (const [n, svg] of Object.entries(art)) { const [, w, h] = svg.match(/width="(\d+)" height="(\d+)"/); await p.setViewportSize({ width: +w, height: +h }); await p.setContent('<style>*{margin:0}svg{display:block}</style>' + svg); await p.screenshot({ path: `${out}/${n}.png`, omitBackground: true }); }
   await b.close();
