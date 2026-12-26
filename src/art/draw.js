@@ -207,9 +207,6 @@ const scenes = {
   'wide-b1': () => sceneLib(1200, 480, { s: .92, w: 72, cx: 900, bw: 640, r: 138, lp: [-250, 250], k: 1 }),
   'wide-b2': () => sceneB2(1200, 480, { s: .84, w: 62, cx: 955, c: [[660, 90, 110], [1090, 60, 110]], g: [945, 70, .9], k: 1 }),
   'wide-uk': () => sceneUk(1200, 480, { s: .8, w: 62, x: 626, f: .8, b: 700, l: 596, m: [560, 84, 34], st: 30, sh: 300, q: (x, y) => x < 545 && y > 26, k: 1 }),
-  'ban-b1': () => sceneLib(720, 260, { s: .56, w: 38, cx: 566, bw: 390, r: 88, lp: [-250, 250], k: 1 }),
-  'ban-b2': () => sceneB2(720, 260, { s: .62, w: 36, cx: 560, k: 1 }),
-  'ban-uk': () => sceneUk(720, 260, { s: .43, w: 32, x: 416, f: .5, b: 452, l: 400, m: [690, 24, 13], st: 14, sh: 150, q: (x) => x < 350, k: 1 }),
 };
 
 const bare = (h) => { let b = h.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/^<circle[^>]*\/>/, ''); for (let i = 0; i < 6; i++) b = b.replace(/^<rect[^>]*\/>/, ''); return T(-150, -427, 1, b); };
@@ -225,14 +222,15 @@ Object.assign(scenes, {
   'tall-con': () => street(600, 1700, { ...CT, s: .88, w: 60, cx: 420, f: 1, t: [[80, 1.05], [560, .9]], c: [[70, 1400, 110]], l: [230], k: .75 }),
   'wide-faq': () => street(1200, 480, { ...FQ, s: .98, w: 58, cx: 905, f: .9, t: [[690, 1.2], [1130, 1.35]], c: [[640, 90, 120], [1050, 70, 110]], l: [1035], k: 1 }),
   'wide-con': () => street(1200, 480, { ...CT, s: .98, w: 58, cx: 905, f: .9, t: [[1090, 1.35], [700, .95]], c: [[660, 100, 120], [1050, 60, 110]], l: [770], k: 1 }),
-  'mid-b1': () => sceneLib(720, 316, { s: .56, w: 40, cx: 566, bw: 390, r: 88, lp: [-250, 250], k: 1 }),
-  'mid-b2': () => sceneB2(720, 316, { s: .56, w: 38, cx: 585, k: 1 }),
-  'mid-uk': () => sceneUk(720, 316, { s: .46, w: 36, x: 416, f: .5, b: 456, l: 398, m: [470, 46, 20], st: 14, sh: 60, q: (x) => x < 400, k: 1 }),
 });
 
+// One soft picture that sits under the list of courses, on the page itself
+const soft2 = { ...far, lit: '#C6D6CB', body: '#A9C2B1', dark: '#8FAD9B', roof: '#7FA28D', roofD: '#6E927D', ink: '#7A9D88', stone: '#9FBBA9', steel: '#7FA28D' };
+const mix = (h, k, bg) => { const p = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)), q = p(bg); return '#' + p(h).map((v, i) => Math.round(v + (q[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+const softLondon = (W, H, o) => { const y = H - o.w, m = (h) => mix(h, o.f, o.bg), k = Object.fromEntries(Object.entries(soft2).map(([a, v]) => [a, m(v)])); return svg(W, H, `<circle cx="${o.sx}" cy="${y - 70}" r="${o.r}" fill="${mix(C.sun, o.f * .75, o.bg)}"/>` + T(o.bx, y, o.s, towerBridge(k)) + T(o.dx, y, o.s * 1.05, dome(k)) + R(0, y, W, o.w, m('#A9C4B2')) + rep(Math.round(W / 60), (j) => ripple((j * 151) % W, y + 8 + (j * 13) % (o.w - 14), 24 + (j * 17) % 40, m('#D3E0D6'))) + T(o.bus, y - 30 * o.s * 1.05, o.s * .62, bus({ r: mix(C.red, o.f * .55, o.bg), d: mix(C.redD, o.f * .55, o.bg), ink: mix(C.ink, o.f * .55, o.bg), win: '#F6F0E2' })), 1); };
 (async () => {
   const out = path.join(__dirname, 'png'); fs.mkdirSync(out, { recursive: true });
-  const art = { 'strip': strip(), ...Object.fromEntries(Object.entries(spots).filter(([k]) => !k.endsWith('box')).map(([k, f]) => ['spot-' + k, f()])), 'skyline': skyline(1600, 760), 'skyline-phone': skylineTall(), 'poster-library': posters.library(), 'poster-b2': posters.b2(), 'poster-uk': posters.uk(), ...Object.fromEntries(Object.entries(scenes).map(([k, f]) => [k, f()])) };
+  const art = { 'strip': strip(), ...Object.fromEntries(Object.entries(spots).filter(([k]) => !k.endsWith('box')).map(([k, f]) => ['spot-' + k, f()])), 'skyline': skyline(1600, 760), 'skyline-phone': skylineTall(), 'poster-library': posters.library(), 'poster-b2': posters.b2(), 'poster-uk': posters.uk(), 'skyline-list-phone': softLondon(720, 250, { w: 46, sx: 560, r: 100, bx: 250, dx: 610, s: .6, bus: 180, bg: '#F9F8F6', f: .45 }), 'skyline-list': softLondon(1200, 330, { w: 46, sx: 960, r: 135, bx: 850, dx: 1125, s: .78, bus: 765, bg: '#F9F8F6', f: .45 }), ...Object.fromEntries(Object.entries(scenes).map(([k, f]) => [k, f()])) };
   const b = await chromium.launch(), p = await b.newPage({ deviceScaleFactor: 2 });
   for (const [n, svg] of Object.entries(art)) { const [, w, h] = svg.match(/width="(\d+)" height="(\d+)"/); await p.setViewportSize({ width: +w, height: +h }); await p.setContent('<style>' + (process.env.FONTS ? fs.readFileSync(process.env.FONTS, 'utf8') : '') + '</style><style>*{margin:0}svg{display:block}</style>' + svg); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: `${out}/${n}.png`, omitBackground: true }); }
   await b.close();
