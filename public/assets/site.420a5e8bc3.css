@@ -234,7 +234,8 @@ input[type=range]{padding:0;border:0;background:none;accent-color:#1B4332}
 .posters{grid-template-columns:repeat(3,1fr);gap:28px}
 .chead{grid-template-columns:1fr 340px;gap:64px;align-items:center}.chead img{height:auto}
 }
-@media(max-width:899px){.pc img{aspect-ratio:1/1;object-fit:cover;object-position:50% 100%}.pc[href="/b1-english"] img{object-position:50% 0}}
-@media(max-width:899px){#pg-b1-english .chead img{object-position:50% 0}}
+/* Phones: the course name leads and the picture sits beside it */
+@media(max-width:699px){.posters{gap:14px}.pc{grid-template-columns:112px 1fr;gap:16px;padding:10px;align-items:center}.pc img{height:148px;object-fit:cover}.pc[href="/b1-english"] img{object-position:50% 100%}.pt{padding:0;gap:1px}.pt b{font-size:1.4rem}.pt>span{font-size:.95rem;line-height:1.45}.pt .pg2{margin-top:6px}.chead{gap:18px}.chead img{height:170px;border-width:6px;object-position:50% 62%}#pg-b1-english .chead img{object-position:50% 58%}#pg-life-in-the-uk .chead img{object-position:50% 92%}}
+@media(min-width:700px) and (max-width:899px){.posters{grid-template-columns:repeat(3,1fr);gap:16px}.pt b{font-size:1.35rem}}
 @media(min-width:1920px){.scene picture{background:linear-gradient(var(--g),var(--g)) 0 100%/100% 40px no-repeat}.scene .sky{width:1916px;margin:0 auto;-webkit-mask:linear-gradient(90deg,transparent,#000 90px calc(100% - 90px),transparent);mask:linear-gradient(90deg,transparent,#000 90px calc(100% - 90px),transparent)}}
 .band .cdd i{background:rgba(249,248,246,.28)}.band .cdd i.on{background:#F9F8F6}

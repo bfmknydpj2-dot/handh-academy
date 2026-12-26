@@ -107,6 +107,27 @@ const frame = (bg, b) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6
 const posters = {
   b1: () => frame('#C5D6CA', rays(330, 330, 18, 900, '#D3E0D6', 0, Math.PI * 2) + cloud(40, 180, 150, C.cream) + cloud(430, 110, 150, C.cream) + cloud(20, 440, 120, C.cream) + gulls(80, 290, 1.2, C.mid) +
     T(-30, 760, 1.55, palace(260, { ...near, body: '#8FAE9B', dark: '#6E927D', lit: '#B7CDBE', roof: C.mid, ink: C.mid })) + T(355, 960, 1.42, clockTower(day)) + P('M0 760V690Q60 640 120 690Q170 650 230 700Q270 680 300 760Z', C.g) + P('M440 760Q470 670 540 690Q580 660 600 680V760Z', C.g)),
+  library: () => { // the old British Library reading room, with its round dome
+    const pt = (u, v) => { const c = Math.cos(v * Math.PI / 2), q = Math.sin(v * Math.PI / 2), b = 330 - 74 * u * u; return [300 + (62 + 330 * c) * u, b + (44 - b) * q]; };
+    const poly = (u0, u1, v0, v1, f, o = '') => { const up = rep(9, (i) => 'L' + pt(u0, v0 + (v1 - v0) * i / 8).join(' ')), dn = rep(9, (i) => 'L' + pt(u1, v1 - (v1 - v0) * i / 8).join(' ')); return P('M' + (up + dn).slice(1) + 'Z', f, o); };
+    const N = 9, U = (i) => -1.22 + 2.44 * i / N; let s = R(0, 0, 600, 760, C.pale);
+    for (let i = 0; i < N; i++) { const a = U(i), b = U(i + 1), m = b - a; s += poly(a, b, 0, 1, i % 2 ? '#C5D6CA' : '#D9E5DC') + poly(a + m * .12, b - m * .12, .5, .9, i % 2 ? '#D9E5DC' : '#C5D6CA');
+      const [x0, y0] = pt(a + m * .22, .04), [x1, y1] = pt(b - m * .22, .04), [x2, y2] = pt(b - m * .22, .34), [x3, y3] = pt(a + m * .22, .34), [tx, ty] = pt((a + b) / 2, .45);
+      s += P(`M${x0} ${y0}L${x3} ${y3}Q${tx} ${ty - 12} ${x2} ${y2}L${x1} ${y1}Z`, C.sun) + L(`M${x0} ${y0}L${x3} ${y3}Q${tx} ${ty - 12} ${x2} ${y2}L${x1} ${y1}Z M${(x0 + x1) / 2} ${(y0 + y1) / 2}L${(x2 + x3) / 2} ${Math.min(y2, y3) - 8}M${(x0 + x3) / 2} ${(y0 + y3) / 2}L${(x1 + x2) / 2} ${(y1 + y2) / 2}`, C.cream, 3.5); }
+    for (let i = 0; i <= N; i++) s += L('M' + rep(13, (j) => 'L' + pt(U(i), j / 12).join(' ')).slice(1), C.brass, 5);
+    s += `<ellipse cx="300" cy="44" rx="84" ry="25" fill="${C.brass}"/><ellipse cx="300" cy="44" rx="72" ry="19" fill="${C.cream}"/>` + rep(6, (i) => L(`M300 44L${300 + 72 * Math.cos(i * Math.PI / 3)} ${44 + 19 * Math.sin(i * Math.PI / 3)}`, C.gold, 2.5));
+    const row = (y, k) => (x) => y - k * ((x - 300) / 330) ** 2, band = (y, k, h, f) => { const r = row(y, k); return P(`M-10 ${r(-10)}Q300 ${2 * y - r(-10)} 610 ${r(610)}V${r(610) + h}Q300 ${2 * (y + h) - r(-10) - h} -10 ${r(-10) + h}Z`, f); };
+    s += band(330, 62, 300, C.g);
+    const cols = [C.brass, C.red, C.mid, C.gold, C.soft, C.redD, C.sage, '#C9A96E', C.mid, C.gold];
+    [[372, 52, 34], [418, 41, 34], [474, 28, 38], [522, 17, 38], [570, 6, 38]].forEach(([y, k, h], r) => { const f = row(y, k); let x = -8, i = r * 5; while (x < 606) { const w = 7 + (i * 7) % 6, hh = h - 4 - (i * 5) % 9; if (i % 13 !== 6) s += R(x, f(x) - hh, w, hh + 3, cols[(i * 3 + r) % 10]) + (i % 4 ? '' : R(x, f(x) - hh + 6, w, 2.5, C.cream)); x += w + 1.4; i++; } s += band(y, k, 5, '#C9A96E'); });
+    s += band(330, 62, 12, C.cream) + band(424, 39, 14, C.cream) + rep(52, (i) => R(i * 12 - 6, row(424, 39)(i * 12) - 15, 2.4, 16, C.gold)) + band(409, 39, 3, C.gold);
+    [-15, 92, 196, 404, 508, 615].forEach((x) => { const y = row(336, 61)(x); s += R(x - 9, y, 18, 260, C.cream) + R(x + 3, y, 6, 260, C.gold) + R(x - 13, y, 26, 9, C.cream); });
+    s += R(0, 580, 600, 180, C.ink);
+    const reader = (x, y, k, top, hair) => T(x, y, k, P('M-46 60Q-48 4 -20 -4H20Q48 4 46 60Z', top) + R(-8, -18, 16, 18, '#C99A73') + `<ellipse cx="0" cy="-34" rx="19" ry="22" fill="${hair}"/>`);
+    const deskLamp = (x, y, k) => T(x, y, k, P('M-60 62L-26 -14H26L60 62Z', C.sun, 'opacity=".28"') + R(-2.5, -16, 5, 78, C.brass) + R(-17, 58, 34, 6, C.brass) + P('M-34 -10Q-30 -36 0 -36T34 -10Z', C.soft) + P('M8 -36Q30 -34 34 -10H16Z', C.mid) + R(-34, -12, 68, 4, C.gold));
+    s += reader(118, 590, .72, C.mid, '#2A2320') + reader(482, 590, .72, C.gold, '#5A3B28') + R(40, 622, 520, 12, '#C9A96E') + R(40, 634, 520, 20, '#8A6A3C') + deskLamp(205, 580, .68) + deskLamp(395, 580, .68);
+    s += P('M20 688H580L640 720H-40Z', '#C9A96E') + R(-40, 718, 680, 50, '#8A6A3C') + deskLamp(110, 636, 1.05) + deskLamp(490, 636, 1.05) + P('M222 700L236 674Q270 664 300 676Q330 664 364 674L378 700Q336 690 300 702Q264 690 222 700Z', C.cream) + L('M300 676V702M250 682l34 -2M248 689l36 -2M316 680l34 2M316 687l36 2', C.sage, 2.4) + reader(300, 716, 1.1, C.red, '#2A2320');
+    return frame(C.pale, s); },
   b2: () => frame('#D9BE8C', `<circle cx="300" cy="400" r="330" fill="#E2CB9E"/><circle cx="300" cy="400" r="235" fill="#EBD9B0"/><circle cx="300" cy="400" r="140" fill="${C.cream}"/>` + cloud(20, 120, 170, '#F1E4C6') + cloud(420, 170, 150, '#F1E4C6') +
     T(300, 610, 1.18, towerBridge({ ...near, lit: '#8FB09C', body: C.mid, dark: '#2A5541', roof: C.g, roofD: C.ink, ink: C.ink, stone: C.mid, steel: C.g }, true)) +
     R(0, 608, 600, 152, C.g) + rep(8, (j) => ripple(300 - (120 - j * 12) / 2, 620 + j * 17, 120 - j * 12, C.gold)) + rep(16, (j) => ripple((j * 151) % 600, 624 + (j * 23) % 126, 40 + (j * 17) % 50, C.mid)) +
@@ -119,7 +140,7 @@ const posters = {
 };
 (async () => {
   const out = path.join(__dirname, 'png'); fs.mkdirSync(out, { recursive: true });
-  const art = { 'skyline': skyline(1600, 760), 'skyline-phone': skyline(780, 640, true), 'poster-b1': posters.b1(), 'poster-b2': posters.b2(), 'poster-uk': posters.uk() };
+  const art = { 'skyline': skyline(1600, 760), 'skyline-phone': skyline(780, 640, true), 'poster-library': posters.library(), 'poster-b2': posters.b2(), 'poster-uk': posters.uk() };
   const b = await chromium.launch(), p = await b.newPage({ deviceScaleFactor: 2 });
   for (const [n, svg] of Object.entries(art)) { const [, w, h] = svg.match(/width="(\d+)" height="(\d+)"/); await p.setViewportSize({ width: +w, height: +h }); await p.setContent('<style>*{margin:0}svg{display:block}</style>' + svg); await p.screenshot({ path: `${out}/${n}.png`, omitBackground: true }); }
   await b.close();
