@@ -177,9 +177,62 @@ const spots = {
   level: () => icon(P('M30 128V108H54V88H78V68H102V48H128V128Z', C.g) + P('M30 108H54V113H30ZM54 88H78V93H54ZM78 68H102V73H78ZM102 48H128V53H102Z', C.gold) + R(113, 16, 3.5, 33, C.ink) + P('M116 17H138L132 25L138 33H116Z', C.red))
 };
 const icon = (b) => svg(160, 160, `<circle cx="80" cy="80" r="76" fill="${C.pale}"/>` + b, 1.5);
+// Scenes with clear space for words. tall: words above. wide: words on the left. banner: words on the left, short.
+const bk2 = { ...near, lit: '#8FB09C', body: C.mid, dark: '#2A5541', roof: C.g, roofD: C.ink, ink: C.ink, stone: C.mid, steel: C.g };
+const boat = P('M-4 0L8 24H100L114 0Z', C.ink) + R(52, -86, 3.5, 88, C.ink) + P('M49 -84V-8H8Q38 -40 49 -84Z', C.red) + P('M59 -78V-8H98Q70 -36 59 -78Z', C.redD);
+const sceneB2 = (W, H, o) => { const y = H - o.w, s = o.s, cy = y - 118 * s; return svg(W, H, R(0, 0, W, H, '#D9BE8C') + [[330, '#E0C898'], [225, C.sun], [122, C.cream]].map(([r, f]) => `<circle cx="${o.cx}" cy="${cy}" r="${r * s}" fill="${f}"/>`).join('') + (o.c || []).map((c) => cloud(...c, '#F1E4C6')).join('') + (o.g ? gulls(...o.g, C.mid) : '') + T(o.cx, y + 2, s, towerBridge(bk2, true)) + R(0, y, W, o.w, C.g) + rep(4, (j) => ripple(o.cx - (100 - j * 22) * s / 2, y + o.w * (.14 + j * .2), (100 - j * 22) * s, C.gold)) + rep(Math.round(W / 42), (j) => ripple((j * 151) % W, y + 8 + (j * 13) % (o.w - 14), 24 + (j * 17) % 40, C.mid)) + T(o.cx - 54 * s * .7, y + o.w * .42, s * .7, boat), o.k); };
+const house = (i) => { const b = i % 2 ? '#CDB07A' : '#E2CFA2', q = i % 2 ? '#A98A52' : '#C3A668'; return R(0, -330, 157, 330, b) + R(148, -330, 9, 330, q) + R(0, -338, 157, 13, C.cream) + P('M6 -338L20 -376H136L150 -338Z', C.ink) + R(112, -414, 26, 44, q) + rep(3, (c) => R(114 + c * 8, -423, 5, 10, C.red)) + R(58, -366, 38, 28, i % 3 == 1 ? C.sun : C.mid) + L('M77 -366V-338M58 -352H96', C.cream, 2.5) + rep(2, (j) => rep(2, (c) => { const x = 22 + c * 66, y = -308 + j * 92, on = (i * 3 + j * 2 + c) % 4 == 1; return R(x - 5, y - 7, 52, 7, C.cream) + R(x, y, 42, 66, on ? C.sun : C.g) + L(`M${x + 21} ${y}V${y + 66}M${x} ${y + 33}H${x + 42}`, C.cream, 3) + R(x - 5, y + 66, 52, 5, C.cream); })) + R(0, -134, 157, 134, C.cream) + R(148, -134, 9, 134, '#DAD5C8') + P('M88 0V-94Q108 -116 128 -94V0Z', [C.red, C.mid, C.g][i % 3]) + R(22, -106, 46, 66, C.g) + L('M45 -106V-40M22 -73H68', C.cream, 3); };
+const sceneUk = (W, H, o) => { const s = o.s, y = H - o.w; let r = R(0, 0, W, H, C.g) + rep(o.st || 14, (i) => (o.q && o.q((i * 137 + 30) % W, (i * 53) % (o.sh || H * .5) + 10)) ? '' : `<circle cx="${(i * 137 + 30) % W}" cy="${(i * 53) % (o.sh || H * .5) + 10}" r="${1.2 + i % 3 * .5}" fill="${C.gold}" opacity=".7"/>`);
+  if (o.m) r += `<circle cx="${o.m[0]}" cy="${o.m[1]}" r="${o.m[2]}" fill="${C.sun}"/><circle cx="${o.m[0] + o.m[2] * .43}" cy="${o.m[1] - o.m[2] * .24}" r="${o.m[2] * .9}" fill="${C.g}"/>`;
+  if (o.x) { let x = -8, i = 0; while (x < o.x) { const w = 34 + (i * 37) % 34, h = [40, 26, 52, 32, 60, 30][i % 6] * o.f; r += R(x, y - h, w + 1, h, i % 2 ? '#28533F' : '#234B39') + (i % 3 ? R(x + w * .6, y - h - 9, 6, 10, '#234B39') : P(`M${x} ${y - h}L${x + w / 2} ${y - h - 13}L${x + w} ${y - h}Z`, '#28533F')); x += w; i++; } }
+  if (o.d) r += T(...o.d, dome({ lit: '#4C7560', body: '#3F6B55', dark: '#315A46', roof: '#2F5844', roofD: '#274E3B', gold: C.brass, ink: '#274E3B' }));
+  for (let i = 0; o.x + i * 157 * s < W; i++) r += T(o.x + i * 157 * s, y, s, house(i));
+  return svg(W, H, r + R(0, y, W, o.w * .24, '#8FAE9B') + R(0, y + o.w * .24, W, o.w, C.ink) + rep(Math.ceil(W / (112 * s)), (i) => R(i * 112 * s - 10, y + o.w * .74, 60 * s, 4 * s, C.gold)) + (o.l ? T(o.l, y + o.w * .2, s * 1.55, lamp('#0C2215', C.sun)) : '') + T(o.b, y + o.w * .52, s * 1.62, bus()), o.k); };
+const sceneLib = (W, H, o) => { const s = o.s, y = H - o.w, bw = o.bw, bx = o.cx - bw / 2, bh = 208 * s, wall = '#D5E1D7'; let r = R(0, 0, W, H, wall);
+  // round window over the shelves, like half of the old dome
+  const cy = y - bh - 12 * s, rad = o.r; r += `<path d="M${o.cx - rad} ${cy}A${rad} ${rad} 0 0 1 ${o.cx + rad} ${cy}Z" fill="${C.brass}"/><path d="M${o.cx - rad * .95} ${cy}A${rad * .95} ${rad * .95} 0 0 1 ${o.cx + rad * .95} ${cy}Z" fill="${C.sun}"/><path d="M${o.cx - rad * .66} ${cy}A${rad * .66} ${rad * .66} 0 0 1 ${o.cx + rad * .66} ${cy}Z" fill="#F3E8CB"/><path d="M${o.cx - rad * .66} ${cy}A${rad * .66} ${rad * .66} 0 0 1 ${o.cx + rad * .66} ${cy}" fill="none" stroke="${C.cream}" stroke-width="${4 * s}"/><path d="M${o.cx - rad * .24} ${cy}A${rad * .24} ${rad * .24} 0 0 1 ${o.cx + rad * .24} ${cy}Z" fill="${C.brass}"/>` + rep(9, (i) => { const a = Math.PI * (i + 1) / 10; return L(`M${o.cx - Math.cos(a) * rad * .24} ${cy - Math.sin(a) * rad * .24}L${o.cx - Math.cos(a) * rad * .96} ${cy - Math.sin(a) * rad * .96}`, C.cream, 4 * s); });
+  r += R(bx - 10 * s, cy, bw + 20 * s, 14 * s, C.cream) + R(bx - 10 * s, cy + 11 * s, bw + 20 * s, 3 * s, C.gold) + R(bx, cy + 14 * s, bw, bh, C.g);
+  const cols = [C.brass, C.red, C.mid, C.gold, C.soft, C.redD, C.sage, '#C9A96E', C.mid, C.gold];
+  rep(5, (q) => { const b = cy + 14 * s + (q + 1) * 40 * s; let x = bx + 2, i = q * 5; while (x < bx + bw - 8 * s) { const w = (7 + (i * 7) % 6) * s, h = (33 - (i * 5) % 9) * s; if (i % 13 !== 6) r += R(x, b - h, w, h, cols[(i * 3 + q) % 10]) + (i % 4 ? '' : R(x, b - h + 6 * s, w, 2.4 * s, C.cream)); x += w + 1.3 * s; i++; } r += R(bx, b, bw, 5 * s, '#C9A96E'); return ''; });
+  const n = Math.max(2, Math.round(bw / (130 * s))); r += rep(n + 1, (i) => { const x = bx + i * bw / n; return R(x - 8 * s, cy + 12 * s, 16 * s, bh, C.cream) + R(x + 3 * s, cy + 12 * s, 5 * s, bh, C.gold); });
+  const rd = (x, yy, k, t, h) => T(x, yy, k, P('M-46 60Q-48 4 -20 -4H20Q48 4 46 60Z', t) + R(-8, -18, 16, 18, '#C99A73') + `<ellipse cx="0" cy="-34" rx="19" ry="22" fill="${h}"/>`);
+  const dl = (x, yy, k) => T(x, yy, k, P('M-60 62L-26 -14H26L60 62Z', C.sun, 'opacity=".3"') + R(-2.5, -16, 5, 78, C.brass) + R(-17, 58, 34, 6, C.brass) + P('M-34 -10Q-30 -36 0 -36T34 -10Z', C.mid) + P('M8 -36Q30 -34 34 -10H16Z', C.g) + R(-34, -12, 68, 4, C.gold));
+  r += R(0, y, W, o.w, C.ink) + rd(o.cx - 150 * s, y - 2, .8 * s, C.mid, '#2A2320') + rd(o.cx + 150 * s, y - 2, .8 * s, C.gold, '#5A3B28') + R(0, y + 34 * s, W, 14 * s, '#C9A96E') + R(0, y + 46 * s, W, o.w, '#8A6A3C') + (o.lp || []).map((d) => dl(o.cx + d * s, y - 24 * s, .9 * s)).join('');
+  r += T(o.cx, y + 34 * s, s * .9, P('M-78 -4L-64 -28Q-30 -38 0 -26Q30 -38 64 -28L78 -4Q36 -12 0 0Q-36 -12 -78 -4Z', C.cream) + L('M-50 -22l34 -2M-52 -15l36 -2M16 -24l34 2M16 -17l36 2', C.sage, 2.4)) + rd(o.cx, y + 48 * s, 1.05 * s, C.red, '#2A2320');
+  return svg(W, H, r, o.k); };
+const scenes = {
+  'tall-b1': () => sceneLib(600, 1500, { s: .92, w: 86, cx: 300, bw: 620, r: 150, lp: [-245, 245], k: .75 }),
+  'tall-b2': () => sceneB2(600, 1500, { s: .76, w: 84, cx: 300, c: [[20, 1190, 110], [470, 1165, 110]], g: [265, 1135, .9], k: .75 }),
+  'tall-uk': () => sceneUk(600, 1500, { s: .68, w: 66, x: 0.01, f: 0, b: 80, l: 505, m: [500, 1100, 32], d: [130, 1182, .5], st: 40, sh: 1160, q: (x, y) => y < 1085, k: .75 }),
+  'wide-b1': () => sceneLib(1200, 480, { s: .92, w: 72, cx: 900, bw: 640, r: 138, lp: [-250, 250], k: 1 }),
+  'wide-b2': () => sceneB2(1200, 480, { s: .84, w: 62, cx: 955, c: [[660, 90, 110], [1090, 60, 110]], g: [945, 70, .9], k: 1 }),
+  'wide-uk': () => sceneUk(1200, 480, { s: .8, w: 62, x: 626, f: .8, b: 700, l: 596, m: [560, 84, 34], st: 30, sh: 300, q: (x, y) => x < 545 && y > 26, k: 1 }),
+  'ban-b1': () => sceneLib(720, 260, { s: .56, w: 38, cx: 566, bw: 390, r: 88, lp: [-250, 250], k: 1 }),
+  'ban-b2': () => sceneB2(720, 260, { s: .62, w: 36, cx: 560, k: 1 }),
+  'ban-uk': () => sceneUk(720, 260, { s: .43, w: 32, x: 416, f: .5, b: 452, l: 400, m: [690, 24, 13], st: 14, sh: 150, q: (x) => x < 350, k: 1 }),
+};
+
+const bare = (h) => { let b = h.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/^<circle[^>]*\/>/, ''); for (let i = 0; i < 6; i++) b = b.replace(/^<rect[^>]*\/>/, ''); return T(-150, -427, 1, b); };
+const tree = (x, y, s, a, b) => T(x, y, s, R(-5, -70, 10, 70, C.brass) + `<circle cx="0" cy="-120" r="58" fill="${a}"/><circle cx="-38" cy="-92" r="36" fill="${a}"/><circle cx="38" cy="-92" r="36" fill="${b}"/><path d="M10 -177A58 58 0 0 1 10 -63Z" fill="${b}"/>`);
+const street = (W, H, o) => { const y = H - o.w; let r = R(0, 0, W, H, o.bg) + `<circle cx="${o.cx}" cy="${y - 215 * o.s}" r="${190 * o.s}" fill="${o.sun}"/>` + o.c.map((c) => cloud(...c, C.cream)).join('');
+  let x = -10, i = 0; while (x < W) { const w = 46 + (i * 37) % 48, h = [58, 40, 76, 46, 84, 50][i % 6] * o.f; r += R(x, y - h, w + 1, h, i % 2 ? o.r1 : o.r2) + (i % 3 ? R(x + w * .6, y - h - 11, 7, 12, o.r2) : P(`M${x} ${y - h}L${x + w / 2} ${y - h - 16}L${x + w} ${y - h}Z`, o.r1)); x += w; i++; }
+  r += o.t.map((t) => tree(t[0], y, t[1], C.mid, C.g)).join('') + rep(Math.ceil(W / 14), (j) => R(j * 14, y - 34 * o.f, 3.5, 34 * o.f, C.g)) + R(0, y - 30 * o.f, W, 4, C.g) + R(0, y - 8, W, 4, C.g);
+  r += R(0, y, W, o.w, '#8FAE9B') + R(0, y + o.w * .5, W, o.w, C.g) + (o.l || []).map((l) => T(l, y + 6, o.s * 1.5, lamp(C.ink, C.sun))).join('') + T(o.cx, y + o.w * .34, o.s, bare(spots[o.k0]())) ;
+  return svg(W, H, r, o.k); };
+const FQ = { k0: 'phonebox', bg: '#D5E1D7', sun: C.sun, r1: '#BFD1C4', r2: '#B3C8BA' }, CT = { k0: 'postbox', bg: '#EBD9B0', sun: '#F6ECD2', r1: '#DCC592', r2: '#D3BA84' };
+Object.assign(scenes, {
+  'tall-faq': () => street(600, 1500, { ...FQ, s: .88, w: 60, cx: 420, f: 1, t: [[90, 1.15], [215, .85]], c: [[40, 1170, 110]], l: [560], k: .75 }),
+  'tall-con': () => street(600, 1700, { ...CT, s: .88, w: 60, cx: 420, f: 1, t: [[80, 1.05], [560, .9]], c: [[70, 1400, 110]], l: [230], k: .75 }),
+  'wide-faq': () => street(1200, 480, { ...FQ, s: .98, w: 58, cx: 905, f: .9, t: [[690, 1.2], [1130, 1.35]], c: [[640, 90, 120], [1050, 70, 110]], l: [1035], k: 1 }),
+  'wide-con': () => street(1200, 480, { ...CT, s: .98, w: 58, cx: 905, f: .9, t: [[1090, 1.35], [700, .95]], c: [[660, 100, 120], [1050, 60, 110]], l: [770], k: 1 }),
+  'mid-b1': () => sceneLib(720, 316, { s: .56, w: 40, cx: 566, bw: 390, r: 88, lp: [-250, 250], k: 1 }),
+  'mid-b2': () => sceneB2(720, 316, { s: .56, w: 38, cx: 585, k: 1 }),
+  'mid-uk': () => sceneUk(720, 316, { s: .46, w: 36, x: 416, f: .5, b: 456, l: 398, m: [470, 46, 20], st: 14, sh: 60, q: (x) => x < 400, k: 1 }),
+});
+
 (async () => {
   const out = path.join(__dirname, 'png'); fs.mkdirSync(out, { recursive: true });
-  const art = { 'strip': strip(), ...Object.fromEntries(Object.entries(spots).map(([k, f]) => ['spot-' + k, f()])), 'skyline': skyline(1600, 760), 'skyline-phone': skylineTall(), 'wide-b2': posters.b2wide(), 'poster-library': posters.library(), 'poster-b2': posters.b2(), 'poster-uk': posters.uk() };
+  const art = { 'strip': strip(), ...Object.fromEntries(Object.entries(spots).filter(([k]) => !k.endsWith('box')).map(([k, f]) => ['spot-' + k, f()])), 'skyline': skyline(1600, 760), 'skyline-phone': skylineTall(), 'poster-library': posters.library(), 'poster-b2': posters.b2(), 'poster-uk': posters.uk(), ...Object.fromEntries(Object.entries(scenes).map(([k, f]) => [k, f()])) };
   const b = await chromium.launch(), p = await b.newPage({ deviceScaleFactor: 2 });
   for (const [n, svg] of Object.entries(art)) { const [, w, h] = svg.match(/width="(\d+)" height="(\d+)"/); await p.setViewportSize({ width: +w, height: +h }); await p.setContent('<style>' + (process.env.FONTS ? fs.readFileSync(process.env.FONTS, 'utf8') : '') + '</style><style>*{margin:0}svg{display:block}</style>' + svg); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: `${out}/${n}.png`, omitBackground: true }); }
   await b.close();
