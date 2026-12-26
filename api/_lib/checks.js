@@ -1,4 +1,4 @@
-// Email and spam checks for the enquiry form.
+// Email checks for the enquiry form.
 const { Resolver } = require('dns').promises;
 
 // Common mistypes of the big email providers.
@@ -59,18 +59,4 @@ async function checkEmail(email, resolver) {
   return null;
 }
 
-// Best-effort limiter, kept in memory by each running copy of the function.
-const hits = new Map();
-function allow(key, limit, windowMs, now = Date.now()) {
-  if (hits.size > 5000) hits.clear();
-  const recent = (hits.get(key) || []).filter((t) => now - t < windowMs);
-  if (recent.length >= limit) {
-    hits.set(key, recent);
-    return false;
-  }
-  recent.push(now);
-  hits.set(key, recent);
-  return true;
-}
-
-module.exports = { checkEmail, allow };
+module.exports = { checkEmail };
