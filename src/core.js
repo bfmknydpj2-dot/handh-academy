@@ -36,7 +36,7 @@ document.querySelectorAll(".c2").forEach(function(c){c.onclick=function(){ask(c.
 try{var s=JSON.parse(sessionStorage.getItem("hh_chat")||"null");if(s&&Array.isArray(s.log)){log=s.log;log.forEach(function(m){add(m[0]==="u"?"u":"b",String(m[1]))});if(s.open&&matchMedia("(min-width:900px)").matches){ap.hidden=false;am.scrollTop=am.scrollHeight}}}catch(e){}
 /* The question button is sand on plain areas and white as soon as it touches a coloured one. */
 var hue=".scene picture,.band,.ptop,.scn,.note,.ob a,.crs picture,.tph,#fc,.why,.strip,.fin",ct=0;
-function chk(){ct=0;var a=ab.getBoundingClientRect(),g=6,on=[].some.call(document.querySelectorAll(hue),function(b){var r=b.getBoundingClientRect();return r.width&&a.right-g>r.left&&a.left+g<r.right&&a.bottom-g>r.top&&a.top+g<r.bottom});ab.classList.toggle("inv",on)}
+function chk(){ct=0;var a=ab.getBoundingClientRect(),g=6,on=[].some.call(document.querySelectorAll(hue),function(b){var r=b.getBoundingClientRect();return r.width&&a.right-g>r.left&&a.left+g<r.right&&a.bottom-g>r.top&&a.top+g<r.bottom});var k=document.querySelector(".scn+.qs,.fcard"),q=k&&k.getBoundingClientRect(),y=(a.top+a.bottom)/2;if(q&&y>q.top&&y<q.bottom)on=false;ab.classList.toggle("inv",on)}
 function chq(){if(!ct)ct=requestAnimationFrame(chk)}
 document.addEventListener("scroll",chq,{passive:true,capture:true});window.addEventListener("resize",chq);window.addEventListener("load",chq);chk();
 })();

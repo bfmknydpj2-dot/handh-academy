@@ -239,14 +239,14 @@ const tree = (x, y, s, a, b) => T(x, y, s, R(-5, -70, 10, 70, C.brass) + `<circl
 const street = (W, H, o) => { const y = H - o.w; let r = R(0, 0, W, H, o.bg) + `<circle cx="${o.cx}" cy="${y - 215 * o.s}" r="${190 * o.s}" fill="${o.sun}"/>` + o.c.map((c) => cloud(...c, C.cream)).join('');
   let x = -10, i = 0; while (x < W) { const w = 46 + (i * 37) % 48, h = [58, 40, 76, 46, 84, 50][i % 6] * o.f; r += R(x, y - h, w + 1, h, i % 2 ? o.r1 : o.r2) + (i % 3 ? R(x + w * .6, y - h - 11, 7, 12, o.r2) : P(`M${x} ${y - h}L${x + w / 2} ${y - h - 16}L${x + w} ${y - h}Z`, o.r1)); x += w; i++; }
   r += o.t.map((t) => tree(t[0], y, t[1], C.mid, C.g)).join('') + rep(Math.ceil(W / 14), (j) => R(j * 14, y - 34 * o.f, 3.5, 34 * o.f, C.g)) + R(0, y - 30 * o.f, W, 4, C.g) + R(0, y - 8, W, 4, C.g);
-  r += R(0, y, W, o.w, '#8FAE9B') + R(0, y + o.w * .5, W, o.w, C.g) + (o.l || []).map((l) => T(l, y + 6, o.s * 1.5, lamp(C.ink, C.sun))).join('') + T(o.cx, y + o.w * .34, o.s, bare(spots[o.k0]())) ;
+  r += R(0, y, W, o.w + 2, '#8FAE9B') + (o.l || []).map((l) => T(l, y + 6, o.s * 1.5, lamp(C.ink, C.sun))).join('') + T(o.cx, y + 20, o.s, bare(spots[o.k0]())) ;
   return svg(W, H, r, o.k); };
 const FQ = { k0: 'phonebox', bg: '#D5E1D7', sun: C.sun, r1: '#BFD1C4', r2: '#B3C8BA' }, CT = { k0: 'postbox', bg: '#EBD9B0', sun: '#F6ECD2', r1: '#DCC592', r2: '#D3BA84' };
 Object.assign(scenes, {
-  'tall-faq': () => street(600, 1500, { ...FQ, s: .88, w: 60, cx: 420, f: 1, t: [[90, 1.15], [215, .85]], c: [[40, 1170, 110]], l: [560], k: .75 }),
-  'tall-con': () => street(600, 1700, { ...CT, s: .88, w: 60, cx: 420, f: 1, t: [[80, 1.05], [560, .9]], c: [[70, 1400, 110]], l: [230], k: .75 }),
-  'wide-faq': () => street(1200, 480, { ...FQ, s: .98, w: 58, cx: 905, f: .9, t: [[690, 1.2], [1130, 1.35]], c: [[640, 90, 120], [1050, 70, 110]], l: [1035], k: 1 }),
-  'wide-con': () => street(1200, 480, { ...CT, s: .98, w: 58, cx: 905, f: .9, t: [[1090, 1.35], [700, .95]], c: [[660, 100, 120], [1050, 60, 110]], l: [770], k: 1 }),
+  'tall-faq': () => street(600, 1500, { ...FQ, s: .88, w: 130, cx: 420, f: 1, t: [[90, 1.15], [215, .85]], c: [[40, 1090, 110]], l: [560], k: .75 }),
+  'tall-con': () => street(600, 1700, { ...CT, s: .88, w: 130, cx: 420, f: 1, t: [[80, 1.05], [560, .9]], c: [[40, 1290, 110]], l: [230], k: .75 }),
+  'wide-faq': () => street(1200, 560, { ...FQ, s: .98, w: 130, cx: 905, f: .9, t: [[690, 1.2], [1130, 1.35]], c: [[640, 90, 120], [1050, 70, 110]], l: [1035], k: 1 }),
+  'wide-con': () => street(1200, 560, { ...CT, s: .98, w: 130, cx: 905, f: .9, t: [[1090, 1.35], [700, .95]], c: [[660, 100, 120], [1050, 60, 110]], l: [770], k: 1 }),
 });
 
 // One soft picture that sits under the list of courses, on the page itself

@@ -389,3 +389,13 @@ a.btn::after,#go::after,#en::after,#fs::after{content:"";flex:none;width:17px;he
 @media(prefers-reduced-motion:reduce){.fc.go,.fin3,.ob li,.obn i{transition:none}}
 /* The question button: sand on plain areas, white on coloured ones */
 #ab{background:#F1E4C6;color:var(--g);box-shadow:0 8px 22px -4px rgba(27,67,50,.42)}#ab:hover{background:#E9D8B0}#ab.inv{background:#fff;color:var(--g);box-shadow:0 8px 24px -4px rgba(16,43,29,.5)}#ab.inv:hover{background:#F6F3EA}#ab:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+
+/* FAQ and Contact: a white card floats over the foot of the picture */
+.scn.faq,.scn.con{margin-bottom:0}
+.scn+.qs,.fcard{position:relative;z-index:2;background:#fff;border-radius:22px;margin:-54px 0 0;padding:8px 20px 10px;box-shadow:0 14px 36px -14px rgba(27,67,50,.28)}
+.scn+.qs details:first-child{border-top:0}.scn+.qs details:last-child{border-bottom:0}
+.fcard{padding:24px 22px 26px}.fcard p{margin:0}.fcard .mail{margin:0 0 6px;font:500 1.32rem/1.3 Cabin,system-ui,sans-serif}.fcard .cta{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+@media(max-width:599px){.scn.faq .tx,.scn.con .tx{padding-bottom:calc(63vw + 62px)}}
+@media(min-width:600px) and (max-width:1079px){.scn.faq .tx,.scn.con .tx{padding-bottom:42vw}.scn+.qs,.fcard{padding-left:30px;padding-right:30px}.fcard .cta{flex-direction:row;flex-wrap:wrap}}
+@media(min-width:1080px){.scn.faq,.scn.con{min-height:520px}.scn.con .tx{padding-top:56px}.scn+.qs,.fcard{border-radius:24px;margin:-62px 48px 0;padding:12px 36px 16px}.fcard{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 34px}.fcard .mail{font-size:1.5rem;margin-bottom:4px}.fcard .cta{flex-direction:row;margin:0}.fcard .btn{white-space:nowrap;padding:16px 19px;gap:9px;font-size:1rem}}
+@media(max-width:359px){.fcard .btn{padding:15px 14px;gap:8px;font-size:.98rem;white-space:nowrap}}
