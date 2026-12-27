@@ -95,7 +95,7 @@ for (const id of ids) {
   const body = read(`pages/${id}.html`).replace('<div id="team"></div>', team);
   fs.writeFileSync(path.join(OUT, id === 'home' ? 'index.html' : id + '.html'), stamp(render(id, pages[id], body)));
 }
-const lost = '<article><h1>We cannot find that page</h1><p class="lead">The link may be old or mistyped. Try one of these instead.</p><div class="cta"><a class="btn" href="/">Go to the home page</a><a class="btn o" href="/courses">See our courses</a></div></article>';
+const lost = '<article><div class="ptop sage"><h1>We cannot find that page</h1><p class="lead">The link may be old or mistyped. Try one of these instead.</p></div><div class="cta"><a class="btn" href="/">Go to the home page</a><a class="btn o" href="/courses">See our courses</a></div></article>';
 fs.writeFileSync(path.join(OUT, '404.html'), stamp(render('404', { title: 'Page not found | H&H Academy', description: 'This page does not exist.', noindex: true }, lost)));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ids.filter((i) => pages[i].sitemap !== false).map((i) => `  <url><loc>${SITE}${url(i)}</loc></url>`).join('\n') + '\n</urlset>\n');
 console.log(`Built ${ids.length} pages`);

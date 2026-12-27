@@ -356,3 +356,13 @@ a.btn::after,#go::after,#en::after,#fs::after{content:"";flex:none;width:17px;he
 @media(max-width:375px){.btn,.scene .btn{padding:16px 19px 16px 21px;font-size:.98rem;gap:9px}}
 @media(prefers-reduced-motion:reduce){.btn,.btn::after{transition:none}}
 @media(max-width:899px){#mb{background:#DCE7DF;color:var(--g)}#mb:hover{background:#C9DACF}#mb:active{background:#BCD0C3}}
+
+/* Colour beside the green: blue to practise, sand to get started, blush for people, sage for the small print, red for numbers */
+.ptop{position:relative;left:50%;transform:translateX(-50%);box-sizing:border-box;width:100vw;margin:-56px 0 40px;padding:56px max(24px,calc(50vw - 516px)) 52px;background:#DCE7DF}.ptop.blue{background:#D3E2EA}.ptop.sand{background:#F1E4C6}.ptop.blush{background:#F1DBCF}
+.ptop h1{margin-bottom:18px}.ptop .lead{color:#3A382F;margin-bottom:0}.ptop .crumb{color:#4B4A43}.ptop .lead+.crumb{margin:16px 0 0}.ptop .pick{margin:24px 0 0}.ptop .btn.o{background:rgba(255,253,247,.82)}.ptop .btn.o:hover{background:#FFFDF7}
+.ptop+.sec{border-top:0;margin-top:0;padding-top:0}
+@media(max-width:600px){.ptop{margin:-36px 0 34px;padding:34px 18px 36px}}
+.note{background:#F1DBCF;color:#4F1C15}.note a{color:inherit}
+.stp svg{stroke:#A5463A}.cols p.num,.num,.big-n,.tag,.tcard dt,.tbody dt{color:#A5463A}.num{opacity:1}
+.band{background:#F1E4C6;color:#1A1A1A}.band a,.band .bs{color:var(--g);opacity:1}.band .bk{color:#5C4E30;opacity:1}.band .cdc,.band .cdc p,.band .cdc #hcl{color:#4A4028}.band .cdc{border-color:rgba(27,67,50,.28)}.band .cdc .cdn{color:#A5463A}.band .cdd{justify-content:flex-start}.band .cdd i{background:rgba(165,70,58,.24)}.band .cdd i.on{background:#A5463A}
+#ab,#ab.inv{background:#A5463A;color:#FFF9EC}#ab:hover,#ab.inv:hover{background:#8A382E}
