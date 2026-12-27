@@ -106,14 +106,24 @@ function qdq(){var h=$("qd"),N=new Date(),k=dk(N),y=dk(new Date(N.getFullYear(),
 h.innerHTML="";mk("h2","","Question of the day",h);mk("h3","",q[0],h);
 q.slice(1).sort().forEach(function(t){var b=mk("button","o2",t,h);b.type="button";if(done){b.disabled=true;if(t===a)b.classList.add("right");else if(t===S.p)b.classList.add("wrong")}b.onclick=function(){if(S.d===k)return;S.n=S.d===y?(S.n||0)+1:1;S.d=k;S.p=t;put("day",S);qdq()}});
 if(done){mk("p","",(S.p===a?"Correct. ":"Not quite. The answer is "+a+". ")+UKX[i][1],h).setAttribute("role","status");mk("p","tag","Day streak: "+S.n+". Come back tomorrow for a new question.",h)}}
-var fo=false,fcur=null,lastc=null;
-function fcs(f){var h=$("fc"),kn=ld("cards").k||[],L=UK.map(function(q,k){return k}).filter(function(k){return kn.indexOf(k)<0});h.innerHTML="";mk("h2","","Flashcards",h);mk("p","tag",kn.length+" of "+UK.length+" cards learned",h);
-if(!L.length){mk("p","","You have learned every card.",h);mk("button","btn","Reset cards",h).onclick=function(){put("cards",{k:[]});fcs()};return}
-if(fcur==null||L.indexOf(fcur)<0){var P=L.length>1?L.filter(function(k){return k!==lastc}):L;fcur=P[Math.floor(Math.random()*P.length)]}
-var q=UK[fcur],c=mk("button","fc",fo?q[1]+". "+UKX[fcur][1]:q[0],h);c.type="button";c.setAttribute("aria-label",fo?"Answer. Select to see the question":"Question. Select to see the answer");c.onclick=function(){fo=!fo;fcs(true)};
-mk("p","",fo?"Select the card to turn it back.":"Select the card to see the answer.",h).style.color="var(--muted)";
-if(fo){var n=mk("div","pick","",h);mk("button","btn o","Show again later",n).onclick=function(){nx(0)};mk("button","btn","I know this",n).onclick=function(){nx(1)}}if(f)c.focus()}
-function nx(ok){var kn=ld("cards").k||[];if(ok&&kn.indexOf(fcur)<0)kn.push(fcur);put("cards",{k:kn});lastc=fcur;fcur=null;fo=false;fcs(true)}
+/* Flashcards: a pile you can turn over and swipe. Right means "I know this", left means "show it again". */
+var fcur=null,lastc=null,fbusy=false;
+function fpick(){var kn=ld("cards").k||[],L=UK.map(function(q,k){return k}).filter(function(k){return kn.indexOf(k)<0});if(!L.length)return null;var P=L.length>1?L.filter(function(k){return k!==lastc}):L;return P[Math.floor(Math.random()*P.length)]}
+function fcs(focus){var h=$("fc"),still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;h.innerHTML="";mk("h2","","Flashcards",h);var tg=mk("p","tag","",h);tg.setAttribute("role","status");
+function count(){tg.textContent=(ld("cards").k||[]).length+" of "+UK.length+" cards learned"}count();fcur=fpick();
+if(fcur===null){mk("p","","You have learned every card.",h);mk("button","btn","Reset cards",h).onclick=function(){put("cards",{k:[]});lastc=null;fcs(true)};if(focus)h.querySelector(".btn").focus();return}
+mk("p","fh","Tap the card to turn it over. Swipe right if you know it, or left to see it again.",h);
+var st=mk("div","fst","",h);mk("i","f2","",st);mk("i","f1","",st);var cd=mk("button","fc","",st);cd.type="button";var yes=mk("span","ft y","",cd),no=mk("span","ft n","",cd),inn=mk("span","fin3","",cd),q=mk("span","fq","",inn),a=mk("span","fa","",inn),ab=mk("b","","",a),as=mk("small","","",a);[yes,no,inn].forEach(function(e){e.setAttribute("aria-hidden","true")});
+function face(){cd.classList.remove("f");q.textContent=UK[fcur][0];mk("small","","Tap to see the answer",q);ab.textContent=UK[fcur][1];as.textContent=UKX[fcur][1];cd.setAttribute("aria-label","Question: "+UK[fcur][0]+" Select to see the answer")}
+function pos(x){cd.style.transform="translateX("+x+"px) rotateZ("+x/22+"deg) rotateY("+x/14+"deg)";yes.style.opacity=Math.max(0,Math.min(1,x/90));no.style.opacity=Math.max(0,Math.min(1,-x/90))}
+function done(ok){if(fbusy)return;fbusy=true;cd.classList.add("go");if(!still)pos(ok?520:-520);var kn=ld("cards").k||[];if(ok&&kn.indexOf(fcur)<0)kn.push(fcur);put("cards",{k:kn});count();setTimeout(function(){lastc=fcur;fcur=fpick();fbusy=false;if(fcur===null){fcs(true);return}inn.style.transition="none";cd.classList.remove("go");face();cd.style.transform=still?"":"translateY(13px) scale(.95)";yes.style.opacity=no.style.opacity=0;void cd.offsetWidth;cd.classList.add("go");pos(0);inn.style.transition=""},still?0:300)}
+var x0=null,dx=0,moved=false;
+cd.onpointerdown=function(e){if(fbusy||e.button)return;x0=e.clientX;dx=0;moved=false;cd.classList.remove("go")};
+cd.onpointermove=function(e){if(x0===null)return;dx=e.clientX-x0;if(!moved&&Math.abs(dx)>6){moved=true;cd.setPointerCapture(e.pointerId)}if(moved)pos(dx)};
+cd.onpointerup=function(){if(x0===null)return;x0=null;cd.classList.add("go");if(Math.abs(dx)>85)done(dx>0);else pos(0)};
+cd.onpointercancel=function(){x0=null;cd.classList.add("go");pos(0)};
+cd.onclick=function(){if(moved){moved=false;return}if(fbusy)return;var o=cd.classList.toggle("f");cd.setAttribute("aria-label",o?"Answer: "+UK[fcur][1]+". "+UKX[fcur][1]:"Question: "+UK[fcur][0]+" Select to see the answer")};
+var n=mk("div","pick","",h);mk("button","btn o","Show again",n).onclick=function(){done(false)};mk("button","btn","I know this",n).onclick=function(){done(true)};face();if(focus)cd.focus()}
 if($("cfb"))cf();
 if($("ch")){$("ch").oninput=$("cg").oninput=cd;cd()}
 if($("mkx"))mhome();
