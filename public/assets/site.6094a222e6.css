@@ -411,8 +411,8 @@ a.btn::after,#go::after,#en::after,#fs::after{content:"";flex:none;width:17px;he
 .nx{list-style:none;margin:0;padding:0;counter-reset:n}.nx li{counter-increment:n;position:relative;margin:0;padding:18px 0 18px 48px;border-top:1px solid var(--line)}.nx li:first-child{border-top:0;padding-top:6px}
 .nx li::before{content:counter(n);position:absolute;left:0;top:16px;font:400 1.9rem/1 Cabin,system-ui,sans-serif;color:#A5463A}.nx li:first-child::before{top:4px}.nx.pl li{padding-left:0}.nx.pl li::before{content:none}
 .nx b{display:block;font:400 1.2rem/1.3 Cabin,system-ui,sans-serif}.nx span{display:block;color:#55514a;margin-top:3px;line-height:1.5}.aft{color:#55514a;margin:18px 0 0}.aft a{color:var(--g)}
-.ans{background:#D3E2EA;border-radius:22px;padding:26px 22px 28px}.ans .dl{display:flex;align-items:baseline;gap:10px;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid rgba(27,67,50,.2)}.ans .dl b{font:400 2.6rem/1 Cabin,system-ui,sans-serif;color:#A5463A}
-.bar2{display:flex;gap:4px;height:18px;margin:18px 0 14px}.bar2 i{border-radius:5px;background:#fff}.bar2 i:first-child{background:var(--g)}
+.ans{background:#F1E4C6;border-radius:22px;padding:26px 22px 28px}.ans .dl{display:flex;align-items:baseline;gap:10px;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid rgba(27,67,50,.2)}.ans .dl b{font:400 2.6rem/1 Cabin,system-ui,sans-serif;color:#A5463A}
+.bar2{display:flex;gap:3px;height:12px;margin:18px 0 14px}.bar2 i{border-radius:99px;background:#FFFDF7}.bar2 i:first-child{background:#A5463A}
 .key{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}.key p{margin:0}.key b{display:block;font:400 1.5rem/1.2 Cabin,system-ui,sans-serif}.key span{display:block;font-size:.95rem;line-height:1.4;color:#3A382F}.ans .cta{margin-top:20px}
 /* Courses: what you learn. Prices: what it costs. */
 .lrn,.fee{list-style:none;margin:30px 0 0;padding:0;border-top:1.5px solid var(--text)}.lrn>li,.fee>li{margin:0;border-bottom:1px solid rgba(27,67,50,.2)}
