@@ -38,7 +38,7 @@ function team() {
   return `<div id="team" class="team${list.length === 1 ? ' one' : ''}">` + list.map((t) => {
     const photo = has(t.photo) ? `<div class="tph"><img src="/images/${esc(t.photo)}" alt="${esc(t.photoAlt || t.name)}" width="640" height="800" loading="lazy"></div>` : '';
     const dl = rows.filter((r) => has(t[r[1]])).map(([k, f]) => `<div><dt>${k}</dt><dd>${Array.isArray(t[f]) ? '<ul>' + t[f].filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>' : esc(t[f])}</dd></div>`).join('');
-    return `<article class="tcard${photo ? ' ph1' : ''}"><div class="tfig">${photo}<div class="tnm"><h3>${esc(t.name)}</h3>${has(t.location) ? `<p class="loc">${esc(t.location)}</p>` : ''}</div></div><div class="tbody">${has(t.role) ? `<p class="role">${esc(t.role)}</p>` : ''}${has(t.bio) ? `<p>${esc(t.bio)}</p>` : ''}${dl ? `<dl>${dl}</dl>` : ''}</div></article>`;
+    return `<article class="tcard${photo ? ' ph1' : ''}"><div class="tfig">${photo}<div class="tnm"><h3>${esc(t.name)}</h3>${has(t.location) ? `<p class="loc">${esc(t.location)}</p>` : ''}</div></div><div class="tbody">${t.years ? `<p class="yrs"><b>${t.years}</b><span>years of teaching experience</span></p>` : ''}${has(t.role) ? `<p class="role">${esc(t.role)}</p>` : ''}${has(t.bio) ? `<p>${esc(t.bio)}</p>` : ''}${dl ? `<dl>${dl}</dl>` : ''}</div></article>`;
   }).join('') + '</div>';
 }
 
