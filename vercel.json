@@ -36,6 +36,11 @@
       "source": "/testimonials",
       "destination": "/about",
       "permanent": false
+    },
+    {
+      "source": "/learning-resources",
+      "destination": "/study-tools",
+      "permanent": true
     }
   ]
 }
