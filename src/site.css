@@ -439,7 +439,7 @@ a.btn::after,#go::after,#en::after,#fs::after{content:"";flex:none;width:17px;he
 .psg{background:#F1E4C6;border-radius:12px;padding:14px 16px;margin:0 0 14px;line-height:1.55}#qo .btn:disabled{opacity:.45}
 
 /* Speaking and listening practice */
-.ptop .pick [aria-pressed=true]{background:var(--g);color:#fff}
+.ptop .pick .btn.o[aria-pressed=true],.ptop .pick .btn.o[aria-pressed=true]:hover,.ptop .pick .btn.o[aria-pressed=true]:active{background:var(--g);color:#fff}
 .ply{display:flex;align-items:center;gap:16px;background:#F1E4C6;border-radius:16px;padding:14px 18px 14px 14px;margin:16px 0}.ply .pb{flex:none;width:56px;height:56px;border:0;border-radius:50%;background:var(--g);cursor:pointer;position:relative}
 .pb::before{content:"";position:absolute;left:22px;top:17px;border-left:17px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}.pb.on::before{left:19px;top:18px;width:5px;height:20px;border:0;background:#fff;box-shadow:13px 0 0 #fff}
 .pb:focus-visible,.sl:focus-visible{outline:3px solid var(--g);outline-offset:3px}.pm{flex:1;min-width:0}.pt{display:block;line-height:1.4;font-size:1rem;margin-bottom:4px}
