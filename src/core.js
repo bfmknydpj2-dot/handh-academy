@@ -23,8 +23,8 @@ if(/b1|citizen/.test(q))return "B1 is for British citizenship and for most ILR a
 if(/life in the uk|handbook|mock|history/.test(q))return "Our Life in the UK course is 10 live classes. We cover all 5 handbook chapters and do timed mock tests. You book the official test yourself on GOV.UK.";
 if(/which|choose|level|need|start|begin|how do i/.test(q))return "Start with the free level test. It is 10 questions and you see your result straight away. If you are not sure which course you need, try the course finder on the Study tools page.";
 if(/test|quiz/.test(q))return "Each course has a free 10-question test with an instant result. Find it on the Free level test page.";
-if(/zoom|teams|online|platform|class|group|tutor|teacher/.test(q))return "Classes are live on Zoom or Microsoft Teams with a live tutor, in small groups. You receive the link by email.";
-if(/miss|cancel|resched|late/.test(q))return "Tell us at least 24 hours before and we will arrange another time.";
+if(/zoom|teams|online|platform|class|group|tutor|teacher/.test(q))return "Classes are live on Zoom or Microsoft Teams with a live teacher. You receive the link by email.";
+if(/miss|cancel|resched|late/.test(q))return "Tell us at least 24 hours before and we will arrange another time wherever possible.";
 if(/contact|email|phone|whatsapp|talk/.test(q))return "You can email info@handhacademy.com and we will reply as soon as we can.";
 return "Sorry, I do not have an answer for that one. Email info@handhacademy.com and a person will reply.";}
 function ask(q){q=q.trim();if(!q)return;say("u",q);say("b",kb(q));save(true)}
