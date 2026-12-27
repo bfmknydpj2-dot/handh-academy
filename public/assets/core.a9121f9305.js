@@ -66,3 +66,8 @@ function to(i,how){var c=L[Math.max(0,Math.min(L.length-1,i))];u.scrollTo({left:
 u.addEventListener("scroll",function(){if(!tick)tick=requestAnimationFrame(turn)},{passive:true});addEventListener("resize",turn);b[0].onclick=function(){to(cur-1)};b[1].onclick=function(){to(cur+1)};
 if(small.matches)to(1,"instant");turn();
 if(matchMedia("(hover:hover)").matches&&!still)L.forEach(function(c){c.onpointermove=function(e){if(small.matches)return;var r=c.getBoundingClientRect();c.style.setProperty("--ty",((e.clientX-r.left)/r.width-.5)*12+"deg");c.style.setProperty("--tx",(.5-(e.clientY-r.top)/r.height)*9+"deg")};c.onpointerleave=function(){c.style.setProperty("--ty","0deg");c.style.setProperty("--tx","0deg")}})})();
+
+/* Test day checklist: two lists, and ticks that stay on this device */
+(function(){var L=document.querySelectorAll(".ckl");if(!L.length)return;var B=document.querySelectorAll("[data-k]"),S={};try{S=JSON.parse(localStorage.getItem("hhp_check")||"{}")||{}}catch(e){}
+function go(k){L.forEach(function(x){x.hidden=x.getAttribute("data-for")!=k});B.forEach(function(x){x.setAttribute("aria-pressed",x.getAttribute("data-k")==k)})}
+B.forEach(function(x){x.onclick=function(){go(x.getAttribute("data-k"))}});document.querySelectorAll(".ckl input").forEach(function(x){var c=x.getAttribute("data-c");x.checked=!!S[c];x.onchange=function(){if(x.checked)S[c]=1;else delete S[c];try{localStorage.setItem("hhp_check",JSON.stringify(S))}catch(e){}}});go(new URLSearchParams(location.search).get("for")=="uk"?"uk":"english")})();

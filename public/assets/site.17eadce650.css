@@ -403,7 +403,7 @@ a.btn::after,#go::after,#en::after,#fs::after{content:"";flex:none;width:17px;he
 /* Enrol, planner, finder and level test: a card with help beside it */
 .duo{display:grid;gap:44px;margin-bottom:20px}.duo aside h2,.ans h2{margin-top:0}
 .panel.soft{border:0;border-radius:22px;max-width:none;padding:26px 22px 28px;box-shadow:0 14px 36px -14px rgba(27,67,50,.28)}
-.soft input:not([type=radio]):not([type=range]){border-radius:12px;padding:15px 16px;margin-bottom:18px}.soft .o2{border-radius:12px}
+.soft input:not([type=radio]):not([type=range]):not([type=checkbox]){border-radius:12px;padding:15px 16px;margin-bottom:18px}.soft .o2{border-radius:12px}
 .pk{border:0;margin:0 0 22px;padding:0}.pk legend{font:400 1.35rem/1.25 Cabin,system-ui,sans-serif;padding:0;margin-bottom:12px}
 .pk label{display:flex;align-items:center;gap:14px;padding:14px 16px;margin-bottom:10px;border-radius:12px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;font-size:1rem;font-weight:400}
 .pk input{flex:none;width:20px;height:20px;margin:0;padding:0;accent-color:var(--g)}.pk .t{flex:1;min-width:0}.pk b{display:block;font-weight:500}.pk .t span{display:block;color:#55514a;font-size:.95rem;line-height:1.4}.pk .p{font:400 1.35rem/1 Cabin,system-ui,sans-serif}
@@ -450,3 +450,12 @@ a.btn::after,#go::after,#en::after,#fs::after{content:"";flex:none;width:17px;he
 .aim{margin:0 0 16px}.rec{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.rec .ply{width:100%;box-sizing:border-box;margin:0;background:#DCE7DF}.rm{color:#55514a;margin:12px 0 22px;min-height:1.5em}
 .rlv{display:flex;align-items:center;gap:12px}.rlv i{width:14px;height:14px;border-radius:50%;background:#A5463A;animation:lv 1.2s infinite}.rlv b{font:400 1.8rem/1 Cabin,system-ui,sans-serif;font-variant-numeric:tabular-nums}@keyframes lv{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.rlv i{animation:none}}
 .chk{margin:0 0 24px;padding-left:20px;color:#3A382F}
+
+/* Study tools in groups, checklists, revision sheets, topic practice */
+.tg{font-size:1.75rem;margin:0 0 6px}.tools+.tools{margin-top:56px}.tl h3{font-size:clamp(1.3rem,3vw,1.7rem);margin:0 0 4px}.tl h3 a{color:var(--g);text-decoration:none}.tl h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.start{background:#F1E4C6;border-radius:22px;padding:24px 22px;display:grid;gap:16px;justify-items:start;margin-bottom:44px}.start h2{margin:0 0 4px}.start p{margin:0;color:#3A382F}
+.ckh{display:grid;gap:16px;justify-items:start;margin-bottom:24px}.ckh h2{margin:0 0 4px}.ckh p{margin:0;color:#55514a}.ckg{display:grid;gap:20px;margin-bottom:28px}.ckg h3{margin:0 0 10px;font-size:1.35rem}
+.ckg label{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer;font-size:1rem;font-weight:400;line-height:1.5}.ckg h3+label{border-top:0}.ckg input[type=checkbox]{flex:none;width:22px;height:22px;margin:1px 0 0;padding:0;accent-color:var(--g)}.ckg input:checked+span{color:#6b675f;text-decoration:line-through;text-decoration-thickness:1px}
+.rvs{display:grid;gap:48px}.rvs h2{margin:0 0 12px}.rvs dl{margin:0;border-top:1.5px solid var(--text)}.rvs dl div{display:grid;grid-template-columns:minmax(92px,34%) 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}.rvs dt{font:400 1.1rem/1.4 Cabin,system-ui,sans-serif;color:#A5463A}.rvs dl dd{margin:0;line-height:1.5;text-align:left}
+.tpk{display:grid;gap:10px;margin:18px 0}.tpk button{text-align:left;border:0;border-radius:14px;padding:17px 18px;font:400 1.2rem/1.2 Cabin,system-ui,sans-serif;color:var(--text);background:#F1E4C6;cursor:pointer}.tpk button:nth-child(2){background:#D3E2EA}.tpk button:nth-child(3){background:#F1DBCF}.tpk button:nth-child(4){background:#DCE7DF}.tpk button:hover{text-decoration:underline;text-underline-offset:4px}.tpk button:focus-visible{outline:3px solid var(--g);outline-offset:2px}.tpk button:disabled{opacity:.5;cursor:default;text-decoration:none}
+@media(min-width:900px){.start{grid-template-columns:1fr auto;align-items:center;padding:28px 36px}.ckh{grid-template-columns:1fr auto;align-items:end}.ckg{grid-template-columns:1fr 1fr;align-items:start}.rvs{grid-template-columns:1fr 1fr;gap:56px 64px;align-items:start}}

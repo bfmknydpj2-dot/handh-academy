@@ -31,6 +31,11 @@ function talk() {
   const src = {}; for (const l of ['b1', 'b2']) { src['l' + l] = t.listening[l].map((_, i) => put(`l-${l}-${i + 1}`)); src['s' + l] = t.speaking[l].map((_, i) => [put(`s-${l}-${i + 1}q`), put(`s-${l}-${i + 1}a`)]); }
   return `var TALK=${JSON.stringify(t)};(function(s){["b1","b2"].forEach(function(l){TALK.listening[l].forEach(function(c,i){c.src=s["l"+l][i]});TALK.speaking[l].forEach(function(c,i){c.q=s["s"+l][i][0];c.a=s["s"+l][i][1]})})})(${JSON.stringify(src)});\n`;
 }
+// Checklists and revision sheets: one source, src/sheets.json, used for the pages here and for the PDFs (src/art/pdf.js).
+const sheets = JSON.parse(read('sheets.json'));
+const pdfLink = (f) => { if (!fs.existsSync(path.join(SRC, 'static/downloads', f + '.pdf'))) throw new Error('Missing PDF ' + f); return `/downloads/${f}.pdf`; };
+const checksHtml = () => sheets.checks.map((c, n) => `<section class="ckl" data-for="${c.id}"${n ? ' hidden' : ''}><div class="ckh"><div><h2>${c.title}</h2><p>${c.sub}</p></div><a class="btn o" href="${pdfLink(c.file)}" target="_blank" rel="noopener">Download PDF</a></div><div class="ckg">${c.parts.map(([h, L], i) => `<div class="panel soft"><h3>${h}</h3>${L.map((x, j) => `<label><input type="checkbox" data-c="${c.id}${i}${j}"><span>${x}</span></label>`).join('')}</div>`).join('')}</div></section>`).join('');
+const sheetsHtml = () => '<div class="rvs">' + sheets.sheets.map((s) => `<section id="${s.id}"><h2>${s.t}</h2><dl>${s.rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>`).join('') + '</div>';
 // Fonts travel inside this stylesheet, so text is never drawn before its font has arrived.
 const b64 = (f) => fs.readFileSync(path.join(SRC, 'fonts', f)).toString('base64');
 function fontSheet() {
@@ -105,7 +110,7 @@ ${chat}
 }
 
 for (const id of ids) {
-  const body = read(`pages/${id}.html`).replace('<div id="team"></div>', team);
+  const body = read(`pages/${id}.html`).replace('<div id="team"></div>', team).replace('<!--checks-->', checksHtml).replace('<!--sheets-->', sheetsHtml);
   fs.writeFileSync(path.join(OUT, id === 'home' ? 'index.html' : id + '.html'), stamp(render(id, pages[id], body)));
 }
 const lost = '<article><div class="ptop sage"><h1>We cannot find that page</h1><p class="lead">The link may be old or mistyped. Try one of these instead.</p></div><div class="cta"><a class="btn" href="/">Go to the home page</a><a class="btn o" href="/courses">See our courses</a></div></article>';
