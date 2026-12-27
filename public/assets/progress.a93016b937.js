@@ -20,18 +20,20 @@ function add(kind,score,total,by){var k=CODE[kind];if(!k)return;var g="";Object.
 do{id=("00000"+b36(m++)).slice(-5)+k+b36(score)+b36(total)+g}while(L.some(function(r){return r.id==id}));var r=read(id);if(r)keep(L.concat(r))}
 function mk(t,c,x,p){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(p)p.appendChild(e);return e}
 function btn(c,x,p,f){var b=mk("button",c,x,p);b.type="button";b.onclick=f;return b}
-function wa(text,p,label){var a=mk("a","btn wab",label,p);a.href="https://wa.me/?text="+encodeURIComponent(text);a.target="_blank";a.rel="noopener noreferrer";return a}
 function copy(text,say){function old(){var t=mk("textarea","",text,document.body);t.style.cssText="position:fixed;top:0;opacity:0";t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}t.remove();say(ok)}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){say(true)},old);else old()}
+/* Opens the phone's own share menu: WhatsApp, Messages, Facebook and so on. Without one, the message is copied instead. */
+function send(label,p,text,url,done){var b=btn("btn",label,p,function(){function cp(){copy(text+" "+url,function(ok){if(ok&&done)done();b.textContent=ok?"Copied. Now paste it in a message":"Could not copy";setTimeout(function(){b.textContent=label},4000)})}
+if(navigator.share)navigator.share({text:text,url:url}).then(function(){if(done)done()},function(e){if(!e||e.name!="AbortError")cp()});else cp()});return b}
 /* Beat my score */
 var P=new URLSearchParams(location.search),rival=/^\d{1,2}$/.test(P.get("beat")||"")?+P.get("beat"):null;
 function here(){var c=P.get("course");return location.pathname.indexOf("uk-mock")>0?(CODE[P.get("topic")]||"d"):CODE[c]||"b"}
 function dare(kind){return rival!==null&&here()==CODE[kind]&&rival<=K[CODE[kind]][2]?rival:null}
-function banner(kind,p){var v=dare(kind);if(v===null)return;var d=mk("div","dare","",p);mk("b","","Your friend got "+v+" out of "+K[CODE[kind]][2]+".",d);mk("span","","Can you beat that? Your questions will be different, but it is the same kind of test.",d);p.prepend(d)}
+function banner(kind,p){var v=dare(kind);if(v===null)return;var d=mk("div","dare","",p);mk("b","","Beat my score!",d);mk("span","","Your friend got "+v+" out of "+K[CODE[kind]][2]+". You get the same kind of test, with different questions from our own practice bank.",d);p.prepend(d);var le=document.querySelector("#pg-uk-mock .lead");if(le)le.hidden=true}
 function share(kind,score,total,p){var k=CODE[kind],v=dare(kind),d=mk("div","beat","",p);
-mk("h3","",v===null?"Can your friends beat "+score+" out of "+total+"?":score>v?"You beat your friend, "+score+" to "+v:score==v?"It is a draw, "+score+" each":"Your friend is still ahead, "+v+" to "+score,d);
-mk("p","",v===null?"Send them the same kind of test and find out.":score>v?"Send your score back and see if they try again.":"Try again, or challenge someone else.",d);
-var u=SITE+K[k][1]+(K[k][1].indexOf("?")>0?"&":"?")+"beat="+score,t="I got "+score+" out of "+total+" in the "+K[k][0].replace(/ questions$/,"")+(/questions$/.test(K[k][0])?" practice":"")+". Can you beat me? It is free: "+u;
-var r=mk("div","br","",d);wa(t,r,"Send on WhatsApp");var s=btn("sl","Copy the message",r,function(){copy(t,function(ok){s.textContent=ok?"Copied":"Could not copy"})});
+mk("h3","",v===null?"Beat my score!":score>v?"You beat your friend, "+score+" to "+v:score==v?"It is a draw, "+score+" each":"Your friend is still ahead, "+v+" to "+score,d);
+mk("p","",v===null?"You got "+score+" out of "+total+". Dare a friend and see who wins.":score>v?"Send your score back and see if they try again.":"Try again, or challenge someone else.",d);
+var u=SITE+K[k][1]+(K[k][1].indexOf("?")>0?"&":"?")+"beat="+score,t="Beat my score! I got "+score+" out of "+total+" in the "+K[k][0].replace(/ questions$/,"")+(/questions$/.test(K[k][0])?" practice":"")+". Can you do better? It is free:";
+var r=mk("div","br","",d);send("Send this to a friend",r,t,u);var s=btn("sl","Copy the message",r,function(){copy(t+" "+u,function(ok){s.textContent=ok?"Copied":"Could not copy"})});
 var a=mk("a","pl","See my progress",d);a.href="/progress"}
 /* My progress page */
 function dayn(t){var d=new Date(t);return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
@@ -60,9 +62,9 @@ var tp=mk("p","tc","",N);tp.appendChild(document.createTextNode("Want a teacher 
 /* save */
 var V=mk("section","sav","",B),lastId=L[L.length-1].id,sv=get("hhp_saved"),fresh=sv?L.filter(function(r){return r.t>(read(sv)||{t:0}).t}).length:0;mk("h2","","Save my progress",V);
 mk("p","",sv?(fresh?"You have "+fresh+" new "+(fresh==1?"result":"results")+" since you last saved.":"Your latest results are in the link you saved."):"Send yourself a link. Open it on any phone or computer to get your scores back.",V);
-var msg="My H&H Academy practice scores. Open this link to get them back: "+link(L),vb=mk("div","br","",V),mark=function(){put("hhp_saved",lastId)};wa(msg,vb,"Send to my WhatsApp").addEventListener("click",mark);var cb=btn("sl","Copy my link",vb,function(){copy(link(L),function(ok){if(ok)mark();cb.textContent=ok?"Copied":"Could not copy"})});
+var msg="My H&H Academy practice scores. Open this link to get them back:",vb=mk("div","br","",V),mark=function(){put("hhp_saved",lastId)};send("Send to myself",vb,msg,link(L),mark);var cb=btn("sl","Copy my link",vb,function(){copy(link(L),function(ok){if(ok)mark();cb.textContent=ok?"Copied":"Could not copy"})});
 mk("p","sm","The link holds your scores and dates, not your name. Some phones clear saved scores after a week without a visit, so save after you practise.",V);
 var del=btn("sl dl","Delete my progress from this device",h,function(){if(del.dataset.y){try{["hhp_log","hhp_saved"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}page(h);return}del.dataset.y=1;del.textContent="Tap again to delete it. This cannot be undone."})}
 var H=document.getElementById("prg");if(H){page(H);window.addEventListener("hashchange",function(){page(H)})}
-return{add:add,share:share,banner:banner}
+return{add:add,share:share,banner:banner,dared:function(k){return dare(k)!==null}}
 })();
