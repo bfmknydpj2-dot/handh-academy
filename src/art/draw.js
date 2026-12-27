@@ -199,6 +199,8 @@ const spots = {
   planner: () => icon(clock(80, 82, 46, C.brass, C.cream, C.g)),
   mock: () => icon(`<g transform="rotate(-5 80 80)">${R(46, 34, 66, 92, C.cream)}${rep(4, (i) => L(`M54 ${50 + i * 19}l5 5l9 -10`, C.red, 3.4) + R(74, 48 + i * 19, i % 2 ? 22 : 30, 4, C.soft))}</g><g transform="rotate(38 116 96)">${R(111, 52, 11, 66, C.brass)}${R(111, 46, 11, 8, C.red)}${P('M111 118L116.500 133L122 118Z', C.ink)}</g>`),
   cards: () => icon(`<g transform="rotate(-13 70 86)">${R(36, 50, 60, 78, C.mid)}${R(42, 56, 48, 66, C.soft)}</g><g transform="rotate(9 96 84)">${R(66, 40, 60, 80, C.cream)}${T(66, 104, .235, bus())}${R(76, 56, 40, 4, C.soft)}${R(76, 65, 26, 4, C.soft)}</g>`),
+  speak: () => icon(R(63, 26, 34, 62, C.red, 'rx="17"') + P('M80 26A17 17 0 0 1 97 43V71A17 17 0 0 1 80 88Z', C.redD) + rep(3, (i) => R(63, 42 + i * 11, 34, 3, C.cream)) + L('M50 66V72A30 30 0 0 0 110 72V66', C.g, 6, 'stroke-linecap="round"') + R(77, 101, 6, 20, C.g) + R(58, 119, 44, 7, C.g, 'rx="3.5"')),
+  listen: () => icon(L('M38 92V80A42 42 0 0 1 122 80V92', C.g, 9, 'stroke-linecap="round"') + R(30, 82, 22, 40, C.red, 'rx="9"') + R(108, 82, 22, 40, C.redD, 'rx="9"') + rep(5, (i) => R(62 + i * 8, 96 - [6, 13, 20, 13, 6][i], 4, [12, 26, 40, 26, 12][i], C.brass, 'rx="2"'))),
   level: () => icon(P('M30 128V108H54V88H78V68H102V48H128V128Z', C.g) + P('M30 108H54V113H30ZM54 88H78V93H54ZM78 68H102V73H78ZM102 48H128V53H102Z', C.gold) + R(113, 16, 3.5, 33, C.ink) + P('M116 17H138L132 25L138 33H116Z', C.red))
 };
 const icon = (b) => svg(160, 160, `<circle cx="80" cy="80" r="76" fill="${C.pale}"/>` + b, 1.5);

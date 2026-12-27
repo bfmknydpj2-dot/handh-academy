@@ -1,0 +1,164 @@
+#b1|At the doctor's
+A: Good morning, Greenfield Surgery. How can I help you?
+B: Hello. I'd like to see a doctor, please. I've had a bad cough for two weeks.
+A: I'm sorry to hear that. We have an appointment tomorrow at nine fifteen, or on Thursday at three.
+B: I work in the mornings, so Thursday would be better.
+A: That's fine. Could you tell me your date of birth, please?
+B: Yes, it's the fourth of June, nineteen ninety.
+A: Thank you. Please arrive ten minutes early.
+? Why does the woman call?|She has a cough|She has a headache|She wants to change doctor
+? When is her appointment?|Thursday at 3 pm|Tomorrow at 9.15 am|Thursday at 9.15 am
+? What time should she arrive?|2.50 pm|3 pm|3.10 pm
+#b1|A noisy neighbour
+B: Hi, it's Maria from the flat upstairs. Sorry to bother you.
+A: Oh, hello Maria. Is everything all right?
+B: Not really. Your music was very loud last night, and my baby couldn't sleep.
+A: I'm so sorry. It was my brother's birthday. I didn't realise you could hear it.
+B: That's OK. But could you turn it down after ten o'clock?
+A: Of course. And next time, I'll tell you before we have a party.
+B: Thank you. That would be very kind.
+? What is the problem?|The music was too loud|The baby was ill|The party was cancelled
+? Why was there music?|It was a birthday|It was a wedding|It was New Year
+? What will the man do next time?|Tell Maria before a party|Invite the baby|Move to another flat
+#b1|Buying a train ticket
+B: Hello, can I have a return ticket to Manchester, please?
+A: Certainly. Are you travelling today?
+B: Yes, and I'm coming back on Sunday.
+A: That's sixty-two pounds. If you travel after half past nine, it's only forty-one.
+B: Oh, that's much cheaper. I'll wait, then. Which platform is it?
+A: Platform four. But you need to change trains at Birmingham.
+B: Lovely, thank you for your help.
+? When is she coming back?|On Sunday|Today|On Monday
+? How much will she pay?|£41|£62|£104
+? What does she need to do?|Change trains at Birmingham|Go to platform 14|Buy two tickets
+#b1|A new job
+A: You look happy! What's happened?
+B: I've got a new job. I'm going to work at the library.
+A: That's wonderful! When do you start?
+B: On the first of March. I have to finish my job at the cafe first.
+A: Will the pay be better?
+B: It's about the same, but I won't have to work at weekends. I'll have more time with my children.
+A: I'm really pleased for you.
+? Where is the new job?|At a library|At a cafe|At a school
+? When does she start?|On 1 March|On 1 May|Next weekend
+? Why is the new job better?|She will have weekends free|The pay is much higher|It is closer to home
+#b1|Returning a jacket
+B: Hello. I bought this jacket here last week, but it's too small.
+A: I see. Do you have the receipt?
+B: Yes, here it is.
+A: Thank you. Would you like a bigger size, or your money back?
+B: A bigger size, please. Do you have it in blue as well?
+A: I'm afraid we've only got black in that size. The blue ones are coming on Friday.
+B: That's all right. I'll come back on Friday.
+? What is wrong with the jacket?|It is too small|It is broken|It is the wrong price
+? What does she want?|A bigger blue jacket|Her money back|A black hat
+? What will she do?|Come back on Friday|Buy the black one today|Go to another shop
+#b1|Plans for the weekend
+A: What are you doing this weekend?
+B: I was going to visit my sister, but she's ill. So I'm free.
+A: Would you like to come to the market with us on Saturday?
+B: I'd love to. What time are you going?
+A: We're leaving at ten. It gets very busy after eleven.
+B: Great. Shall I drive?
+A: No, let's take the bus. It's impossible to park there.
+? Why isn't she visiting her sister?|Her sister is ill|Her sister is working|Her car is broken
+? What time are they leaving?|10 am|11 am|12 noon
+? Why are they taking the bus?|It is hard to park|It is cheaper|She cannot drive
+#b1|A message from school
+A: Hello, this is a message from Hillside Primary School. The trip to the zoo on Wednesday has been moved to Friday because of bad weather. Children should bring a packed lunch, a coat and comfortable shoes. They don't need any money. The coach leaves at half past eight, so please don't be late. Thank you.
+? When is the trip now?|On Friday|On Wednesday|On Thursday
+? What don't the children need?|Money|A coat|A packed lunch
+? What time does the coach leave?|8.30 am|8 am|9.30 am
+#b1|Asking for directions
+B: Excuse me, how do I get to the post office?
+A: Go straight on until you see the church. Then turn left, and it's opposite the bank.
+B: Is it far?
+A: Not at all. It's about five minutes on foot.
+B: Thank you. Do you know if it's open now?
+A: I think it closes at half past five, so you've got twenty minutes.
+B: I'd better hurry, then!
+? Where should she turn left?|At the church|At the bank|At the post office
+? How long will it take to walk?|About 5 minutes|About 15 minutes|About 20 minutes
+? What time is it now?|About 5.10 pm|About 5.30 pm|About 4.30 pm
+#b2|Working from home
+A: So, how are you finding working from home?
+B: To be honest, I've got mixed feelings. I don't miss the traffic, that's for sure.
+A: I can imagine. It used to take you over an hour, didn't it?
+B: Each way! But I hadn't expected to feel so cut off. I miss chatting to people.
+A: Couldn't you go in a couple of days a week?
+B: I've suggested that, actually. My manager's all for it, but she has to check with head office first.
+A: Well, fingers crossed.
+? How does the woman feel about working from home?|She sees good and bad sides|She loves everything about it|She wants to stop completely
+? What surprised her?|Feeling lonely|The amount of work|The cost
+? What does her manager think of the idea?|She supports it|She has refused it|She has not heard about it
+#b2|A complaint about a holiday
+B: I'm calling about a holiday we booked through you. I'm afraid we were very disappointed.
+A: I'm sorry to hear that. Could you tell me what went wrong?
+B: Your website said the hotel was two minutes from the beach. It was nearer twenty. And the pool was closed for the whole week.
+A: I do apologise. Were you told about the pool before you travelled?
+B: No, and if we had been, we'd have chosen somewhere else.
+A: I quite understand. If you could put that in writing and send us some photos, we'll look into a partial refund.
+B: I'd rather have it all back, frankly, but I'll send you an email today.
+? What was wrong with the hotel's position?|It was further from the beach than promised|It was too near the airport|It was next to a building site
+? What would the family have done if they had known about the pool?|Booked a different hotel|Asked for a bigger room|Travelled later
+? What is the company offering to consider?|Returning some of the money|Returning all of the money|A free holiday
+#b2|Should the library close?
+A: Have you heard they're thinking of closing the library?
+B: I have, and I think it's outrageous. Where will people without a computer go?
+A: I take your point, but hardly anyone borrows books these days.
+B: It isn't only about books, though. There are language classes and a job club, and it's warm in winter.
+A: I suppose I hadn't thought of it like that. But the council says it can't afford to keep it open.
+B: They found the money for new offices quickly enough! There's a meeting on Tuesday. Why don't you come along?
+A: Do you know what? I think I will.
+? Why does the woman want to keep the library?|It does more than lend books|She works there|It has just been repaired
+? What reason does the council give?|A lack of money|A lack of staff|A lack of space
+? How does the man's opinion change?|He becomes more interested in helping|He becomes angry with the woman|It does not change at all
+#b2|A job interview
+A: Thank you for coming in. What attracted you to this position?
+B: Well, I've spent six years in customer service, and I feel ready to lead a team.
+A: Can you give me an example of a difficult situation you've dealt with?
+B: Yes. Last winter, half our deliveries were delayed. Rather than waiting for complaints, I suggested we phoned customers first. Most of them were grateful, and we hardly lost anyone.
+A: Impressive. And is there anything you'd find challenging in this role?
+B: Probably the budget side. I haven't had much experience of that, but I've already signed up for a course.
+A: That's good to hear.
+? Why does she want the job?|She wants to manage people|She wants shorter hours|She wants to live nearer work
+? What did she do about the late deliveries?|She suggested calling customers first|She waited for complaints|She changed the delivery company
+? What is she doing about her weak point?|Taking a course|Hiding it|Asking for a smaller budget
+#b2|The broken boiler
+B: Hello, I'm your tenant at fourteen Park Road. The boiler's broken again.
+A: Again? It was only repaired in October.
+B: Exactly. We've had no hot water since Sunday, and we've got a small baby.
+A: I'm so sorry. I'll get an engineer round, but it might not be until Thursday.
+B: With respect, we can't wait that long. Could you lend us some heaters in the meantime?
+A: Absolutely. I'll drop two off this evening. And if it can't be fixed properly this time, I'll have it replaced.
+B: Thank you. I'd really appreciate that.
+? What is the woman's main complaint?|The boiler keeps breaking|The rent has gone up|The heaters are noisy
+? What will the man do this evening?|Bring some heaters|Repair the boiler|Send an engineer
+? When will he buy a new boiler?|If it cannot be repaired properly|On Thursday|In October
+#b2|Local news
+A: Now the local news. Plans to build three hundred homes on the old hospital site have been approved, despite objections from more than a thousand residents. The council insists that forty per cent of the homes will be affordable, but campaigners argue that the roads won't be able to cope. Building work is expected to begin next autumn, a year later than originally planned. In other news, the outdoor swimming pool will stay open until the end of September, thanks to the unusually warm weather.
+? What has been approved?|New homes|A new hospital|A new road
+? What worries the campaigners?|Traffic|Noise at night|The cost of the homes
+? Why will the pool stay open longer?|The weather is warm|Residents asked for it|It was closed in summer
+#b2|Changing career
+A: Is it true you're giving up teaching?
+B: It is. I'm retraining as a gardener. Everyone thinks I've lost my mind.
+A: Well, it's quite a change! What brought it on?
+B: I'd been unhappy for ages, but I kept putting it off. Then my doctor told me my blood pressure was far too high, and that was that.
+A: Won't you be taking a big cut in pay?
+B: For the first two years, yes. We've had to cancel our holiday and sell one of the cars. But I'm sleeping properly for the first time in years.
+A: Then it sounds like money well spent.
+? What finally made her decide?|News about her health|An argument with a pupil|An offer of more money
+? How have they saved money?|By selling a car|By moving house|By working weekends
+? How does the man feel at the end?|He supports her decision|He thinks she is wrong|He wants her job
+#b2|Can we trust online reviews?
+B: I nearly bought a vacuum cleaner last night. It had hundreds of five-star reviews.
+A: Nearly? What put you off?
+B: I noticed that dozens of them had been posted on the same day, and they all used the same phrases.
+A: That does sound suspicious. I tend to read the three-star ones. They're usually the most honest.
+B: That's a clever idea. So what would you do if you were me?
+A: I'd ask people you actually know. Or go to a shop and try it out.
+B: You're probably right. It'll take longer, but at least I won't be disappointed.
+? Why didn't the woman buy the vacuum cleaner?|The reviews seemed false|It was too expensive|It was sold out
+? Which reviews does the man trust most?|Three-star reviews|Five-star reviews|One-star reviews
+? What does the woman decide?|To take more time|To buy it anyway|To write her own review

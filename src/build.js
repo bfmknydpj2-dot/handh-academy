@@ -19,10 +19,17 @@ function bank() {
   return 'var BANK=' + JSON.stringify({ b1: eng('b1.txt'), b2: eng('b2.txt'), uk: { one: rows('uk-one.txt', [6, 7]).map((p) => (p.length === 6 ? [...p, ''] : p)), tf: rows('uk-tf.txt', [4]), two: rows('uk-two.txt', [5]), pair: rows('uk-pair.txt', [4]) } }) + ';\n';
 }
 function asset(name) {
-  const body = (name === 'practice.js' ? bank() : '') + read(name), ext = path.extname(name), hash = crypto.createHash('sha256').update(body).digest('hex').slice(0, 10);
+  const body = (name === 'practice.js' ? bank() : name === 'talk.js' ? talk() : '') + read(name), ext = path.extname(name), hash = crypto.createHash('sha256').update(body).digest('hex').slice(0, 10);
   const file = `/assets/${path.basename(name, ext)}.${hash}${ext}`;
   fs.writeFileSync(path.join(OUT, file), body);
   return file;
+}
+// Speaking and listening: the words are in src/talk, and src/talk/audio holds the sound made from them. File names carry a short code so phones can keep them.
+function talk() {
+  const t = JSON.parse(read('talk/talk.json').replace(/'/g, '’')); fs.mkdirSync(path.join(OUT, 'audio'), { recursive: true });
+  const put = (n) => { const b = fs.readFileSync(path.join(SRC, 'talk/audio', n + '.mp3')), f = `/audio/${n}.${crypto.createHash('sha256').update(b).digest('hex').slice(0, 8)}.mp3`; fs.writeFileSync(path.join(OUT, f), b); return f; };
+  const src = {}; for (const l of ['b1', 'b2']) { src['l' + l] = t.listening[l].map((_, i) => put(`l-${l}-${i + 1}`)); src['s' + l] = t.speaking[l].map((_, i) => [put(`s-${l}-${i + 1}q`), put(`s-${l}-${i + 1}a`)]); }
+  return `var TALK=${JSON.stringify(t)};(function(s){["b1","b2"].forEach(function(l){TALK.listening[l].forEach(function(c,i){c.src=s["l"+l][i]});TALK.speaking[l].forEach(function(c,i){c.q=s["s"+l][i][0];c.a=s["s"+l][i][1]})})})(${JSON.stringify(src)});\n`;
 }
 // Fonts travel inside this stylesheet, so text is never drawn before its font has arrived.
 const b64 = (f) => fs.readFileSync(path.join(SRC, 'fonts', f)).toString('base64');
@@ -35,7 +42,7 @@ function fontSheet() {
 }
 // Pictures carry a short code that changes with the picture, so phones can keep them.
 const stamp = (html) => html.replace(/\/images\/[\w./-]+\.(?:webp|jpe?g|png|svg)/g, (u) => { const f = path.join(SRC, u); if (!fs.existsSync(f)) throw new Error('Missing picture ' + u); return `${u}?v=${crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 8)}`; });
-const fonts = fontSheet(), css = asset('site.css'), core = asset('core.js'), practice = asset('practice.js');
+const fonts = fontSheet(), css = asset('site.css'), core = asset('core.js'), practice = asset('practice.js'), talking = asset('talk.js');
 
 function team() {
   const list = JSON.parse(read('teachers.json')).filter((t) => t.name);
@@ -92,7 +99,7 @@ ${nav}
 </main>
 ${footer}
 ${chat}
-<script src="${core}"></script>${p.practice ? `\n<script src="${practice}"></script>` : ''}
+<script src="${core}"></script>${p.practice ? `\n<script src="${practice}"></script>` : ''}${p.talk ? `\n<script src="${talking}"></script>` : ''}
 </body></html>
 `;
 }
