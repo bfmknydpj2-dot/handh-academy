@@ -152,7 +152,7 @@ C|On which date is Halloween?|31 October|5 November|14 February|1 April
 C|On which date is Valentine’s Day?|14 February|1 April|25 January|1 March
 C|What do people do on 1 April?|Play jokes on each other|Give chocolate eggs|Light bonfires|Send cards to their fathers
 C|Which festival is often called the Festival of Lights?|Diwali|Vaisakhi|Easter|Eid al-Fitr|It is celebrated by Hindus and Sikhs.
-C|Which religious group celebrates Vaisakhi?|Sikhs|Jews|Buddhists|Christians|It is on 14 April each year.
+C|Which religious group celebrates Vaisakhi?|Sikhs|Jews|Buddhists|Christians|It is on 13 or 14 April each year.
 C|Which festival marks the end of Ramadan?|Eid al-Fitr|Hannukah|Diwali|Eid ul Adha
 C|Which religious group celebrates Hannukah?|Jews|Hindus|Muslims|Sikhs|One candle is lit on each of the eight days.
 C|What do people wear on Remembrance Day?|A poppy|A daffodil|A thistle|A shamrock

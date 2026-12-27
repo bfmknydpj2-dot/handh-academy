@@ -36,7 +36,7 @@ G|By this time next year, she ___ her degree.|will have finished|will finish|fin
 G|I’d rather ___ at home tonight.|stay|to stay|staying|stayed
 G|He ___ have left already. His car isn’t here.|must|can’t|should to|would
 G|You ___ have told me. I could have helped!|should|must|can|will
-G|She ___ be at home. I’ve just seen her at the station.|can’t|must|should|might
+G|She ___ be at home, because I’ve just seen her at the station.|can’t|must|might|will
 G|The bridge ___ since last spring.|has been closed|was closed|closes|is closed
 G|The new hospital ___ built at the moment.|is being|is been|has been|was
 G|He is said ___ the richest man in the town.|to be|being|that he is|be
@@ -56,7 +56,7 @@ G|___ he was tired, he finished the report.|Even though|Despite|In spite of|Howe
 G|The hotel was expensive. ___, it was very comfortable.|However|Although|Despite|But that
 G|You can borrow my car ___ you drive carefully.|as long as|unless|in case|even
 G|Take an umbrella ___ it rains.|in case|unless|as long as|so that
-G|I won’t go ___ you come with me.|unless|if|provided|in case
+G|I’m too nervous to go alone. I won’t go ___ you come with me.|unless|if|provided|in case
 G|She spoke quietly ___ wake the baby.|so as not to|so that|not for|in order
 G|Not only ___ the bill, but he also gave me a lift.|did he pay|he paid|he did pay|paid he
 G|Never ___ such a beautiful sunset.|have I seen|I have seen|I saw|did I saw
@@ -68,7 +68,7 @@ G|If only I ___ to your advice!|had listened|listen|would listen|have listened
 G|He talks as if he ___ everything.|knew|is knowing|has know|to know
 G|She asked me ___ I had seen her keys.|whether|that|what|unless
 G|He told me he ___ the day before.|had arrived|has arrived|arrives|will arrive
-G|She suggested ___ a taxi.|taking|to take|take|that take
+G|She recommended ___ the museum.|visiting|to visit|visit|that visit
 G|He advised me ___ a lawyer.|to see|seeing|see|that see
 G|They made him ___ the letter again.|write|to write|writing|written
 G|He was made ___ the letter again.|to write|write|writing|written
@@ -99,7 +99,7 @@ G|She succeeded ___ passing the exam.|in|to|at|on
 G|He’s responsible ___ training new staff.|for|of|to|with
 G|There has been a rise ___ prices.|in|at|on|to
 G|I have no objection ___ the plan.|to|for|with|at
-V|We need to ___ a decision by Monday.|make|do|give|have
+V|We need to ___ a decision by Monday.|make|do|put|have
 V|The company is ___ on two new members of staff.|taking|putting|getting up|making
 V|We’ve run ___ of paper.|out|off|down|over
 V|I can’t put ___ with the noise any longer.|up|on|off|out

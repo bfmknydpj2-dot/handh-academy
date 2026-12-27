@@ -6,7 +6,7 @@ H|T|Elizabeth I never married and had no children.|
 H|F|Oliver Cromwell became king of England.|He was given the title of Lord Protector.
 H|T|The Bill of Rights of 1689 limited the power of the monarch.|
 H|F|The Industrial Revolution happened in the 11th century.|It happened in the 18th and 19th centuries.
-H|T|Slavery was abolished throughout the British Empire in the 1830s.|The Emancipation Act was passed in 1833.
+H|T|A law to end slavery in most of the British Empire was passed in 1833.|It is known as the Emancipation Act, and it came into force in 1834.
 H|F|The suffragettes campaigned to stop women from voting.|They campaigned for women’s right to vote.
 H|T|The Union Flag has no Welsh dragon on it.|Wales was already united with England when the first flag was made.
 H|F|The Battle of Britain was fought at sea.|It was fought in the air in 1940.

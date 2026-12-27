@@ -34,7 +34,7 @@ function talk() {
 // Checklists and revision sheets: one source, src/sheets.json, used for the pages here and for the PDFs (src/art/pdf.js).
 const sheets = JSON.parse(read('sheets.json'));
 const pdfLink = (f) => { if (!fs.existsSync(path.join(SRC, 'static/downloads', f + '.pdf'))) throw new Error('Missing PDF ' + f); return `/downloads/${f}.pdf`; };
-const checksHtml = () => sheets.checks.map((c, n) => `<section class="ckl" data-for="${c.id}"${n ? ' hidden' : ''}><div class="ckh"><div><h2>${c.title}</h2><p>${c.sub}</p></div><a class="btn o" href="${pdfLink(c.file)}" target="_blank" rel="noopener">Download PDF</a></div><div class="ckg">${c.parts.map(([h, L], i) => `<div class="panel soft"><h3>${h}</h3>${L.map((x, j) => `<label><input type="checkbox" data-c="${c.id}${i}${j}"><span>${x}</span></label>`).join('')}</div>`).join('')}</div></section>`).join('');
+const checksHtml = () => sheets.checks.map((c, n) => `<section class="ckl" data-for="${c.id}"${n ? ' hidden' : ''}><div class="ckh"><div><h2>${c.title}</h2><p>${c.sub}</p></div><a class="btn o" href="${pdfLink(c.file)}" download>Download PDF</a></div><div class="ckg">${c.parts.map(([h, L], i) => `<div class="panel soft"><h3>${h}</h3>${L.map((x, j) => `<label><input type="checkbox" data-c="${c.id}${i}${j}"><span>${x}</span></label>`).join('')}</div>`).join('')}</div></section>`).join('');
 const sheetsHtml = () => '<div class="rvs">' + sheets.sheets.map((s) => `<section id="${s.id}"><h2>${s.t}</h2><dl>${s.rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>`).join('') + '</div>';
 // Fonts travel inside this stylesheet, so text is never drawn before its font has arrived.
 const b64 = (f) => fs.readFileSync(path.join(SRC, 'fonts', f)).toString('base64');

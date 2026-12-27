@@ -24,7 +24,7 @@ C|Christmas Eve is on 24 December.|Christmas Eve is on 26 December.|
 C|Chaplin was a film actor.|Chaplin was a prime minister.|
 C|Vaisakhi is a Sikh festival.|Vaisakhi is a Christian festival.|
 S|Northern Ireland is part of the UK.|Northern Ireland is part of Great Britain.|Great Britain is England, Scotland and Wales.
-S|The UK is an island nation in the north west of Europe.|The UK is in the south of Europe.|
+S|The UK is in the north west of Europe.|The UK is in the south of Europe.|
 S|The Falkland Islands are an overseas territory.|The Falkland Islands are part of Scotland.|
 S|The Welsh name for Snowdon is Yr Wyddfa.|The Welsh name for Snowdon is Holyrood.|
 S|The Isle of Wight is part of England.|The Isle of Wight is an independent country.|

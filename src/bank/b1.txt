@@ -99,7 +99,7 @@ V|Could you ___ the TV down? It’s too loud.|turn|put|take|make
 V|I ___ up at six every morning.|get|do|make|have
 V|She’s ___ after her mother, who is ill.|looking|seeing|watching|caring
 V|The meeting has been put ___ until next week.|off|on|up|in
-V|He ___ up smoking last year.|gave|took|made|got
+V|He ___ up smoking last year because it was bad for his health.|gave|did|made|got
 V|A person who repairs water pipes is a ___.|plumber|baker|driver|cleaner
 V|The money you pay to live in someone else’s house is the ___.|rent|wage|fare|tip
 V|The money you pay to travel by bus is the ___.|fare|rent|salary|fine
@@ -112,7 +112,7 @@ V|The opposite of “noisy” is ___.|quiet|quite|loud|heavy
 V|The opposite of “borrow” is ___.|lend|take|buy|keep
 V|Can you ___ me a favour?|do|make|give|have
 V|I ___ a mistake in the test.|made|did|had|gave
-V|She’s looking ___ a new flat.|for|after|up|over
+V|She’s looking ___ a new flat because hers is too small.|for|after|up|over
 V|The train was ___ by twenty minutes.|delayed|destroyed|cancelled|missed
 V|My son is good ___ maths.|at|in|on|with
 V|It’s ___ hour in London. The roads are full of cars.|rush|fast|quick|busy’s
