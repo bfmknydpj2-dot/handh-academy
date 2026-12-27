@@ -54,13 +54,3 @@ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIn
 function prep(q,c){document.querySelectorAll(q).forEach(function(e){if(e.closest(".hero")||e.hasAttribute("data-rv")||(e.parentElement&&e.parentElement.closest("[data-rv]")))return;
 var i=Array.prototype.indexOf.call(e.parentNode.children,e);e.style.setProperty("--d",(Math.min(i,4)*0.08)+"s");e.setAttribute("data-rv","1");e.classList.add(c);io.observe(e)})}
 prep(fsel,"rvf");prep(sel,"rv")})();
-
-/* Home: three sample questions */
-(function(){var o=document.getElementById("tqo");if(!o)return;
-var Q=[{s:"This is the kind of grammar you practise for B1.",a:"How long",b:"you lived in the UK?",o:["do","have","did"],r:1,w:"“How long have you” asks about something that started in the past and is still true now."},
-{s:"This is the kind of grammar you practise for B2.",a:"If I",b:"about the new rule sooner, I would have started earlier.",o:["had known","knew","would know"],r:0,w:"“If I had known” talks about a past that did not happen."},
-{s:"This one is from the Life in the UK topics.",q:"Which flower is a symbol of Scotland?",o:["The rose","The daffodil","The thistle"],r:2,w:"The rose stands for England and the daffodil for Wales."}],i=0,$=function(x){return document.getElementById(x)},n=$("tqn"),e=$("tqe");
-function show(f){var q=Q[i];$("tqs").textContent=q.s;var p=$("tqq");p.textContent="";if(q.q)p.textContent=q.q;else{var g=document.createElement("span");g.className="gap";g.textContent="\u00a0";p.append(q.a+" ",g," "+q.b)}
-o.textContent="";q.o.forEach(function(t,k){var b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=function(){pick(k)};o.append(b)});$("tqr").textContent="";n.hidden=e.hidden=true;if(f)o.firstChild.focus()}
-function pick(k){var q=Q[i],ok=k===q.r;[].forEach.call(o.children,function(b,j){b.disabled=true;if(j===q.r)b.className="yes";else if(j===k)b.className="no"});var g=document.querySelector("#tqq .gap");if(g)g.textContent=q.o[q.r];$("tqr").textContent=(ok?"Correct. ":"Not quite. The answer is “"+q.o[q.r]+"”. ")+q.w;var last=i===Q.length-1;(last?e:n).hidden=false;(last?e:n).focus({preventScroll:true})}
-n.onclick=function(){i++;show(true)};show()})();
