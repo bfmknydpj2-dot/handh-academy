@@ -366,3 +366,7 @@ a.btn::after,#go::after,#en::after,#fs::after{content:"";flex:none;width:17px;he
 .stp svg{stroke:#A5463A}.cols p.num,.num,.big-n,.tag,.tcard dt,.tbody dt{color:#A5463A}.num{opacity:1}
 .band{background:#F1E4C6;color:#1A1A1A}.band a,.band .bs{color:var(--g);opacity:1}.band .bk{color:#5C4E30;opacity:1}.band .cdc,.band .cdc p,.band .cdc #hcl{color:#4A4028}.band .cdc{border-color:rgba(27,67,50,.28)}.band .cdc .cdn{color:#A5463A}.band .cdd{justify-content:flex-start}.band .cdd i{background:rgba(165,70,58,.24)}.band .cdd i.on{background:#A5463A}
 #ab,#ab.inv{background:#A5463A;color:#FFF9EC}#ab:hover,#ab.inv:hover{background:#8A382E}
+
+/* Home: the river runs on and the countdown floats on it as a card */
+.band{background:linear-gradient(var(--g) 112px,transparent 112px);padding:44px 24px 0}.band .bi{box-sizing:border-box;max-width:1032px;background:#F1E4C6;border-radius:18px;padding:44px 52px;box-shadow:0 14px 34px -16px rgba(27,67,50,.45)}
+@media(max-width:699px){.band{background:linear-gradient(var(--g) 104px,transparent 104px);padding:34px 18px 0}.band .bi{padding:30px 24px 32px}.band .bs{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.96rem}.bs a+a{margin-left:0}}
