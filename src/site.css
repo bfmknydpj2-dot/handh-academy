@@ -340,3 +340,18 @@ h1{text-wrap:balance}.pc{align-content:start}.tcard .tnm h3{font-size:clamp(1.6r
 @media(min-width:600px) and (max-width:899px){.ob a{padding:28px 0 26px 28px}.ob img{height:176px;right:60px}.ob .cup img{height:152px;right:44px}.ob .guard img{height:184px;right:40px}}
 @media(min-width:900px){.ob{grid-template-columns:repeat(3,1fr);gap:20px}.ob a{min-height:478px;padding:28px 26px}.ob .t{width:auto}.ob b{font-size:clamp(1.4rem,2.2vw,1.75rem)}.ob .d{font-size:1.05rem;margin:10px 0 12px}.ob .fo{font-size:.95rem}.ob img,.ob .guard img{height:226px;right:50%;transform:translateX(50%)}.ob .cup img{height:194px;right:50%;bottom:26px}
 .hw{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:26px}.hw a{grid-template-columns:1fr;gap:8px;padding:0}.hw .n{font-size:2.6rem}.hw b{font-size:1.4rem}}
+
+/* Buttons: solid green for the main action, a soft fill for the rest */
+.btn,.scene .btn,.scn.con .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;border:0;border-radius:99px;padding:18px 25px 18px 28px;font:600 1.05rem/1.25 "DM Sans",system-ui,sans-serif;background:var(--g);color:#fff;white-space:normal;transition:background .18s}
+/* Arrows only where the button takes you forward, never on Back or Previous */
+a.btn::after,#go::after,#en::after,#fs::after{content:"";flex:none;width:17px;height:17px;background:currentColor;-webkit-mask:var(--ar) center/contain no-repeat;mask:var(--ar) center/contain no-repeat;transition:transform .18s;--ar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 9H16M10.5 3.5L16 9L10.5 14.5'/%3E%3C/svg%3E")}
+.btn.o,.scene .btn.o{background:#DCE7DF;color:var(--g)}.scn .btn.o{background:rgba(255,252,243,.74);color:var(--g)}button.btn:not(#go,#en,#fs){padding:15px 24px}
+.btn:hover{background:#12301F}.btn.o:hover{background:#C9DACF;color:var(--g)}.scn .btn.o:hover{background:#FFFCF3}.btn:hover::after{transform:translateX(3px)}.btn:active{background:#0F281A}.btn.o:active{background:#BCD0C3}
+.btn:focus-visible,#mb:focus-visible,#mn a.navcta:focus-visible{outline:3px solid var(--g);outline-offset:3px}.scn.uk .btn:focus-visible{outline-color:#F9F8F6}.btn:disabled{opacity:.55;cursor:default}
+.cta{gap:12px}
+#mn a.navcta{border-radius:99px;font-weight:600}
+@media(max-width:899px){#mb{width:auto;height:44px;border-radius:99px;padding:0 21px;font:600 1.02rem/1.2 "DM Sans",system-ui,sans-serif}#mn .mx{border-radius:50%}#mn a.navcta{padding:17px 24px;font-size:1.05rem}}
+@media(min-width:900px){#mn a.navcta{padding:10px 20px}}
+@media(min-width:1080px){.scn.con .btn{padding:16px 19px;gap:9px;font-size:1rem;white-space:nowrap}}
+@media(max-width:375px){.btn,.scene .btn{padding:16px 19px 16px 21px;font-size:.98rem;gap:9px}}
+@media(prefers-reduced-motion:reduce){.btn,.btn::after{transition:none}}
