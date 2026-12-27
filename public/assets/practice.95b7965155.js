@@ -44,6 +44,19 @@ document.querySelectorAll("[data-c]").forEach(function(x){x.onclick=function(){p
 var qc=new URLSearchParams(location.search).get("course");pick(Object.prototype.hasOwnProperty.call(Z,qc)?qc:"b2");
 }
 
+/* Enrol page: choose a course and send details, no test needed */
+if($("ef")){
+var ec=new URLSearchParams(location.search).get("course"),er=Object.prototype.hasOwnProperty.call(Z,ec)&&document.querySelector('input[name=ec][value="'+ec+'"]');if(er)er.checked=true;
+$("ef").onsubmit=async function(v){v.preventDefault();var X=$("n7"),c=document.querySelector("input[name=ec]:checked"),n=$("n1").value.trim(),e=$("n2").value.trim(),p=$("n3").value.trim();X.textContent="";
+if(!c){X.textContent="Please choose a course.";document.querySelector("input[name=ec]").focus();return}
+if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)||!p){X.textContent="Please complete your name, a valid email address and phone number.";return}
+if($("n5").value)return;
+var z=Z[c.value],b=$("n6");b.disabled=true;b.textContent="Sending…";var res=await sendEnquiry({name:n,email:e,phone:p,notes:$("n4").value.trim(),course:z.n,classes:z.c,price:z.p,practiceResult:"",score:""});b.disabled=false;b.textContent="Send my details";
+if(res==="sent"){$("ef").hidden=true;$("n8").hidden=false;$("n10").textContent="Dear "+n+",";$("n11").textContent="Thank you for your interest in H&H Academy. We have received your enquiry about our "+z.n+" course.";$("ebox").scrollIntoView({block:"center"});$("n9").focus({preventScroll:true})}
+else if(res&&res.error)emailErr(res,"n2","n7","n6");
+else X.textContent="We could not send your details just now. Please try again, or email "+MAIL+"."};
+}
+
 (function(){
 UK.push(["Which king sealed Magna Carta?","King John","Henry VIII","Richard I","Edward I"],["St George’s Day is celebrated on...","23 April","1 March","30 November","17 March"],["The Battle of Britain in 1940 was fought mainly in the...","air","sea","desert","trenches"],["Who was Prime Minister for most of the Second World War?","Winston Churchill","Clement Attlee","Neville Chamberlain","Harold Wilson"],["In 1918 some women gained the vote. What age condition applied?","Over 30","Over 18","Over 21","Over 25"],["Which king broke from the Pope and created the Church of England?","Henry VIII","Henry V","Charles I","William III"],["What is celebrated on 5 November?","Bonfire Night","Hogmanay","Burns Night","Halloween"],["Which Scottish poet is celebrated on Burns Night?","Robert Burns","Walter Scott","Dylan Thomas","Seamus Heaney"],["What is the Welsh Parliament called?","Senedd","Holyrood","Stormont","Dáil"],["Who is the UK’s head of state?","The monarch","The Prime Minister","The Speaker","The Chancellor"]);
 var TN={H:"History",G:"Government and law",C:"Culture and traditions",S:"Places and society"};
@@ -75,17 +88,24 @@ mk("p","tag","Likely fit",h);mk("p","",why,h);
 if(lv=="b1"&&sp==1)mk("p","","You sound confident. If your route needs B2, look at the B2 course too.",h);
 if(lv=="b2"&&sp==0)mk("p","","B2 is a step up from everyday conversation. Try the free B2 test to see how it feels.",h);
 if(!lv)["b1","b2"].forEach(function(c){mk("button","btn o","Take the free "+Z[c].n+" test",h).onclick=function(){location.href="/free-level-test?course="+c}});
-L.forEach(function(c){var r=mk("div","row","",h);r.style.gridTemplateColumns="1fr auto";var d=mk("div","","",r);mk("h3","",Z[c].n,d);mk("p","",Z[c].c+", live online",d);var p=mk("div","","",r);p.style.textAlign="right";mk("p","price",Z[c].p,p);mk("button","btn o","Take the free test",p).onclick=function(){location.href="/free-level-test?course="+c}});
+L.forEach(function(c){var r=mk("div","row","",h);r.style.gridTemplateColumns="1fr auto";var d=mk("div","","",r);mk("h3","",Z[c].n,d);mk("p","",Z[c].c+", live online",d);var p=mk("div","","",r);p.style.textAlign="right";mk("p","price",Z[c].p,p);mk("a","btn","Enrol",p).href="/enrolment-information?course="+c;mk("a","aft","or take the free test",p).href="/free-level-test?course="+c});L.length&&h.classList.add("done");
 if(L.length==2)mk("p","","Both together: £"+(parseInt(Z[L[0]].p.slice(1))+parseInt(Z[L[1]].p.slice(1)))+".",h);
 if(u==2&&g<2)mk("p","","The Life in the UK test is often required for settlement and citizenship. Check GOV.UK for your route.",h);
 mk("p","","General guidance, not immigration advice. Check GOV.UK for your own route. Prices may change.",h).style.color="var(--muted)";
 mk("button","btn o","Start again",h).onclick=function(){cfa=[];cf()}}
-/* 2: countdown and planner */
-function cd(){var N=new Date(),t0=new Date(N.getFullYear(),N.getMonth(),N.getDate()),d=Math.round((new Date(2027,2,26)-t0)/864e5),h=+$("ch").value,g=Math.max(1,+$("cg").value||200);$("chv").textContent=h;
-$("cdn").textContent=Math.max(d,0);$("cdw").textContent=d>0?"days until 26 March 2027, about "+Math.round(d/7)+" weeks.":"The 26 March 2027 date has passed. Check GOV.UK for current requirements.";
-var r=$("cr");r.innerHTML="";if(d<=0)return;var w=Math.ceil(g/h),f=new Date(t0.getTime()+w*7*864e5);
-mk("p","","At "+h+" hours a week, "+g+" hours takes about "+w+" weeks. You would finish around "+f.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})+".",r);
-mk("p","",w*7<=d?"That is before 26 March 2027, with about "+Math.floor((d-w*7)/7)+" weeks to spare.":"That is after 26 March 2027. To finish by then you would need about "+(Math.ceil(g/(d/7)*10)/10)+" hours a week.",r)}
+/* 2: countdown and planner. A B2 course is 20 classes of 1.5 hours, so 30 hours of the total happen with a teacher. */
+var LIVE=30;
+function cd(){var N=new Date(),t0=new Date(N.getFullYear(),N.getMonth(),N.getDate()),d=Math.round((new Date(2027,2,26)-t0)/864e5),h=+$("ch").value,c=document.querySelector("input[name=lv]:checked");$("chv").textContent=h;
+$("cdn").textContent=Math.max(d,0);$("cdw").textContent=d>0?"days until 26 March 2027":"days left. The date has passed, so check GOV.UK.";
+var r=$("cr");r.innerHTML="";if(d<=0)return;
+if(!c){mk("h2","","Your plan",r);mk("p","","Choose how your English is now, and your plan appears here.",r);return}
+var g=+c.value,own=g-LIVE,need=Math.ceil(own/(d/7)),ok=h>=need,w=Math.ceil(own/h),f=new Date(t0.getTime()+w*7*864e5);
+mk("h2","",ok?"This fits before 26 March":"You need a little more time each week",r);
+if(!ok&&need>h*2)r.firstChild.textContent="This is a big step in the time left";
+var b=mk("div","bar2","",r);b.setAttribute("aria-hidden","true");mk("i","","",b).style.flex=LIVE;mk("i","","",b).style.flex=own;
+var k=mk("div","key","",r),a=mk("p","","",k);mk("b","",LIVE+" hours",a);mk("span","","with your teacher, in 20 live classes",a);a=mk("p","","",k);mk("b","",own+" hours",a);mk("span","","by yourself, at home",a);
+mk("p","",ok?"At "+h+" hours a week by yourself, you would finish your own study around "+f.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})+".":"To be ready by 26 March 2027, plan about "+need+" hours a week by yourself, as well as your classes. At "+h+" hours a week, you would finish around "+f.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})+".",r);
+var u=mk("div","cta","",r),x=mk("a","btn","See the B2 course",u);x.href="/b2-english-ilr"}
 /* 3: Life in the UK mock */
 var mq,mi,mx,tick;
 function left(){return Math.max(0,Math.round((mx-Date.now())/1000))}
@@ -125,7 +145,7 @@ cd.onpointercancel=function(){x0=null;cd.classList.add("go");pos(0)};
 cd.onclick=function(){if(moved){moved=false;return}if(fbusy)return;var o=cd.classList.toggle("f");cd.setAttribute("aria-label",o?"Answer: "+UK[fcur][1]+". "+UKX[fcur][1]:"Question: "+UK[fcur][0]+" Select to see the answer")};
 var n=mk("div","pick","",h);mk("button","btn o","Show again",n).onclick=function(){done(false)};mk("button","btn","I know this",n).onclick=function(){done(true)};face();if(focus)cd.focus()}
 if($("cfb"))cf();
-if($("ch")){$("ch").oninput=$("cg").oninput=cd;cd()}
+if($("ch")){$("ch").oninput=cd;document.querySelectorAll("input[name=lv]").forEach(function(x){x.onchange=cd});cd()}
 if($("mkx"))mhome();
 if($("qd")){qdq();fcs()}
 })();

@@ -58,7 +58,7 @@ module.exports = async (req, res) => {
     'Name: ' + name,
     'Email: ' + email,
     'Phone: ' + phone,
-    'Practice quiz: ' + clean(body.practiceResult, 40) + ' (' + clean(body.score, 5) + '/10)',
+    'Practice quiz: ' + (clean(body.practiceResult, 40) ? clean(body.practiceResult, 40) + ' (' + clean(body.score, 5) + '/10)' : 'not taken'),
     'Notes: ' + (clean(body.notes, 1000) || '-')
   ];
 
