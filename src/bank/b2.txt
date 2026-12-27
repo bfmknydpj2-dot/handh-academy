@@ -1,0 +1,196 @@
+G|She has lived in London ___ 2019.|since|for|from|during
+G|If I had more time, I ___ learn Spanish.|would|will|am going to|shall
+G|I’m looking forward ___ you.|to meeting|to meet|for meeting|at meet
+G|He suggested ___ a taxi.|taking|to take|take|to taking
+G|By next June, I ___ my exams.|will have finished|will finish|am finishing|finished
+G|The report must be finished ___ Friday.|by|until|since|at
+G|She apologised ___ being late.|for|of|about|to
+G|I wish I ___ the answer yesterday.|had known|knew|know|would know
+G|This is the house ___ I grew up.|where|which|who|whose
+G|He denied ___ the window.|breaking|to break|break|to breaking
+G|The proposal was rejected, ___ surprised the team.|which|what|who|where
+G|If she ___ earlier, she would have caught the train.|had left|left|would leave|has left
+G|The new system is intended to make the process more ___.|efficient|efficiency|efficiently|efficiencies
+G|Despite the delay, the meeting went ahead ___ planned.|as|like|than|such
+G|The report provides a detailed ___ of the findings.|analysis|analyse|analytical|analysed
+D|The council postponed the project after residents raised concerns about traffic.¶Why was the project postponed?|Residents raised traffic concerns|The budget increased|The contractor resigned|The weather changed
+D|Although the first trial was successful, researchers said more data was needed.¶What is the main point?|More evidence is still needed|The trial failed|The research has ended|The results were ignored
+G|Hardly ___ the office when it started to rain.|had I left|I had left|did I leave|I left
+G|Despite ___ tired, he kept working.|being|be|to be|he was
+G|Had I known, I ___ differently.|would have acted|will act|would act|had acted
+G|She’s not used ___ up early.|to getting|to get|getting|get
+G|No sooner had we sat down ___ the music stopped.|than|as|that|then
+G|I’d rather you ___ smoke here.|didn’t|don’t|won’t|wouldn’t
+G|The manager, ___ I spoke yesterday, was very helpful.|with whom|who|whose|that
+G|It’s high time we ___ a decision.|made|make|will make|have to make
+G|Not only ___ late, but he also forgot the documents.|was he|he was|is he|he is
+G|She insisted ___ paying for the meal.|on|in|for|to
+G|The figures, ___ were published yesterday, show a steady increase.|which|who|where|whose
+G|Had the team checked the figures, the error ___.|would have been avoided|will be avoided|is avoided|had avoided
+G|The manager asked for a concise ___ of the proposal.|summary|summarise|summarised|summarising
+G|No sooner ___ the announcement than questions began.|had they made|they had made|did they made|they make
+G|The policy is designed to prevent data ___ without permission.|being shared|share|to share|shared
+G|Her explanation was so ___ that everyone understood the process.|clear|clearly|clarity|clearing
+G|If I ___ you were coming, I would have cooked more.|had known|knew|would know|have known
+G|By this time next year, she ___ her degree.|will have finished|will finish|finishes|has finished
+G|I’d rather ___ at home tonight.|stay|to stay|staying|stayed
+G|He ___ have left already. His car isn’t here.|must|can’t|should to|would
+G|You ___ have told me. I could have helped!|should|must|can|will
+G|She ___ be at home. I’ve just seen her at the station.|can’t|must|should|might
+G|The bridge ___ since last spring.|has been closed|was closed|closes|is closed
+G|The new hospital ___ built at the moment.|is being|is been|has been|was
+G|He is said ___ the richest man in the town.|to be|being|that he is|be
+G|I had my hair ___ yesterday.|cut|cutting|to cut|cutted
+G|It’s no use ___ about it now.|worrying|to worry|worry|worried
+G|I regret ___ harder at school.|not studying|not to study|don’t study|to not studied
+G|Remember ___ the door when you leave.|to lock|locking|lock|locked
+G|I remember ___ this film years ago.|seeing|to see|see|to seeing
+G|She stopped ___ so that she could answer the phone.|working|to work|work|worked
+G|He apologised ___ late.|for being|to be|that being|of being
+G|She accused him ___ lying.|of|for|about|with
+G|He was prevented ___ entering the building.|from|to|of|by
+G|I’m thinking ___ changing my job.|of|to|for|at
+G|The results depend ___ how much you practise.|on|of|from|in
+G|___ the traffic, we arrived on time.|Despite|Although|However|Even
+G|___ he was tired, he finished the report.|Even though|Despite|In spite of|However
+G|The hotel was expensive. ___, it was very comfortable.|However|Although|Despite|But that
+G|You can borrow my car ___ you drive carefully.|as long as|unless|in case|even
+G|Take an umbrella ___ it rains.|in case|unless|as long as|so that
+G|I won’t go ___ you come with me.|unless|if|provided|in case
+G|She spoke quietly ___ wake the baby.|so as not to|so that|not for|in order
+G|Not only ___ the bill, but he also gave me a lift.|did he pay|he paid|he did pay|paid he
+G|Never ___ such a beautiful sunset.|have I seen|I have seen|I saw|did I saw
+G|Hardly had we sat down ___ the lights went out.|when|than|then|as if
+G|I wish I ___ speak French.|could|can|will|would to
+G|I wish you ___ smoking in here.|would stop|will stop|stop|had stop
+G|It’s time we ___ home.|went|go|will go|gone
+G|If only I ___ to your advice!|had listened|listen|would listen|have listened
+G|He talks as if he ___ everything.|knew|is knowing|has know|to know
+G|She asked me ___ I had seen her keys.|whether|that|what|unless
+G|He told me he ___ the day before.|had arrived|has arrived|arrives|will arrive
+G|She suggested ___ a taxi.|taking|to take|take|that take
+G|He advised me ___ a lawyer.|to see|seeing|see|that see
+G|They made him ___ the letter again.|write|to write|writing|written
+G|He was made ___ the letter again.|to write|write|writing|written
+G|The woman ___ car was stolen has called the police.|whose|who|which|that
+G|My brother, ___ lives in Canada, is visiting us.|who|that|which|whom
+G|The house, ___ was built in 1890, is for sale.|which|that|who|what
+G|The reason ___ I’m calling is to ask for your help.|why|because|which for|what
+G|There’s no point ___ to him. He never listens.|in talking|to talk|talk|of talk
+G|I’m used to ___ long hours.|working|work|worked|have worked
+G|She ___ to live in Bristol before she got married.|used|was used|uses|is used
+G|The more you practise, ___ you will become.|the better|better|the best|more better
+G|It was ___ a good book that I read it twice.|such|so|too|very
+G|He worked ___ hard that he became ill.|so|such|too|very
+G|This is by far ___ restaurant in town.|the best|the better|best|better
+G|I’ve got far ___ work than last year.|more|most|much|many
+G|Few people know about it, ___?|do they|don’t they|do it|aren’t they
+G|Let’s take a break, ___?|shall we|will you|do we|don’t we
+G|You’d better ___ a doctor.|see|to see|seeing|saw
+G|I’m sure he didn’t mean it. He ___ have been joking.|must|can’t|shouldn’t|needn’t
+G|You ___ have bought milk. We already have two bottles.|needn’t|mustn’t|can’t|couldn’t
+G|I ___ here for five years by next June.|will have worked|will work|have worked|am working
+G|While I ___ the news, the phone rang.|was watching|watched it was|have watched|had been watch
+G|He ___ for hours before anyone found him.|had been waiting|has been waiting|is waiting|waits
+G|The thieves ___ by the police last night.|were arrested|arrested|have arrested|are arresting
+G|The work must ___ by Friday.|be done|do|been done|to be done
+G|I look forward to ___ from you.|hearing|hear|heard|be hearing
+G|She succeeded ___ passing the exam.|in|to|at|on
+G|He’s responsible ___ training new staff.|for|of|to|with
+G|There has been a rise ___ prices.|in|at|on|to
+G|I have no objection ___ the plan.|to|for|with|at
+V|We need to ___ a decision by Monday.|make|do|give|have
+V|The company is ___ on two new members of staff.|taking|putting|getting up|making
+V|We’ve run ___ of paper.|out|off|down|over
+V|I can’t put ___ with the noise any longer.|up|on|off|out
+V|She came ___ with a brilliant idea.|up|out|on|over
+V|The meeting was called ___ because the manager was ill.|off|up|in|out
+V|He turned ___ the job because the pay was too low.|down|up|off|over
+V|We must find ___ what went wrong.|out|up|over|off
+V|Could you look ___ this problem for me?|into|out|over at|after on
+V|They get ___ well with their neighbours.|on|in|up|off
+V|I’m going to ___ up a complaint with the manager.|take|make|do|get
+V|The new rules will come into ___ in April.|force|power|strength|work
+V|She has a lot of ___ in customer service.|experience|experiences of|experiment|expert
+V|He was given a warning about his ___ at work.|behaviour|behave|behaving to|behaved
+V|There is a wide ___ of courses to choose from.|range|line|row|size
+V|The report ___ attention to the problem of low pay.|draws|makes|does|puts
+V|The government plans to ___ taxes on fuel.|raise|rise|arise|grow up
+V|The number of visitors has ___ sharply this year.|risen|raised|arisen|lifted
+V|His explanation didn’t make any ___.|sense|meaning|mind|reason to
+V|I’d like to ___ for the position of office assistant.|apply|ask up|request to|demand
+V|She’s highly ___ for the job.|qualified|quality|qualifying of|quantity
+V|A person who is “reliable” is someone you can ___.|trust|avoid|forget|teach
+V|If a plan is “postponed”, it is ___.|moved to a later time|cancelled for ever|finished early|kept secret
+V|If something is “compulsory”, you ___ do it.|have to|may choose to|must not|used to
+V|“To cut down on sugar” means to ___.|eat less sugar|buy more sugar|stop buying food|chop up sugar
+V|“To be under pressure” means to ___.|feel stressed by what you have to do|be below the floor|feel cold|be very relaxed
+V|“I’m tied up this afternoon” means ___.|I’m busy|I’m ill|I’m free|I’m angry
+V|The word closest in meaning to “furious” is ___.|very angry|very tired|quite happy|a little worried
+V|The word closest in meaning to “reluctant” is ___.|unwilling|excited|careless|honest
+V|The word closest in meaning to “essential” is ___.|necessary|unusual|expensive|possible
+V|The opposite of “generous” is ___.|mean|kind|rich|polite
+V|The opposite of “temporary” is ___.|permanent|short|recent|early
+V|The two sides finally ___ an agreement.|reached|arrived|did|came
+V|She ___ responsibility for the mistake.|accepted|agreed|admitted to be|allowed
+V|The advantages ___ the disadvantages.|outweigh|overtake|overcome to|outnumber of
+R|The examiner says: “Some people think children spend too much time on phones.” Give your opinion.|I agree to some extent, but phones can also help them to learn.|Yes, phones.|Children are small people.|I have a phone in my bag.
+R|You want to disagree politely in a discussion.|I take your point, but I’m not sure that’s always true.|That’s rubbish.|You don’t know anything.|No, no, no.
+R|You need time to think before you answer.|That’s an interesting question. Let me think for a moment.|I don’t talk.|Next question.|Why do you ask me?
+R|The examiner tells you: “I’m thinking of leaving my job.” Ask a question to find out more.|What’s making you want to leave?|I have a job too.|Leave it on the table.|Jobs are good.
+R|The examiner says: “My neighbour plays loud music at night.” Suggest something.|Have you thought about speaking to him calmly?|Music is nice.|I sleep at night.|He is your neighbour.
+R|You didn’t catch what someone said in a meeting.|I’m sorry, I missed that. Would you mind repeating it?|What??|You speak badly.|I heard everything.
+R|Your manager asks for a report by noon. You need more time.|Would it be possible to have until three o’clock?|No, I won’t do it.|Noon is lunchtime.|You are too fast.
+R|A customer complains that an order is late.|I’m very sorry about that. Let me check what has happened.|It isn’t my problem.|You ordered too much.|Orders are often late here.
+R|You want to add a point to a discussion.|Another thing to consider is the cost.|Finished.|I said it already.|Whatever.
+R|You want to check that you have understood.|So, if I’ve understood correctly, you’d like me to call them first?|I understand never.|You must say it simply.|Is it a call?
+R|A colleague has done something kind for you.|I really appreciate your help with this.|You had to do it.|It’s about time.|Help is a word.
+R|Someone asks: “Would you mind working late tonight?” You can’t.|I’m afraid I can’t tonight, but I could stay tomorrow.|Yes, I would mind, goodbye.|Late is late.|I worked in the past.
+R|You want to change the subject politely.|By the way, have you heard about the new café?|Stop that now.|Boring!|I don’t listen.
+R|The examiner asks: “What would you do if you won a lot of money?”|I’d probably buy a house and help my family.|I will bought a house.|I won money yesterday no.|Money is paper.
+R|The examiner asks: “How has your town changed in recent years?”|There are more shops now, but it has become more crowded.|It changes tomorrow.|My town was a town.|I change my clothes.
+R|A friend says: “I’ve got a job interview tomorrow and I’m nervous.”|You’ll be fine. Would it help to practise with me?|You will probably fail.|I hate interviews, so stop.|Tomorrow is Wednesday.
+R|You want to end a phone call politely.|I’d better let you go. Thanks for calling.|That’s enough of you.|Bye, I’m bored.|Close the phone.
+R|You need to interrupt a meeting.|Sorry to interrupt, but could I add something?|Quiet, everyone.|Listen to me now.|I’m speaking.
+R|You want to compare two options.|The train is quicker, whereas the bus is much cheaper.|Train, bus, train.|Both is two.|I went by the train the bus.
+R|You want to give an example.|For instance, many shops now let you pay by phone.|Example is example.|I example you the shops.|Such as is.
+R|Someone asks for your opinion and you have no strong view.|I don’t feel strongly either way, to be honest.|I have opinion no.|Ask somebody better.|I am strong.
+R|Your flatmate forgot to pay the bill. You want to stay friendly.|I think the bill may have been missed. Could you check?|You always forget, you’re useless.|Bill is a man’s name.|I paid nothing for you.
+D|Although the shop had promised delivery within three days, the sofa took two weeks to arrive.¶What was the problem?|The delivery was late|The sofa was damaged|The price was wrong|The shop was closed
+D|Staff are reminded that holiday requests must be made at least four weeks in advance. Requests made later than this may be refused.¶What does the notice say?|Late requests might not be accepted|Holidays last four weeks|All requests will be refused|Staff cannot take holidays
+D|Sales fell in January but recovered in February, and by March they were higher than ever.¶When were sales at their highest?|March|January|February|December
+D|The council says the new cycle lane has cut traffic, but local shop owners argue that they have lost customers.¶How do the shop owners feel?|Unhappy about the effect on business|Pleased with the cycle lane|Worried about cyclists’ safety|Happy with the council
+D|I had assumed the course would be easy. I couldn’t have been more wrong.¶What did the writer find?|The course was difficult|The course was easy|The course was cancelled|The course was boring
+D|Residents may use the car park free of charge after 6 pm. At all other times, a permit is required.¶A resident without a permit wants to park. When can they do it?|At 7 pm|At 9 am|At noon|At 5 pm
+D|Hannah turned down a better-paid job because it would have meant moving away from her parents.¶Why did Hannah refuse the job?|She wanted to stay near her family|The pay was too low|She disliked the company|She was too busy
+D|The café is popular with students, largely because it stays open late and has free wi-fi.¶Why do students like it?|For its opening hours and internet|For its cheap food|For its location|For its music
+D|Far from being a waste of money, the repairs saved the school thousands of pounds in heating bills.¶What does the writer think about the repairs?|They were worth the money|They were a waste of money|They were too slow|They were not finished
+D|Please note that this offer cannot be used together with any other discount.¶What does this mean?|You can use only one discount|You get two discounts|The offer has ended|The offer is for new customers only
+D|Had the driver not braked so quickly, the accident would have been much worse.¶What happened?|The driver braked quickly|The driver did not brake|There was no accident|The driver was going too slowly
+D|Researchers found that people who walked daily slept better, but they warned that other habits could also explain the difference.¶What are the researchers saying?|Walking may not be the only reason|Walking is bad for sleep|Walking certainly causes better sleep|People should stop walking
+D|Dan’s flight was due to land at 4.10 pm, but it was held up by fog and arrived 50 minutes late.¶What time did it arrive?|5 pm|4.10 pm|4.50 pm|3.20 pm
+D|Fewer than half of the staff came to the meeting, so no vote was held.¶Why was there no vote?|Not enough people came|Everyone agreed|The meeting was too long|The manager was away
+D|Unless we hear from you by 10 March, we will assume you no longer need the place.¶What must you do to keep the place?|Reply by 10 March|Pay after 10 March|Wait until 10 March|Nothing
+D|The landlord is responsible for major repairs. Tenants should change light bulbs and keep the garden tidy.¶The boiler stops working. Who should fix it?|The landlord|The tenant|The council|The neighbours
+D|At first Leila found the city overwhelming, but within a year she couldn’t imagine living anywhere else.¶How does Leila feel now?|She loves living in the city|She wants to leave|She finds it frightening|She misses the village
+D|The interview went well, or so I thought. A week later I got a letter saying the job had gone to someone else.¶What happened?|The writer didn’t get the job|The writer got the job|The writer missed the interview|The writer refused the job
+D|You may cancel within 14 days for a full refund. After that, a fee of £20 applies.¶You cancel after 20 days. What happens?|You pay £20|You get all your money back|You cannot cancel|You pay £14
+D|Not everyone at the meeting was convinced by the plan, but nobody spoke against it.¶What do we know?|Some people had doubts|Everyone liked the plan|Several people argued|The plan was rejected
+M|Which sentence is correct?|If I had seen him, I would have said hello.|If I would have seen him, I had said hello.|If I saw him, I would have say hello.|If I have seen him, I would say hello yesterday.
+M|Which sentence is correct?|I’ve known her for years.|I know her since years.|I’m knowing her for years.|I’ve known her since years.
+M|Which sentence is correct?|Despite the rain, we enjoyed the day.|Despite of the rain, we enjoyed the day.|Despite it rained, we enjoyed the day.|Although the rain, we enjoyed the day.
+M|Which sentence is correct?|I’d like you to help me.|I’d like that you help me.|I’d like you help me.|I’d like you helping to me.
+M|Which sentence is correct?|She’s the most experienced person in the team.|She’s the more experienced person of the team all.|She’s most experienced person in the team.|She’s the experiencedest person in the team.
+M|Which sentence is correct?|He asked me where I was going.|He asked me where was I going.|He asked me where am I going.|He asked to me where I was going.
+M|Which sentence is correct?|There were fewer cars on the road.|There were less car on the road.|There was fewer cars on the road.|There were fewer car on the road.
+M|Which sentence is correct?|I’m not used to getting up so early.|I’m not used to get up so early.|I don’t used to getting up so early.|I’m not use to get up so early.
+M|Which sentence is correct?|The information was very useful.|The informations were very useful.|The information were very useful.|An information was very useful.
+M|Which sentence is correct?|She explained the problem to me.|She explained me the problem.|She explained to me about problem.|She explained the problem me.
+M|Which sentence is correct?|It depends on the weather.|It depends of the weather.|It is depend on the weather.|It depends the weather.
+M|Which sentence is correct?|You should have called me earlier.|You should had called me earlier.|You should have call me earlier.|You should called me earlier.
+M|Which sentence is correct?|I was wondering if you could help me.|I was wondering could you to help me.|I wonder that you could help me?|I was wonder if you could help me.
+M|Which sentence is correct?|Neither of the answers is right.|Neither of the answer are right.|Neither the answers is right of them.|None from the two answers is right.
+M|Which sentence is correct?|I have difficulty remembering names.|I have difficulty to remember names.|I have difficulties remember names.|I’m difficult remembering names.
+M|Which sentence is correct?|The film was so good that I saw it twice.|The film was such good that I saw it twice.|The film was so good than I saw it twice.|The film was too good that I saw it twice.
+M|Which sentence is correct?|We discussed the plan for an hour.|We discussed about the plan for an hour.|We discussed on the plan for an hour.|We were discuss the plan for an hour.
+M|Which sentence is correct?|By the time I arrived, everyone had gone home.|By the time I arrived, everyone has gone home.|By the time I arrive, everyone had went home.|By the time I had arrive, everyone went home.

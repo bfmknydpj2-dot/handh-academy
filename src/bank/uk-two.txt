@@ -1,0 +1,68 @@
+H|Which TWO of these were wives of Henry VIII?|Anne Boleyn;Jane Seymour|Mary, Queen of Scots;Queen Victoria|
+H|Which TWO of these are plays by Shakespeare?|Hamlet;Macbeth|Oliver Twist;The Mousetrap|
+H|Which TWO events happened in the 17th century?|The Great Fire of London;The English Civil War|The Battle of Hastings;The Battle of Waterloo|The Civil War began in 1642 and the Great Fire was in 1666.
+H|Which TWO people were kings of England?|Edward I;Henry VIII|Oliver Cromwell;Robert Walpole|
+H|Which TWO battles were fought against Napoleon’s forces?|Trafalgar;Waterloo|Hastings;Culloden|
+H|Which TWO things did the Romans build in Britain?|Roads;Public buildings|Railways;Factories|
+H|Which TWO people were scientists?|Isaac Newton;Alexander Fleming|Robert Walpole;Jane Austen|
+H|Which TWO of these are British inventions or developments?|The World Wide Web;The jet engine|The printing press;Paper|
+H|Which TWO people were Prime Ministers of the UK?|Margaret Thatcher;Clement Attlee|William Wilberforce;Florence Nightingale|
+H|Which TWO families fought in the Wars of the Roses?|York;Lancaster|Stuart;Windsor|
+H|Which TWO peoples invaded Britain after the Romans left?|Anglo-Saxons;Vikings|Greeks;Egyptians|
+H|Which TWO groups fought in the English Civil War?|Cavaliers;Roundheads|Whigs;Suffragettes|
+H|Which TWO things happened in 1066?|The Battle of Hastings;William of Normandy became king|The Black Death reached Britain;Magna Carta was agreed|
+H|Which TWO people were campaigners for change?|Emmeline Pankhurst;William Wilberforce|Henry VII;Richard Arkwright|She campaigned for votes for women, and he campaigned to end the slave trade.
+H|Which TWO countries fought on the same side as Britain in the First World War?|France;Russia|Germany;Austria-Hungary|
+H|Which TWO queens ruled England in the 16th century?|Mary I;Elizabeth I|Victoria;Anne|
+H|Which TWO things came from the 1940s?|The NHS;Free secondary education for all in England and Wales|The first Union Flag;The Great Exhibition|The Education Act was in 1944 and the NHS began in 1948.
+H|Which TWO Scottish leaders or fighters lived before 1400?|William Wallace;Robert the Bruce|Bonnie Prince Charlie;Adam Smith|
+H|Which TWO people were engineers or inventors in the Industrial Revolution?|James Watt;Richard Arkwright|Geoffrey Chaucer;Samuel Pepys|
+G|Which TWO are the Houses of the UK Parliament?|The House of Commons;The House of Lords|The Senedd;The Supreme Court|
+G|Which TWO are fundamental principles of British life?|Democracy;The rule of law|Extremism;Inequality|
+G|Which TWO are values the UK expects people to respect?|Individual liberty;Tolerance of those with different faiths and beliefs|Forced marriage;Discrimination|
+G|Which TWO things are crimes?|Selling illegal drugs;Racially aggravated harassment|Being in debt;Returning a faulty product|
+G|Which TWO things are dealt with under civil law?|Housing disputes;Employment disputes|Burglary;Assault|
+G|Which TWO are devolved bodies?|The Scottish Parliament;The Senedd|The House of Lords;The United Nations|
+G|Which TWO jobs are in the cabinet?|Home Secretary;Chancellor of the Exchequer|Speaker of the House of Commons;Archbishop of Canterbury|
+G|Which TWO things does Income Tax help to pay for?|Education;The armed forces|Private holidays;Football players’ wages|
+G|Which TWO things does National Insurance help to pay for?|The state pension;The NHS|The TV licence;Private schools|
+G|Which TWO are duties of the police?|Protecting life and property;Preventing disturbances|Deciding who is guilty;Making new laws|
+G|Which TWO organisations is the UK a member of?|NATO;The Commonwealth|The European Union;The African Union|
+G|Which TWO things can you do to help your local community?|Volunteer;Become a school governor|Ignore your neighbours;Drop litter|
+G|Which TWO rights are protected by the Human Rights Act?|The right to life;Freedom of expression|The right to free travel;The right to a free car|
+G|Which TWO courts hear criminal cases in England and Wales?|Magistrates’ Courts;The Crown Court|The County Court;The Court of Session|
+G|Which TWO statements about jury service are right?|Jurors are chosen at random;Jurors decide if a person is guilty|Jurors must be lawyers;Jurors choose the punishment|People are chosen from the electoral register. In England and Wales, the judge decides the punishment.
+G|Which TWO things should you do to be a good neighbour?|Introduce yourself;Keep noise down|Block the shared entrance;Leave rubbish in the street|
+C|Which TWO are Christian festivals?|Christmas;Easter|Diwali;Hannukah|
+C|Which TWO are Muslim festivals?|Eid al-Fitr;Eid ul Adha|Vaisakhi;Lent|
+C|Which TWO sports have important competitions called the Six Nations and the Ashes?|Rugby;Cricket|Golf;Tennis|
+C|Which TWO are traditional British foods?|Roast beef;Fish and chips|Sushi;Paella|
+C|Which TWO people were famous British painters?|J M W Turner;Thomas Gainsborough|Sir Edward Elgar;Roald Dahl|
+C|Which TWO people were British composers?|Henry Purcell;Benjamin Britten|John Constable;Thomas Hardy|
+C|Which TWO people won Olympic gold medals for Great Britain?|Sir Mo Farah;Dame Kelly Holmes|Bobby Moore;Sir Ian Botham|
+C|Which TWO people are famous British writers?|Charles Dickens;Jane Austen|Sir Christopher Wren;Henry Moore|
+C|Which TWO poets wrote about the First World War?|Wilfred Owen;Siegfried Sassoon|Geoffrey Chaucer;John Milton|
+C|Which TWO are linked to 31 October?|Children dress up in costumes;Pumpkins are carved into lanterns|People eat pancakes;People wear poppies|
+C|Which TWO are bank holidays in England?|Good Friday;Boxing Day|Halloween;Valentine’s Day|
+C|Which TWO are traditions of Bonfire Night?|Fireworks;Bonfires|Chocolate eggs;Christmas crackers|
+C|Which TWO are traditional foods from Scotland or Wales?|Haggis;Welsh cakes|Yorkshire pudding;Ulster fry|
+C|Which TWO are famous British film directors?|Sir David Lean;Sir Alfred Hitchcock|Sir Isaac Newton;Sir Robert Walpole|
+C|Which TWO are linked to Christmas in the UK?|Mince pies;Decorating a tree|Pancakes;Wearing a leek|
+C|Which TWO sports are linked to Royal Ascot and Wimbledon?|Horse racing;Tennis|Rowing;Cricket|
+C|Which TWO are British pop or rock groups from the 1960s?|The Beatles;The Rolling Stones|The Proms;The Carry Ons|
+C|Which TWO novels were written by Charles Dickens?|Oliver Twist;Great Expectations|Pride and Prejudice;Treasure Island|
+S|Which TWO are Crown dependencies?|The Channel Islands;The Isle of Man|Wales;St Helena|
+S|Which TWO are British overseas territories?|The Falkland Islands;St Helena|The Isle of Wight;Jersey|
+S|Which TWO cities are in Scotland?|Glasgow;Dundee|Swansea;Leeds|
+S|Which TWO cities are in Wales?|Cardiff;Swansea|Belfast;Plymouth|
+S|Which TWO cities are in England?|Birmingham;Manchester|Aberdeen;Newport|
+S|Which TWO places are in London?|The Tower of London;The London Eye|Edinburgh Castle;The Eden Project|
+S|Which TWO are national parks?|Snowdonia;The Lake District|Hyde Park;Trafalgar Square|
+S|Which TWO are capital cities?|Edinburgh;Belfast|Glasgow;Liverpool|
+S|Which TWO flowers or plants match the right country?|The rose, England;The thistle, Scotland|The daffodil, Northern Ireland;The shamrock, Wales|The daffodil is for Wales and the shamrock for Northern Ireland.
+S|Which TWO countries share a border with England?|Scotland;Wales|Northern Ireland;The Isle of Man|
+S|Which TWO languages, as well as English, are spoken in parts of the UK?|Welsh;Gaelic|Latin;Old Norse|
+S|Which TWO attractions are in Scotland?|Loch Lomond;Edinburgh Castle|The Giant’s Causeway;Stonehenge|
+S|Which TWO countries make up the island of Great Britain with England?|Scotland;Wales|Ireland;France|
+S|Which TWO coins are used in the UK?|50p;£2|25 cents;3p|
+S|Which TWO things should dog owners do in public places?|Clean up after the dog;Keep the dog under control|Let it run on the road;Leave it alone all day|

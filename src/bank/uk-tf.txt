@@ -1,0 +1,76 @@
+H|T|Magna Carta showed that even the king had to follow the law.|It was agreed in 1215.
+H|F|The Romans stayed in Britain for only ten years.|They stayed for about 400 years.
+H|T|The first people to live in Britain were hunter-gatherers.|
+H|F|Henry VIII stayed married to one wife all his life.|He married six times.
+H|T|Elizabeth I never married and had no children.|
+H|F|Oliver Cromwell became king of England.|He was given the title of Lord Protector.
+H|T|The Bill of Rights of 1689 limited the power of the monarch.|
+H|F|The Industrial Revolution happened in the 11th century.|It happened in the 18th and 19th centuries.
+H|T|Slavery was abolished throughout the British Empire in the 1830s.|The Emancipation Act was passed in 1833.
+H|F|The suffragettes campaigned to stop women from voting.|They campaigned for women’s right to vote.
+H|T|The Union Flag has no Welsh dragon on it.|Wales was already united with England when the first flag was made.
+H|F|The Battle of Britain was fought at sea.|It was fought in the air in 1940.
+H|T|Winston Churchill was Prime Minister during the Second World War.|
+H|F|The NHS was created before the First World War.|It began in 1948.
+H|T|Robert the Bruce defeated the English at Bannockburn.|The battle was in 1314.
+H|F|Admiral Nelson survived the Battle of Trafalgar.|He was killed in the battle, in 1805.
+H|T|Queen Victoria reigned for more than 60 years.|She was queen from 1837 to 1901.
+H|F|The Great Fire of London was in 1066.|It was in 1666.
+H|T|Shakespeare wrote both plays and poems.|
+H|F|The Domesday Book was written by Shakespeare.|It was ordered by William the Conqueror.
+H|T|Women first got the vote in 1918, but only if they were over 30 and met certain rules.|
+H|F|The UK joined the First World War in 1939.|The First World War began in 1914.
+H|T|Penicillin was discovered by Alexander Fleming.|
+H|F|The Wars of the Roses were fought between England and Spain.|They were fought between the families of Lancaster and York.
+G|T|The UK has a constitutional monarchy.|
+G|F|The Prime Minister is the head of state.|The monarch is the head of state.
+G|T|MPs are elected by the public.|
+G|F|Members of the House of Lords are elected at general elections.|The public does not elect members of the House of Lords.
+G|T|The Prime Minister’s official home is 10 Downing Street.|
+G|F|The Speaker of the House of Commons takes sides in debates.|The Speaker is neutral.
+G|T|Wales, Scotland and Northern Ireland each have their own devolved parliament or assembly.|
+G|F|Everyone in the UK must follow the same religion.|People have the right to choose their religion, or to have none.
+G|T|It is a criminal offence to carry a weapon, even for self-defence.|
+G|F|You can choose not to obey a law if you do not agree with it.|Everyone in the UK must follow the law.
+G|T|Forcing someone to marry is a criminal offence.|
+G|F|Domestic violence is a private matter and is not a crime.|Violence in the home is a crime.
+G|T|A person is innocent until proved guilty in court.|
+G|F|Judges are chosen by the political party in power and must support it.|Judges are independent of the government.
+G|T|The public can watch debates in the Houses of Parliament.|You can visit the public galleries.
+G|F|The police can never be complained about.|Anyone can make a complaint about the police.
+G|T|There is no place in British society for extremism or intolerance.|
+G|F|The UK has a single written constitution.|It is not written down in one document.
+G|T|The UK is a member of NATO.|
+G|F|Volunteering is only for people who have retired.|People of any age can volunteer.
+C|T|Easter does not fall on the same date every year.|It is in March or April.
+C|F|Boxing Day is on 1 January.|It is on 26 December.
+C|T|Bonfire Night is on 5 November.|
+C|F|Hogmanay is a Welsh festival.|It is New Year’s Eve in Scotland.
+C|T|On Mothering Sunday, children give cards or gifts to their mothers.|It is three weeks before Easter.
+C|F|Wimbledon is famous for horse racing.|It is famous for tennis.
+C|T|People stand in silence for two minutes on Remembrance Day.|
+C|F|Burns Night celebrates a famous footballer.|It celebrates the Scottish poet Robert Burns.
+C|T|The Paralympic Games have their origins in the work of Dr Ludwig Guttmann in England.|He worked at Stoke Mandeville hospital.
+C|F|The Beatles came from Cardiff.|They came from Liverpool.
+C|T|The Edinburgh Festival takes place every summer.|
+C|F|The Ashes is a football competition.|It is a cricket series between England and Australia.
+C|T|Christmas Day is a public holiday in the UK.|
+C|F|Pantomimes are usually performed at Easter.|They are a Christmas tradition.
+C|T|Children traditionally believe that Father Christmas brings them presents.|
+C|F|St David is the patron saint of Scotland.|He is the patron saint of Wales. St Andrew is the patron saint of Scotland.
+C|T|Sir Andy Murray is a tennis player from Scotland.|He won the US Open in 2012 and Wimbledon in 2013 and 2016.
+C|F|Diwali is a Jewish festival.|It is celebrated by Hindus and Sikhs.
+C|T|Many people in the UK enjoy gardening.|
+C|F|The Mousetrap is a television news programme.|It is a play by Agatha Christie.
+S|T|Great Britain means England, Scotland and Wales.|The United Kingdom also includes Northern Ireland.
+S|F|The Republic of Ireland is part of the UK.|It is an independent country.
+S|T|The Channel Islands are not part of the UK.|They have their own governments.
+S|F|Ben Nevis is in Wales.|It is in Scotland.
+S|T|London is the capital of the UK.|
+S|F|The Isle of Man is part of Scotland.|It is a Crown dependency with its own government.
+S|T|There are 100 pence in a pound.|
+S|F|English is the only language spoken in the UK.|Welsh and Gaelic are also spoken in parts of the UK.
+S|T|Northern Irish and Scottish banks issue their own banknotes.|They can be used anywhere in the UK, though shops do not have to accept them.
+S|F|The Lake District is in Northern Ireland.|It is in the north-west of England.
+S|T|The London Eye is a big wheel beside the Thames.|
+S|F|Edinburgh Castle is in Wales.|It is in Scotland.

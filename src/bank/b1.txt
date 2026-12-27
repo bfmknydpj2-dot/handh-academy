@@ -1,0 +1,187 @@
+G|I ___ to the gym every Monday.|go|going|goes|gone
+G|She is good ___ playing chess.|at|in|on|for
+G|How ___ sugar do you take in your tea?|much|many|lot|few
+G|If it rains tomorrow, we ___ at home.|will stay|stayed|would stay|are stayed
+G|He is taller ___ his brother.|than|that|as|then
+G|I haven’t seen him ___ last week.|since|for|from|during
+G|The film was so boring that I ___ asleep.|fell|felt|fall|falled
+G|You ___ smoke in the hospital. It’s forbidden.|mustn’t|don’t have to|may|can
+G|There ___ many people at the station yesterday.|were|was|are|been
+G|She asked me where ___.|I lived|did I live|do I live|I do live
+G|Yesterday I ___ a new phone.|bought|buy|buying|buyed
+G|There isn’t ___ milk left.|any|some|a|many
+G|Where ___ you born?|were|was|are|did
+G|I’m going ___ the cinema tonight.|to|at|in|on
+G|She ___ TV when the phone rang.|was watching|watched|watches|has watched
+G|We have lived here ___ five years.|for|since|during|from
+G|Could you tell me ___ the station is?|where|what|who|which
+G|I usually ___ breakfast before work.|have|having|has|had
+G|The train was late, ___ I arrived after nine.|so|because|although|unless
+G|Please speak ___ so everyone can hear.|clearly|clear|clearing|clearest
+D|Mina walks to work because the bus is often delayed.¶Why does Mina walk?|The bus is often delayed|Her workplace is closed|She dislikes walking|The train is expensive
+D|The library closes at six on weekdays and at four on Saturdays.¶When does it close on Saturday?|At four|At six|At five|At seven
+G|My sister ___ in a hospital.|works|work|working|are work
+G|We ___ dinner when the doorbell rang.|were having|have|are having|has had
+G|I ___ my keys. Can you help me look for them?|have lost|lose|am losing|was lose
+G|She ___ to London three years ago.|moved|has moved|moves|is moving
+G|Have you ___ been to Scotland?|ever|never|yet|already yet
+G|I haven’t finished my homework ___.|yet|already|just|ever
+G|He has ___ left. You missed him by one minute.|just|yet|ever|since
+G|They ___ live in Leeds, but now they live in York.|used to|use to|are used to|were use
+G|If you ___ late, call me.|are|will be|would be|were being
+G|If I ___ rich, I would travel the world.|were|am|will be|have been
+G|You ___ wear a seat belt in the car. It is the law.|must|might|could|would
+G|You ___ come if you don’t want to. It’s your choice.|don’t have to|mustn’t|can’t|shouldn’t have
+G|It’s very cold. You ___ take a coat.|should|shouldn’t|mustn’t|needn’t
+G|___ I borrow your pen, please?|Can|Do|Would|Shall to
+G|This box is ___ heavy for me to lift.|too|enough|such|so much
+G|He isn’t old ___ to drive.|enough|too|very|quite
+G|This film is ___ than the last one.|better|good|best|more good
+G|It was the ___ day of my life.|happiest|happier|most happy than|more happy
+G|My flat is not as big ___ yours.|as|than|like|that
+G|She speaks English very ___.|well|good|nice|better than
+G|He drives too ___.|fast|fastly|quick|speed
+G|I’m interested ___ learning to cook.|in|on|at|for
+G|She’s afraid ___ dogs.|of|from|with|by
+G|We arrived ___ the airport at six.|at|to|in|on
+G|My birthday is ___ July.|in|on|at|by
+G|The meeting is ___ Monday morning.|on|in|at|for
+G|I usually wake up ___ seven o’clock.|at|on|in|to
+G|There are only ___ biscuits left.|a few|a little|much|any
+G|We don’t have ___ time.|much|many|few|lots
+G|Would you like ___ tea?|some|a|many|few
+G|I need to buy ___ bread.|some|a|many|two
+G|She has two brothers. ___ live in Manchester.|Both|All|Every|Each
+G|The man ___ lives next door is a teacher.|who|which|whose|where
+G|This is the bus ___ goes to the hospital.|which|who|where|whose
+G|That’s the café ___ we first met.|where|which|who|whose
+G|I enjoy ___ to music.|listening|listen|to listen|listened
+G|I want ___ a new job.|to find|finding|find|found
+G|She decided ___ at home.|to stay|staying|stay|stayed
+G|Would you mind ___ the window?|closing|to close|close|closed
+G|My parents let me ___ out late.|stay|to stay|staying|stayed
+G|The letter ___ yesterday.|was sent|sent|is sent|has sent
+G|English ___ in many countries.|is spoken|speaks|is speaking|spoke
+G|My car ___ at the moment, so I came by bus.|is being repaired|is repairing|repairs|has repaired
+G|I ___ my teeth twice a day.|brush|am brushing|have brushed|was brushing
+G|Look! It ___.|is snowing|snows|snow|has snow
+G|I ___ you tomorrow. I promise.|will call|call|called|am calling yesterday
+G|We ___ to Spain next week. We’ve already bought the tickets.|are flying|flew|have flown|fly last
+G|By the time we got to the station, the train ___.|had left|has left|leaves|is leaving
+G|He said he ___ tired.|was|is being|be|will
+G|She told me ___ worry.|not to|to not be|don’t|no
+G|Do you know what time ___?|it is|is it|it be|does it
+G|___ long have you lived here?|How|What|When|Which
+G|___ bag is this? Is it yours?|Whose|Who’s|Which’s|Whom
+G|You’re from Poland, ___?|aren’t you|isn’t it|are you|don’t you
+G|She can swim, ___?|can’t she|doesn’t she|isn’t she|can she
+G|I like tea, ___ I don’t like coffee.|but|so|because|or
+G|I was hungry, ___ I made a sandwich.|so|but|because|although
+G|I went to bed early ___ I was tired.|because|so|but|although
+G|___ it was raining, we went for a walk.|Although|Because|So|But
+G|Wait here ___ I come back.|until|since|by|during
+G|I’ll phone you ___ I arrive.|when|until|during|while
+G|My children are old enough to look after ___.|themselves|them|theirself|ourselves
+G|This coat isn’t mine. It’s ___.|hers|her|she|she’s
+G|There is ___ at the door.|someone|anyone|no|some
+G|I’ve looked everywhere, but I can’t find my phone ___.|anywhere|somewhere|nowhere|everywhere else is
+G|I’ve been waiting ___ half an hour.|for|since|from|by
+G|She ___ here since January.|has worked|works|is working|worked
+G|I’m not used to ___ on the left.|driving|drive|drove|driven
+G|We had ___ nice weather that we ate outside.|such|so|very|too
+G|He was ___ tired that he fell asleep on the bus.|so|such|too|very
+G|Neither my brother ___ my sister can cook.|nor|and|but|with
+G|Turn left ___ the traffic lights.|at|on|to|into
+G|The cat is hiding ___ the bed.|under|between|among|across
+V|You need to ___ an appointment to see the doctor.|make|do|take on|put
+V|Please ___ in this form.|fill|write|sign|make
+V|Could you ___ the TV down? It’s too loud.|turn|put|take|make
+V|I ___ up at six every morning.|get|do|make|have
+V|She’s ___ after her mother, who is ill.|looking|seeing|watching|caring
+V|The meeting has been put ___ until next week.|off|on|up|in
+V|He ___ up smoking last year.|gave|took|made|got
+V|A person who repairs water pipes is a ___.|plumber|baker|driver|cleaner
+V|The money you pay to live in someone else’s house is the ___.|rent|wage|fare|tip
+V|The money you pay to travel by bus is the ___.|fare|rent|salary|fine
+V|If you park in the wrong place, you may get a ___.|fine|prize|refund|receipt
+V|The shop gave me my money back. I got a ___.|refund|fine|bill|discount
+V|I need a ___ to prove I paid for this.|receipt|recipe|reception|report
+V|I followed a ___ to make the cake.|recipe|receipt|route|rule
+V|The doctor gave me a ___ for some medicine.|prescription|description|subscription|reservation
+V|The opposite of “noisy” is ___.|quiet|quite|loud|heavy
+V|The opposite of “borrow” is ___.|lend|take|buy|keep
+V|Can you ___ me a favour?|do|make|give|have
+V|I ___ a mistake in the test.|made|did|had|gave
+V|She’s looking ___ a new flat.|for|after|up|over
+V|The train was ___ by twenty minutes.|delayed|destroyed|cancelled|missed
+V|My son is good ___ maths.|at|in|on|with
+V|It’s ___ hour in London. The roads are full of cars.|rush|fast|quick|busy’s
+V|I can’t ___ this bag. It’s too expensive.|afford|pay|spend|cost
+V|How much did you ___ on food this week?|spend|pay|cost|buy
+V|I’m really ___ about the party. I can’t wait!|excited|exciting|bored|boring
+V|The film was so ___ that I fell asleep.|boring|bored|exciting|interested
+V|She works in a school. She’s a ___.|teacher|nurse|chef|pilot
+V|I have a ___ throat and a cough.|sore|pain|hurt|broken
+V|Please keep the medicine in a safe ___, away from children.|place|space of|area’s|room of
+R|Your neighbour says: “How are you settling in?”|Very well, thank you. Everyone is friendly.|I am from Friday.|Yes, I settle it.|It is on the second floor.
+R|Someone says: “Would you like to come for dinner on Saturday?” You can’t go.|I’d love to, but I’m working on Saturday.|No, I don’t like dinner.|Yes, I came last week.|Saturday is after Friday.
+R|A shop assistant asks: “Can I help you?”|Yes, please. I’m looking for a blue shirt.|Yes, you must.|I help you too.|I’m fine, and you?
+R|At the doctor’s: “How long have you had this cough?”|For about a week.|Since a week ago yesterday long.|It’s very long.|Next Tuesday.
+R|You didn’t understand someone. What do you say?|Sorry, could you say that again, please?|You are wrong.|Speak!|I don’t care.
+R|Your friend says: “I failed my driving test.”|I’m sorry to hear that. Will you try again?|Congratulations!|That’s a good car.|Yes, I am driving.
+R|Your friend says: “I passed my exam!”|Well done! I’m really pleased for you.|Never mind.|What a pity.|It doesn’t matter.
+R|The examiner asks: “What do you do in your free time?”|I like cooking, and I often go for a walk.|It is free, thank you.|I am free on Monday.|I don’t do time.
+R|The examiner asks: “Can you tell me about your home town?”|It’s a small town near the sea, and it’s quite busy in summer.|Yes, I can.|I am at home.|My town is Tuesday.
+R|The examiner asks: “Why did you choose this topic?”|Because I love music and I play the guitar.|Yes, I choose.|The topic is five minutes.|I choose it tomorrow.
+R|Someone asks: “Do you mind if I sit here?” You are happy for them to sit.|Not at all. Please do.|Yes, I mind very much.|I sat here.|No, you can’t.
+R|On the phone: “Can I speak to Mr Khan, please?” He is out.|I’m afraid he’s not here. Can I take a message?|Go away, please.|I am speaking Mr Khan.|He is a man.
+R|A colleague says: “Thanks for your help.”|You’re welcome.|Please.|Yes, I did it all.|Help yourself.
+R|You are late for work. What do you say to your manager?|I’m sorry I’m late. The bus didn’t come.|The bus is red.|You are early.|I like to be late.
+R|You want to know the price. What do you ask?|How much is this, please?|How many is this?|What does it price you?|How long is it?
+R|Someone asks: “What’s the weather like?”|It’s cloudy, but it isn’t cold.|I like the weather man.|Yes, it is.|It looks like my brother.
+R|A friend asks: “Shall we meet at six?” You want a later time.|Could we make it seven instead?|Six is a number.|Yes, I met you.|We shall not six.
+R|The examiner asks: “What did you do last weekend?”|I visited my cousin and we cooked together.|I will visit my cousin.|I am visiting every weekend tomorrow.|Weekend is Saturday.
+R|The examiner asks: “What are you going to do this summer?”|I’m going to visit my family.|I went to the beach last year.|Summer is hot.|I have gone it.
+R|You want to ask the examiner a question about travel.|Do you prefer travelling by train or by car?|You travel?? Tell!|I ask you travel.|Is travel you?
+R|A receptionist asks: “Could you spell your surname, please?”|Yes, it’s K-H-A-N.|Yes, I could.|My surname is fine.|I spell tomorrow.
+R|Your friend looks sad. What do you ask?|Is everything all right?|Why are you happy?|What time are you?|Who is sad today?
+R|Someone says: “I think it’s better to live in a city.” You disagree politely.|I see what you mean, but I prefer the countryside.|You are stupid.|City is city.|No. Stop talking.
+R|You want someone to speak more slowly.|Could you speak a little more slowly, please?|You are slow.|Slow is good.|Why do you speak?
+D|NOTICE: The lift is out of order. Please use the stairs.¶What should people do?|Walk up the stairs|Repair the lift|Wait for the lift|Order a new lift
+D|Hi Sam, I’m running late. Start without me and I’ll be there at 7.30. Ana¶What does Ana want Sam to do?|Begin before she arrives|Wait until she arrives|Cancel the plan|Meet her tomorrow
+D|LIBRARY: Open Monday to Friday, 9 am to 6 pm. Closed on public holidays.¶When is the library open?|Tuesday at 10 am|Saturday at 10 am|Monday at 7 pm|On Christmas Day
+D|Dear parents, there is no school on Friday because of staff training. School opens again on Monday.¶Why is the school closed on Friday?|The staff have training|It is a holiday|The building is broken|The children are ill
+D|Take one tablet twice a day after food.¶How many tablets should you take each day?|Two|One|Three|Four
+D|This ticket is valid only on the date shown. It cannot be exchanged.¶What can’t you do with this ticket?|Use it on another day|Use it on the date shown|Show it to staff|Keep it
+D|Your parcel could not be delivered today. Please collect it from the Post Office after 11 am tomorrow.¶What should you do?|Go to the Post Office tomorrow|Wait at home today|Send the parcel back|Pay for a new parcel
+D|Lucy started working at the bakery in 2019. Two years later she became the manager.¶When did Lucy become the manager?|2021|2019|2017|2020
+D|Omar wanted to take the train, but it was cancelled, so he drove.¶How did Omar travel?|By car|By train|By bus|On foot
+D|SPECIAL OFFER: Buy two coffees and get a third one free.¶How many coffees do you get if you pay for two?|Three|Two|One|Four
+D|The class starts at 6.30 pm, but please arrive ten minutes early.¶What time should you arrive?|6.20 pm|6.30 pm|6.40 pm|6.10 pm
+D|Hi Tom, thanks for looking after the cat. She eats twice a day. Please don’t give her milk. Jo¶What should Tom not do?|Give the cat milk|Feed the cat|Look after the cat|Give the cat food twice
+D|My flat is small, but it’s close to work and the rent is low.¶What is a problem with the flat?|The size|The rent|The distance to work|The price of food
+D|Passengers must keep their bags with them at all times.¶What does this mean?|Do not leave your bags|Bags are not allowed|Bags cost extra|Give your bags to staff
+D|Maria used to take sugar in her tea, but she stopped last year.¶Which is true now?|She drinks tea without sugar|She takes sugar in her tea|She has stopped drinking tea|She has never liked sugar
+D|Your appointment is on 4 May at 2.15 pm. If you cannot come, please tell us at least 24 hours before.¶When is the latest you can cancel?|2.15 pm on 3 May|2.15 pm on 4 May|2.15 pm on 5 May|Any time on 4 May
+D|The museum is free for children under 12. Adults pay £8.¶How much do one adult and a child aged 10 pay?|£8|£16|£4|Nothing
+D|Ben is taller than Ali, but shorter than Raj.¶Who is the tallest?|Raj|Ben|Ali|They are the same
+D|WET PAINT. Do not touch.¶Why shouldn’t you touch it?|The paint is not dry|It is very hot|It is private|It is made of glass
+D|I’ll meet you outside the cinema. If it rains, wait inside by the ticket desk.¶It is raining. Where should you wait?|By the ticket desk|Outside the cinema|At home|At the bus stop
+M|Which sentence is correct?|She doesn’t like coffee.|She don’t like coffee.|She not like coffee.|She doesn’t likes coffee.
+M|Which sentence is correct?|I went to the park yesterday.|I have gone to the park yesterday.|I go to the park yesterday.|I was go to the park yesterday.
+M|Which sentence is correct?|He has lived here for ten years.|He lives here since ten years.|He has lived here since ten years.|He is living here for ten years ago.
+M|Which sentence is correct?|Where does she work?|Where she works?|Where does she works?|Where do she work?
+M|Which sentence is correct?|There are three people in the room.|There is three people in the room.|It has three people in the room.|There are three person in the room.
+M|Which sentence is correct?|I’m looking forward to seeing you.|I’m looking forward to see you.|I look forward see you.|I’m looking forward for see you.
+M|Which sentence is correct?|Can you tell me where the bank is?|Can you tell me where is the bank?|Can you tell me where the bank?|Can you say me where the bank is?
+M|Which sentence is correct?|My brother is older than me.|My brother is more old than me.|My brother is older that me.|My brother is oldest than me.
+M|Which sentence is correct?|I have been working here since May.|I am working here since May.|I work here since May.|I have been work here since May.
+M|Which sentence is correct?|She gave me some good advice.|She gave me a good advice.|She gave me some good advices.|She gave to me good advices.
+M|Which sentence is correct?|We didn’t see anyone.|We didn’t saw anyone.|We didn’t see no one.|We not saw anyone.
+M|Which sentence is correct?|He is a very good cook.|He is very good cook.|He is a very well cook.|He very good cooks is.
+M|Which sentence is correct?|If it rains, we will stay at home.|If it will rain, we stay at home.|If it rain, we will stay at home.|If it rained, we will stay at home.
+M|Which sentence is correct?|She has got long black hair.|She has got black long hairs.|She have got long black hair.|She got hair long black.
+M|Which sentence is correct?|I always go to work by bus.|I go always to work by bus.|Always I go to work with bus.|I go to work by the bus always am.
+M|Which sentence is correct?|How long does it take to get there?|How long time takes it to get there?|How much long it takes to get there?|How long it takes to get there?
+M|Which sentence is correct?|I agree with you.|I am agree with you.|I agree to you.|I’m agreeing you.
+M|Which sentence is correct?|The news is good today.|The news are good today.|The news were good today.|The new is good today.

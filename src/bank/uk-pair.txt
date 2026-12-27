@@ -1,0 +1,30 @@
+H|The Romans built Hadrian’s Wall.|The Vikings built Hadrian’s Wall.|
+H|Shakespeare was a playwright and poet.|Shakespeare was a king of England.|
+H|Charles I was executed.|Charles I died in battle at Hastings.|
+H|The Battle of Agincourt was in France.|The Battle of Agincourt was in Scotland.|
+H|The Industrial Revolution led to the growth of cities.|The Industrial Revolution made most people move to farms.|
+H|The Black Death was a disease.|The Black Death was a pirate ship.|
+H|Emmeline Pankhurst helped to win votes for women.|Emmeline Pankhurst was the first woman Prime Minister.|
+H|The welfare state grew after the Second World War.|The welfare state was started by the Romans.|
+H|Brunel built the Great Western Railway.|Brunel built St Paul’s Cathedral.|Sir Christopher Wren designed St Paul’s Cathedral.
+G|A general election is when people vote for their MP.|A general election is when people vote for the monarch.|
+G|The cabinet is a group of senior ministers.|The cabinet is a group of judges.|
+G|The Chancellor of the Exchequer is responsible for the economy.|The Chancellor of the Exchequer is responsible for the police.|
+G|Everyone should be treated fairly under the law.|Rich people can choose not to follow the law.|
+G|The opposition challenges the government in Parliament.|The opposition is not allowed to speak in Parliament.|
+G|Men and women have equal rights to work in the UK.|Women in the UK need their husband’s permission to work.|
+G|Hansard is a record of Parliament.|Hansard is a court in Scotland.|
+G|The Crown Court deals with serious crimes.|The Crown Court deals with passport applications.|
+G|You must pay tax on wages above a certain amount.|Paying Income Tax is optional.|
+C|Lent is a time before Easter.|Lent is a time after Christmas dinner.|
+C|The Grand National is a horse race.|The Grand National is a cricket match.|
+C|The Proms are concerts.|The Proms are football matches.|
+C|St Andrew’s Day is in November.|St Andrew’s Day is in July.|
+C|Christmas Eve is on 24 December.|Christmas Eve is on 26 December.|
+C|Chaplin was a film actor.|Chaplin was a prime minister.|
+C|Vaisakhi is a Sikh festival.|Vaisakhi is a Christian festival.|
+S|Northern Ireland is part of the UK.|Northern Ireland is part of Great Britain.|Great Britain is England, Scotland and Wales.
+S|The UK is an island nation in the north west of Europe.|The UK is in the south of Europe.|
+S|The Falkland Islands are an overseas territory.|The Falkland Islands are part of Scotland.|
+S|The Welsh name for Snowdon is Yr Wyddfa.|The Welsh name for Snowdon is Holyrood.|
+S|The Isle of Wight is part of England.|The Isle of Wight is an independent country.|

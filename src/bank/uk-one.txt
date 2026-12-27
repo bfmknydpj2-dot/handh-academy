@@ -1,0 +1,208 @@
+S|What is the capital of Wales?|Cardiff|Edinburgh|Belfast|Swansea|Cardiff is the capital of Wales.
+G|UK Parliament is made up of the House of Commons, the House of Lords and...|the monarch|the Prime Minister|the Cabinet|the Speaker|Parliament is the Commons, the Lords and the monarch.
+H|In which year was the Battle of Hastings?|1066|1215|1415|1666|The Normans won at Hastings in 1066.
+H|Magna Carta was sealed in which year?|1215|1066|1415|1688|King John sealed Magna Carta in 1215.
+G|What is the longest time a UK Parliament can last?|Five years|Three years|Seven years|Ten years|Parliament must be dissolved no later than five years after it first meets.
+C|Who is the patron saint of Scotland?|St Andrew|St George|St David|St Patrick|St Andrew is the patron saint of Scotland.
+C|St David’s Day is celebrated on...|1 March|17 March|23 April|30 November|St David’s Day is on 1 March.
+C|Who wrote Oliver Twist?|Charles Dickens|Jane Austen|Thomas Hardy|George Orwell|Charles Dickens wrote Oliver Twist.
+H|In which year did the Great Fire of London happen?|1666|1066|1815|1900|The Great Fire of London was in 1666.
+S|The National Health Service (NHS) was founded in...|1948|1918|1969|1990|The NHS began in 1948.
+S|Which are the four nations of the UK?|England, Scotland, Wales and Northern Ireland|England, Scotland, Wales and Ireland|Great Britain and Ireland|England, Wales, Scotland and the Isle of Man|The UK is England, Scotland, Wales and Northern Ireland.
+G|What is the Prime Minister’s official residence?|10 Downing Street|Buckingham Palace|Windsor Castle|1 Whitehall|10 Downing Street is the Prime Minister’s official home and office.
+G|Who was the first woman Prime Minister of the UK?|Margaret Thatcher|Theresa May|Elizabeth I|Clement Attlee|Margaret Thatcher became Prime Minister in 1979.
+H|Who led the British fleet at the Battle of Trafalgar in 1805?|Admiral Nelson|the Duke of Wellington|Winston Churchill|Francis Drake|Admiral Nelson led the British fleet at Trafalgar in 1805.
+C|Remembrance Day is observed on...|11 November|5 November|1 January|25 December|Remembrance Day is on 11 November.
+C|Which flower is associated with Wales?|Daffodil|Rose|Thistle|Shamrock|The daffodil is a national emblem of Wales.
+C|What is the name of the UK's national anthem?|God Save the King|Rule Britannia|Jerusalem|Land of Hope and Glory|The national anthem is God Save the King.
+G|Which chamber of Parliament is elected by the public?|House of Commons|House of Lords|The Cabinet|The Supreme Court|MPs in the House of Commons are elected.
+C|Which country is associated with the thistle?|Scotland|Wales|England|Northern Ireland|The thistle is an emblem of Scotland.
+G|What is the minimum age to stand for election as an MP?|18|16|21|25|You must be at least 18 to stand for election as an MP.
+S|Which river runs through London?|Thames|Severn|Clyde|Mersey|The Thames flows through London.
+S|What is the name of the UK's central bank?|Bank of England|Royal Bank of Scotland|Lloyds Bank|Bank of Wales|The Bank of England is the UK’s central bank.
+H|Which king sealed Magna Carta?|King John|Henry VIII|Richard I|Edward I|King John sealed Magna Carta in 1215.
+C|St George’s Day is celebrated on...|23 April|1 March|30 November|17 March|St George is the patron saint of England.
+H|The Battle of Britain in 1940 was fought mainly in the...|air|sea|desert|trenches|The RAF defended Britain in the air in 1940.
+H|Who was Prime Minister for most of the Second World War?|Winston Churchill|Clement Attlee|Neville Chamberlain|Harold Wilson|Churchill led the country from 1940 to 1945.
+H|In 1918 some women gained the vote. What age condition applied?|Over 30|Over 18|Over 21|Over 25|Women over 30 who met property rules could vote in 1918.
+H|Which king broke from the Pope and created the Church of England?|Henry VIII|Henry V|Charles I|William III|Henry VIII created the Church of England in the 1530s.
+C|What is celebrated on 5 November?|Bonfire Night|Hogmanay|Burns Night|Halloween|Bonfire Night marks the 1605 Gunpowder Plot.
+C|Which Scottish poet is celebrated on Burns Night?|Robert Burns|Walter Scott|Dylan Thomas|Seamus Heaney|Burns Night is on 25 January.
+G|What is the Welsh Parliament called?|Senedd|Holyrood|Stormont|Dáil|The Senedd is the devolved parliament of Wales.
+G|Who is the UK’s head of state?|The monarch|The Prime Minister|The Speaker|The Chancellor|The monarch is head of state. The Prime Minister leads the government.
+H|Which famous stone monument stands in Wiltshire?|Stonehenge|Skara Brae|Sutton Hoo|Edinburgh Castle|Stonehenge dates back to prehistoric times.
+H|Where is the prehistoric village of Skara Brae?|Orkney|Cornwall|Anglesey|Kent|Skara Brae is on Orkney, off the north coast of Scotland.
+H|Which Roman emperor led the successful invasion of Britain in AD 43?|Claudius|Hadrian|Nero|Augustus|Julius Caesar’s invasion in 55 BC did not succeed. Claudius’s did, in AD 43.
+H|Which tribal queen fought against the Romans?|Boudicca|Matilda|Victoria|Eleanor|Boudicca was queen of the Iceni, in what is now eastern England.
+H|What was built in the north of England to keep out the Picts?|Hadrian’s Wall|Offa’s Dyke|The Tower of London|Stonehenge|The emperor Hadrian ordered the wall.
+H|In which year did the Roman army leave Britain?|AD 410|AD 43|1066|1215
+H|What was found at Sutton Hoo in Suffolk?|The burial place of an Anglo-Saxon king|A Roman theatre|A Stone Age village|A Viking parliament|The king was buried with treasure in a ship.
+H|Where did the Vikings who raided Britain come from?|Denmark and Norway|Spain and Portugal|Italy and Greece|France and Belgium
+H|Which king defeated the Vikings in England?|Alfred the Great|Richard III|Henry V|Charles I
+H|Who won the Battle of Hastings?|William, the Duke of Normandy|Harold, the king of England|Alfred the Great|Robert the Bruce|He became King William I, known as William the Conqueror.
+H|Which work of embroidery tells the story of the Norman Conquest?|The Bayeux Tapestry|The Union Flag|The Domesday Book|The Magna Carta
+H|What was the Domesday Book?|A record of towns, villages and who owned the land|A list of kings and queens|A book of prayers|A collection of poems|William the Conqueror ordered it.
+H|Who led the Scots to victory at the Battle of Bannockburn in 1314?|Robert the Bruce|William Wallace|Bonnie Prince Charlie|Kenneth MacAlpin
+H|What was the Black Death?|A plague|A civil war|A famine|A storm|It reached Britain in 1348 and killed about a third of the population of England.
+H|Who wrote The Canterbury Tales?|Geoffrey Chaucer|William Shakespeare|John Milton|Charles Dickens
+H|Who was the first person in England to print books using a printing press?|William Caxton|Geoffrey Chaucer|Isaac Newton|Samuel Pepys
+H|The Hundred Years War was fought mainly against which country?|France|Spain|Germany|Denmark
+H|Which king won the Battle of Agincourt in 1415?|Henry V|Henry VIII|Edward I|James I
+H|Which two families fought the Wars of the Roses?|Lancaster and York|Tudor and Stuart|Windsor and Hanover|Norman and Saxon
+H|Which battle ended the Wars of the Roses in 1485?|The Battle of Bosworth Field|The Battle of Hastings|The Battle of Culloden|The Battle of Naseby
+H|Who was the first Tudor king?|Henry VII|Henry VIII|Edward VI|Richard III
+H|How many times did Henry VIII marry?|Six|Two|Four|Eight
+H|Who was Henry VIII’s first wife?|Catherine of Aragon|Anne Boleyn|Jane Seymour|Catherine Parr|She was a Spanish princess.
+H|Who became king when Henry VIII died?|Edward VI|James I|Charles I|Henry VII
+H|In which year was the Spanish Armada defeated?|1588|1066|1805|1914
+H|Who was queen when the Spanish Armada was defeated?|Elizabeth I|Mary I|Victoria|Anne
+H|How were Mary, Queen of Scots and Elizabeth I related?|They were cousins|They were sisters|They were mother and daughter|They were not related
+H|Which English sailor’s ship was called the Golden Hind?|Sir Francis Drake|Admiral Nelson|James Cook|Sir Walter Scott|It was one of the first ships to sail around the world.
+H|Where was William Shakespeare born?|Stratford-upon-Avon|London|Oxford|York
+H|What is the Globe in London?|A copy of the theatre where Shakespeare’s plays were performed|A football stadium|A museum of maps|A royal palace
+H|James VI of Scotland became king of England in 1603. What was he called there?|James I|James II|Charles I|William III
+H|What is the King James Version?|A translation of the Bible|A national anthem|A law about elections|A Shakespeare play
+H|In which year did the English Civil War begin?|1642|1066|1415|1832
+H|In the Civil War, what were the supporters of the king called?|Cavaliers|Roundheads|Chartists|Jacobites
+H|In the Civil War, what were the supporters of Parliament called?|Roundheads|Cavaliers|Whigs|Suffragettes
+H|Which king was executed in 1649?|Charles I|Charles II|James II|Henry VI
+H|What title was given to Oliver Cromwell?|Lord Protector|King|Prime Minister|Archbishop
+H|In which year did Charles II return to the throne?|1660|1588|1707|1815|This is known as the Restoration.
+H|Who designed the new St Paul’s Cathedral after the Great Fire of London?|Sir Christopher Wren|Isambard Kingdom Brunel|Sir Edwin Lutyens|Norman Foster
+H|Who wrote a famous diary about the Great Fire of London?|Samuel Pepys|Charles Dickens|Robert Burns|Jane Austen
+H|What does habeas corpus protect?|The right not to be held in prison unlawfully|The right to free education|The right to vote|The right to own a house
+H|Which scientist showed that gravity applies to the whole universe?|Isaac Newton|Alexander Fleming|Charles Darwin|Stephen Hawking
+H|Who became king after the Glorious Revolution of 1688?|William of Orange|George I|Charles II|James I|He ruled with his wife, Mary.
+H|Which countries were united by the Act of Union of 1707?|England and Scotland|England and Ireland|Scotland and Wales|England and France|The Kingdom of Great Britain was created.
+H|Who is regarded as the first Prime Minister?|Sir Robert Walpole|Winston Churchill|William Pitt|Clement Attlee|He was Prime Minister from 1721 to 1742.
+H|At which battle in 1746 was Bonnie Prince Charlie defeated?|Culloden|Bannockburn|Bosworth|Waterloo
+H|Which Scottish thinker developed ideas about economics?|Adam Smith|Robert Burns|James Watt|David Livingstone
+H|James Watt’s work helped the Industrial Revolution. What did he improve?|The steam engine|The telephone|The printing press|The bicycle
+H|What did William Wilberforce campaign to end?|The slave trade|Child labour in schools|The monarchy|The Corn Laws
+H|In which year did the American colonies declare independence?|1776|1707|1815|1914
+H|In which year was the Battle of Waterloo?|1815|1805|1746|1854
+H|Who was defeated at the Battle of Waterloo?|Napoleon|Hitler|Harold|Charles I
+H|Which three crosses make up the Union Flag?|St George, St Andrew and St Patrick|St George, St David and St Andrew|St David, St Patrick and St Paul|St Andrew, St Paul and St George|There is no Welsh dragon because Wales was already united with England when the first flag was made in 1606.
+H|In which year did Queen Victoria become queen?|1837|1901|1707|1952
+H|What was Isambard Kingdom Brunel?|An engineer|A poet|A prime minister|A painter|He built railways, bridges, tunnels and ships.
+H|Where was the Great Exhibition of 1851 held?|Hyde Park, London|Edinburgh Castle|Cardiff Bay|Brighton|It was in a huge building called the Crystal Palace.
+H|What is Florence Nightingale famous for?|Modern nursing|Flying aeroplanes|Writing novels|Leading the suffragettes|She treated soldiers during the Crimean War.
+H|What did Emmeline Pankhurst fight for?|Votes for women|Free schools|The end of slavery|Home rule for Ireland
+H|Which writer born in India wrote The Jungle Book?|Rudyard Kipling|Robert Louis Stevenson|Thomas Hardy|Roald Dahl
+H|In which year did the First World War begin?|1914|1939|1918|1901
+H|At what time and date did the First World War end in 1918?|11.00 am on 11 November|Midnight on 31 December|9.00 am on 6 June|12 noon on 8 May
+H|In which year did women in the UK get the right to vote at the same age as men?|1928|1918|1945|1969
+H|Britain declared war in 1939 after Germany invaded which country?|Poland|France|Belgium|Norway
+H|From which French town were over 300,000 men rescued by sea in 1940?|Dunkirk|Calais|Paris|Nice|Many small boats helped, which gave us the phrase “the Dunkirk spirit”.
+H|When was D-Day?|6 June 1944|8 May 1945|1 September 1939|11 November 1918|Allied forces landed in Normandy.
+H|What did Alexander Fleming discover in 1928?|Penicillin|DNA|Insulin|Radium
+H|Who was elected Prime Minister in 1945?|Clement Attlee|Winston Churchill|Harold Macmillan|Margaret Thatcher
+H|Which minister led the creation of the NHS?|Aneurin (Nye) Bevan|R A Butler|William Beveridge|Harold Wilson
+H|What did the 1942 report by William Beveridge lead to?|The modern welfare state|The BBC|The first railways|The Scottish Parliament
+H|What did John Logie Baird develop in the 1920s?|Television|The jet engine|The telephone|The hovercraft
+H|What did Sir Frank Whittle develop in the 1930s?|The jet engine|Radar|The cash machine|The steam engine
+H|What is Alan Turing known for?|His ideas that helped develop the computer|Finding penicillin|Building railways|Climbing Everest
+H|Who invented the World Wide Web?|Sir Tim Berners-Lee|Alan Turing|James Watt|Sir Bernard Lovell
+H|What kind of animal was Dolly, cloned in Scotland in 1996?|A sheep|A dog|A horse|A cow
+H|Britain developed Concorde together with which country?|France|Germany|Italy|The USA
+H|Which country invaded the Falkland Islands in 1982?|Argentina|Spain|Chile|Brazil
+H|In which year was the Good Friday Agreement signed?|1998|1969|1982|2012
+H|Which party did Margaret Thatcher lead?|The Conservative Party|The Labour Party|The Liberal Democrats|The Green Party
+G|What type of constitution does the UK have?|An unwritten one|One written in 1689|One written in 1945|One copied from France|It is not in a single document. It has developed over hundreds of years.
+G|What type of monarchy does the UK have?|A constitutional monarchy|An absolute monarchy|An elected monarchy|A military monarchy|The monarch does not rule the country but appoints the government that people have chosen in elections.
+G|Who is the head of the Church of England?|The monarch|The Prime Minister|The Archbishop of York|The Speaker|The spiritual leader is the Archbishop of Canterbury.
+G|What is the area represented by an MP called?|A constituency|A county|A parish|A borough council
+G|Which voting system is used to elect MPs?|First past the post|Proportional representation|A second vote|A public lottery|The candidate with the most votes in the constituency wins.
+G|What does the Speaker do in the House of Commons?|Keeps order during debates|Writes new laws|Leads the opposition|Chooses the Prime Minister
+G|Which group of senior ministers makes decisions about government policy?|The cabinet|The jury|The civil service|The House of Lords
+G|Which minister is responsible for the economy?|The Chancellor of the Exchequer|The Home Secretary|The Speaker|The Foreign Secretary
+G|Which minister is responsible for crime, policing and immigration?|The Home Secretary|The Chancellor|The Foreign Secretary|The Health Secretary
+G|What is the second largest party in the House of Commons called?|The opposition|The cabinet|The coalition|The civil service
+G|What is Hansard?|The official record of what is said in Parliament|A national newspaper|A court|A political party
+G|What happens when an MP dies or resigns?|There is a by-election|There is a general election|The Prime Minister picks a new MP|The seat stays empty until the next election
+G|Where does the Scottish Parliament sit?|Edinburgh|Glasgow|Aberdeen|Inverness|It is in the Holyrood area of the city.
+G|Where does the Senedd meet?|Cardiff|Swansea|London|Newport
+G|What is the building where the Northern Ireland Assembly meets called?|Stormont|Holyrood|Westminster|Senedd
+G|Which of these is decided by the UK government and not by the devolved governments?|Defence|Education|Health|Farming
+G|In England, Wales and Northern Ireland, how many people are on a jury in the Crown Court?|12|10|15|24|A jury in Scotland has 15 people.
+G|In Scotland, how many people are on a jury in a criminal case?|15|12|10|6
+G|Which court deals with minor criminal cases in England and Wales?|A Magistrates’ Court|The Crown Court|The County Court|The Supreme Court
+G|Which court deals with serious criminal cases in England and Wales?|The Crown Court|A Magistrates’ Court|The County Court|The Sheriff Court
+G|Which of these is a civil law matter?|A dispute about a debt|Murder|Selling illegal drugs|Carrying a weapon
+G|Which of these is a criminal law matter?|Racial harassment|A row about a faulty product|A disagreement over rent|A divorce
+G|Which number do you call in an emergency?|999|101|111|118|You can also call 112.
+G|What does PCSO stand for?|Police community support officer|Public court service officer|Private citizen security officer|Police crime scene officer
+G|Who collects Income Tax?|HM Revenue & Customs|The police|Local councils|The Bank of England
+G|How do most employees pay Income Tax?|It is taken from their pay by their employer|They pay in cash each month|They pay it at the bank|They pay it at the post office|This system is called Pay As You Earn, or PAYE.
+G|What is a National Insurance number for?|To make sure your tax and National Insurance are recorded against your name|To prove your age|To borrow library books|To drive a car
+G|From what age can you drive a car on public roads in the UK, with a licence?|17|16|18|21
+G|What does NATO do?|Its members help each other if they are attacked|It runs world trade|It organises the Olympics|It sets school exams
+G|What is the UK on the UN Security Council?|One of five permanent members|A guest|The only member|It has never been a member
+G|Who is the head of the Commonwealth?|King Charles III|The Prime Minister|The Archbishop of Canterbury|The Foreign Secretary
+G|What are civil servants expected to be?|Politically neutral|Members of the governing party|Elected by the public|Members of the House of Lords
+G|Who usually becomes Prime Minister after a general election?|The leader of the party with the most MPs|The oldest MP|The person the Lords choose|The Speaker
+G|In which year was the Human Rights Act passed?|1998|1689|1918|1945
+G|What must you do if you are called for jury service?|Serve, unless you have a good reason to be excused|Pay a fee|Study law first|Nothing, it is optional
+G|What are local councils partly paid for by?|Council Tax|The TV licence|Lottery tickets|Passport fees
+C|What do people traditionally eat on Shrove Tuesday?|Pancakes|Easter eggs|Mince pies|Haggis|It is the day before Lent begins.
+C|What is the period of 40 days before Easter called?|Lent|Advent|Hogmanay|Boxing Day
+C|What is the day after Christmas Day called?|Boxing Day|Good Friday|New Year’s Eve|Christmas Eve
+C|What is New Year’s Eve called in Scotland?|Hogmanay|Burns Night|Lent|Halloween
+C|On which date is Halloween?|31 October|5 November|14 February|1 April
+C|On which date is Valentine’s Day?|14 February|1 April|25 January|1 March
+C|What do people do on 1 April?|Play jokes on each other|Give chocolate eggs|Light bonfires|Send cards to their fathers
+C|Which festival is often called the Festival of Lights?|Diwali|Vaisakhi|Easter|Eid al-Fitr|It is celebrated by Hindus and Sikhs.
+C|Which religious group celebrates Vaisakhi?|Sikhs|Jews|Buddhists|Christians|It is on 14 April each year.
+C|Which festival marks the end of Ramadan?|Eid al-Fitr|Hannukah|Diwali|Eid ul Adha
+C|Which religious group celebrates Hannukah?|Jews|Hindus|Muslims|Sikhs|One candle is lit on each of the eight days.
+C|What do people wear on Remembrance Day?|A poppy|A daffodil|A thistle|A shamrock
+C|On which date is St Patrick’s Day?|17 March|1 March|23 April|30 November
+C|On which date is St Andrew’s Day?|30 November|17 March|23 April|1 March
+C|In which year did England win the football World Cup?|1966|1948|1990|2012|The captain was Bobby Moore.
+C|In which sport do England and Australia play for the Ashes?|Cricket|Rugby|Football|Tennis
+C|Where is the famous tennis tournament played on grass each summer?|Wimbledon|Wembley|Ascot|Twickenham
+C|Who was the first person to run a mile in under four minutes?|Sir Roger Bannister|Sir Mo Farah|Lord Coe|Sir Chris Hoy|He did it in 1954.
+C|Which rugby competition includes England, Scotland, Wales, Ireland, France and Italy?|The Six Nations Championship|The Ashes|The Premier League|The Ryder Cup
+C|Which sport is played at St Andrews in Scotland?|Golf|Polo|Rowing|Boxing|St Andrews is known as the home of golf.
+C|How many times has London hosted the Olympic Games?|Three|One|Two|Four|The years were 1908, 1948 and 2012.
+C|Which horse race is held at Aintree, near Liverpool?|The Grand National|The Derby|Royal Ascot|The Boat Race
+C|In which sport did Jayne Torvill and Christopher Dean win Olympic gold?|Ice dancing|Swimming|Rowing|Cycling
+C|Which band from Liverpool became famous in the 1960s?|The Beatles|The Rolling Stones|Queen|Oasis
+C|What are the Proms?|Summer concerts of classical music|Horse races|Garden shows|School exams|They are organised by the BBC. The Last Night is the most famous.
+C|Who wrote The Planets?|Gustav Holst|Edward Elgar|George Frederick Handel|Benjamin Britten
+C|Which composer wrote the Pomp and Circumstance Marches?|Sir Edward Elgar|Henry Purcell|Gustav Holst|Andrew Lloyd Webber
+C|Which play has been running in London since 1952?|The Mousetrap|Hamlet|Cats|The Mikado|It is by Dame Agatha Christie.
+C|Who wrote the comic operas The Mikado and The Pirates of Penzance?|Gilbert and Sullivan|Lennon and McCartney|Rogers and Astaire|Morecambe and Wise
+C|Who created Sherlock Holmes?|Sir Arthur Conan Doyle|Agatha Christie|Ian Fleming|Graham Greene
+C|Who wrote Pride and Prejudice?|Jane Austen|Charlotte Brontë|Virginia Woolf|George Eliot
+C|Who wrote the Harry Potter books?|J K Rowling|Roald Dahl|J R R Tolkien|C S Lewis
+C|Who wrote Treasure Island?|Robert Louis Stevenson|Rudyard Kipling|Charles Dickens|Evelyn Waugh
+C|Which Welsh poet wrote Under Milk Wood?|Dylan Thomas|Robert Burns|Wilfred Owen|William Blake
+C|Which poet wrote about daffodils?|William Wordsworth|John Milton|Siegfried Sassoon|Lord Byron
+C|Which painter is famous for landscapes of Dedham Vale?|John Constable|David Hockney|Lucian Freud|Henry Moore
+C|What was Henry Moore known for?|Sculpture|Poetry|Opera|Architecture
+C|What is the Turner Prize given for?|Contemporary art|Novels|Science|Gardening
+C|Which British comic actor was famous for playing a tramp in silent films?|Charlie Chaplin|Alec Guinness|Peter Sellers|Ronnie Barker
+C|Which film director made The 39 Steps?|Sir Alfred Hitchcock|Sir David Lean|Ridley Scott|Danny Boyle
+C|What is the Eisteddfod?|A festival of Welsh culture|A Scottish dance|A type of cheese|An Irish legend
+C|What is haggis?|A traditional Scottish food|A Welsh cake|An English dance|An Irish song
+C|Which flower is worn on St George’s Day?|A rose|A daffodil|A shamrock|A poppy
+C|Which plant is a symbol of Northern Ireland?|The shamrock|The thistle|The leek|The rose
+S|What is the capital of Scotland?|Edinburgh|Glasgow|Aberdeen|Dundee
+S|What is the capital of Northern Ireland?|Belfast|Dublin|Londonderry|Cardiff
+S|What is the highest mountain in the UK?|Ben Nevis|Snowdon|Scafell Pike|Slieve Donard|It is in Scotland.
+S|What is the highest mountain in Wales?|Snowdon|Ben Nevis|Scafell Pike|Pen y Fan|Its Welsh name is Yr Wyddfa.
+S|Which part of the UK has the most people?|England|Scotland|Wales|Northern Ireland
+S|Where is the Giant’s Causeway?|Northern Ireland|Wales|Scotland|Cornwall|It is made of columns of volcanic rock on the north-east coast.
+S|Where is the Eden Project?|Cornwall|Kent|Yorkshire|Edinburgh|Its huge greenhouses hold plants from all over the world.
+S|What is Big Ben?|The nickname of the great bell at the Houses of Parliament|A mountain|A football team|A royal castle|The clock tower itself is called the Elizabeth Tower.
+S|Who gives tours at the Tower of London?|The Yeoman Warders, or Beefeaters|The Household Cavalry|The Pearly Kings|The Speaker’s officers
+S|Where is Loch Lomond?|Scotland|Wales|Northern Ireland|England
+S|Which is the largest national park in England?|The Lake District|Dartmoor|The New Forest|Exmoor|Its biggest lake is Windermere.
+S|Which of these is not part of the UK?|The Isle of Man|Wales|Cornwall|Northern Ireland|The Channel Islands and the Isle of Man are Crown dependencies.
+S|Which of these is a British overseas territory?|St Helena|Malta|Iceland|Portugal
+S|What is the currency of the UK?|The pound sterling|The euro|The dollar|The crown
+S|In which part of the UK is Gaelic spoken in some places?|The Highlands and Islands of Scotland|Cornwall|Kent|South Wales|A form of Gaelic is also spoken by some people in Northern Ireland.
+S|How often is the census held?|Every ten years|Every year|Every five years|Every fifty years
+S|What is the patron saint of England called?|St George|St Andrew|St David|St Patrick
+S|Which cathedral is in Edinburgh’s Royal Mile area?|St Giles’ Cathedral|St Paul’s Cathedral|York Minster|Westminster Abbey

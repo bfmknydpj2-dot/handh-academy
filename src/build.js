@@ -12,8 +12,14 @@ fs.cpSync(path.join(SRC, 'static'), OUT, { recursive: true });
 fs.cpSync(path.join(SRC, 'images'), path.join(OUT, 'images'), { recursive: true });
 
 // The file name changes whenever the content does, so visitors never see an old copy.
+// Practice questions: plain text files in src/bank, one question a line, checked here so a broken line stops the build.
+function bank() {
+  const rows = (f, n) => read('bank/' + f).split('\n').filter(Boolean).map((l, i) => { const p = l.split('|'); if (!n.includes(p.length)) throw new Error(`${f} line ${i + 1}`); return p; });
+  const eng = (f) => { const o = {}; rows(f, [6]).forEach(([k, ...q]) => (o[k] = o[k] || []).push(q)); return o; };
+  return 'var BANK=' + JSON.stringify({ b1: eng('b1.txt'), b2: eng('b2.txt'), uk: { one: rows('uk-one.txt', [6, 7]).map((p) => (p.length === 6 ? [...p, ''] : p)), tf: rows('uk-tf.txt', [4]), two: rows('uk-two.txt', [5]), pair: rows('uk-pair.txt', [4]) } }) + ';\n';
+}
 function asset(name) {
-  const body = read(name), ext = path.extname(name), hash = crypto.createHash('sha256').update(body).digest('hex').slice(0, 10);
+  const body = (name === 'practice.js' ? bank() : '') + read(name), ext = path.extname(name), hash = crypto.createHash('sha256').update(body).digest('hex').slice(0, 10);
   const file = `/assets/${path.basename(name, ext)}.${hash}${ext}`;
   fs.writeFileSync(path.join(OUT, file), body);
   return file;

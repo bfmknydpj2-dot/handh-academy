@@ -435,3 +435,5 @@ a.btn::after,#go::after,#en::after,#fs::after{content:"";flex:none;width:17px;he
 .gov{position:relative;left:50%;transform:translateX(-50%);box-sizing:border-box;width:100vw;margin:56px 0 0;padding:44px max(18px,calc(50vw - 516px)) 48px;background:#D3E2EA}.gov h2{margin:0 0 6px}.gov .gs{color:#3A382F;margin:0 0 26px}
 .gov ul{list-style:none;margin:0;padding:0;display:grid;gap:0 56px}.gov li{margin:0;padding:18px 0 20px;border-top:1px solid rgba(27,67,50,.2)}.gov h3{margin:0 0 5px;font-size:1.25rem;line-height:1.3}.gov li p{margin:0 0 8px;line-height:1.55;color:#2B2A26}.gov a{color:var(--g);font-size:.95rem}
 .gov+.sec{border-top:0;margin-top:0}@media(min-width:600px) and (max-width:1079px){.gov{padding-left:24px;padding-right:24px}}@media(min-width:800px){.gov ul{grid-template-columns:1fr 1fr}.gov{padding-top:56px;padding-bottom:52px}}
+
+.psg{background:#F1E4C6;border-radius:12px;padding:14px 16px;margin:0 0 14px;line-height:1.55}#qo .btn:disabled{opacity:.45}
