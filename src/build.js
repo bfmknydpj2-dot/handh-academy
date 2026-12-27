@@ -46,7 +46,7 @@ function fontSheet() {
   return file;
 }
 // Pictures carry a short code that changes with the picture, so phones can keep them.
-const stamp = (html) => html.replace(/\/images\/[\w./-]+\.(?:webp|jpe?g|png|svg)/g, (u) => { const f = path.join(SRC, u); if (!fs.existsSync(f)) throw new Error('Missing picture ' + u); return `${u}?v=${crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 8)}`; });
+const stamp = (html) => html.replace(/\/images\/[\w./-]+\.(?:webp|jpe?g|png|svg)|\/downloads\/[\w-]+\.pdf/g, (u) => { const f = path.join(SRC, u.startsWith('/downloads') ? 'static' : '', u); if (!fs.existsSync(f)) throw new Error('Missing picture ' + u); return `${u}?v=${crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 8)}`; });
 const fonts = fontSheet(), css = asset('site.css'), core = asset('core.js'), practice = asset('practice.js'), talking = asset('talk.js');
 
 function team() {
@@ -96,7 +96,7 @@ ${p.noindex ? '' : `<link rel="canonical" href="${address}">\n`}<meta name="them
 <link rel="stylesheet" href="${fonts}">
 <script>document.fonts&&document.fonts.forEach(function(f){f.load()})</script>
 <link rel="stylesheet" href="${css}">
-${p.noindex ? '' : schema(id, p) + '\n'}<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
+${p.noindex ? '' : schema(id, p) + '\n'}<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/downloads/*"}}]},"eagerness":"moderate"}]}</script>
 </head><body>
 ${nav}
 <main class="w">
