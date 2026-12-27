@@ -80,6 +80,7 @@ function rep(h,L){h.innerHTML="";var g={},w=[];L.forEach(function(q){var s=g[q.g
 mk("h3","","Results by topic",h);Object.keys(g).forEach(function(k){var r=mk("div","tb","",h);mk("span","",k,r);mk("b","",g[k][0]+" of "+g[k][1],r)});
 mk("h3","",w.length?"Questions to review":"No mistakes to review",h).style.marginTop="18px";
 var d=mk("div","rvw","",h);w.forEach(function(q){var r=mk("div","","",d);if(q.t)mk("p","",q.t,r).style.margin="0 0 4px";mk("b","",q.q,r);mk("span","no","Your answer: "+(q.p==null||!q.p.length?"No answer":txt(q.p)),r);mk("br","","",r);mk("span","ok","Correct answer: "+txt(q.a),r);if(q.x)mk("p","",q.x,r).style.cssText="margin:6px 0 0;color:var(--muted)"})}
+function tops(L){var g={};L.forEach(function(q){var s=g[q.g]=g[q.g]||[0,0];s[1]++;if(hit(q))s[0]++});return g}
 /* 4: instant feedback, topic results and review in the free test */
 function head(q,h){if(q.t)mk("p",q.k=="D"?"psg":"",q.t,h);if(q.two)mk("p","tag","Choose two answers.",h)}
 show=function(){var q=Qs[i];$("pb").style.width=(i/Qs.length*100)+"%";var o=$("qo"),c=$("qc");if(!c){c=mk("div");c.id="qc";$("qq").before(c)}c.innerHTML="";o.innerHTML="";head(q,c);$("qq").textContent=(i+1)+". "+q.q;var pk=[],go;
@@ -90,7 +91,8 @@ var nx=mk("button","btn",i+1<Qs.length?"Next question":"See my result",o);nx.onc
 q.o.forEach(function(t){var b=mk("button","o2",t,o);b.type="button";if(q.two)b.setAttribute("aria-pressed","false");b.onclick=function(){if(q.p!=null)return;if(!q.two){pk=[t];mark();return}
 var k=pk.indexOf(t);if(k>=0)pk.splice(k,1);else if(pk.length<2)pk.push(t);b.classList.toggle("sel",pk.indexOf(t)>=0);b.setAttribute("aria-pressed",pk.indexOf(t)>=0);go.disabled=pk.length!=2}});
 if(q.two){go=mk("button","btn","Check my answers",o);go.disabled=true;go.onclick=mark}};
-var f0=fin;fin=function(){f0();var h=$("rv");if(!h){h=mk("div");h.id="rv";h.style.margin="18px 0";$("ld").after(h)}rep(h,Qs);var r=sv("t_"+cur,sc);h.prepend(mk("p","tag","Your best on this device: "+r.b+"/10 over "+r.n+" attempts"))};
+var f0=fin;fin=function(){f0();var h=$("rv");if(!h){h=mk("div");h.id="rv";h.style.margin="18px 0";$("ld").after(h)}rep(h,Qs);var r=sv("t_"+cur,sc);h.prepend(mk("p","tag","Your best on this device: "+r.b+"/10 over "+r.n+" attempts"));HHP.add(cur,sc,Qs.length,tops(Qs));var bt=$("bt2");if(!bt){bt=mk("div");bt.id="bt2";h.after(bt)}bt.innerHTML="";HHP.share(cur,sc,Qs.length,bt)};
+var p0=pick;pick=function(c){p0(c);var o=$("s0").querySelector(".dare");if(o)o.remove();HHP.banner(c,$("s0"))};if($("box"))pick(cur);
 /* 1: course finder */
 var CF=[["What are you preparing for?",["Settlement (ILR)","British citizenship","Visa extension","Not sure yet"]],["When will you apply?",["Before 26 March 2027","On or after 26 March 2027","I don’t know yet"]],["Have you passed the Life in the UK test?",["Yes","No","I think I don’t need it"]],["How is your spoken English today?",["I manage everyday conversations","I can discuss work and the news","I’m not sure"]]],cfa=[];
 function cf(){var h=$("cfb"),n=cfa.length;h.innerHTML="";
@@ -123,7 +125,8 @@ var u=mk("div","cta","",r),x=mk("a","btn","See the B2 course",u);x.href="/b2-eng
 var mq,mi,mx,tick;
 function left(){return Math.max(0,Math.round((mx-Date.now())/1000))}
 function mf(s){return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
-function mhome(){clearInterval(tick);lock(false);var h=$("mkx");h.innerHTML="";mk("h2","","Ready when you are",h);var N=Object.keys(BANK.uk).reduce(function(a,k){return a+BANK.uk[k].length},0);mk("p","","You have 45 minutes and can go back to change answers before you finish. Every test picks new questions from a bank of "+N+", so you will not see the same one again until you have worked through them.",h);mk("button","btn","Start mock test",h).onclick=mstart;var s=ld("mock");if(s.n)mk("p","tag","Your best: "+s.b+"/24 over "+s.n+" attempts",h).style.marginTop="16px"}
+function mhome(){clearInterval(tick);lock(false);var h=$("mkx");h.innerHTML="";mk("h2","","Ready when you are",h);var N=Object.keys(BANK.uk).reduce(function(a,k){return a+BANK.uk[k].length},0);mk("p","","You have 45 minutes and can go back to change answers before you finish. Every test picks new questions from a bank of "+N+", so you will not see the same one again until you have worked through them.",h);mk("button","btn","Start mock test",h).onclick=mstart;var s=ld("mock");if(s.n)mk("p","tag","Your best: "+s.b+"/24 over "+s.n+" attempts",h).style.marginTop="16px";HHP.banner("mock",h);var tq=new URLSearchParams(location.search).get("topic");if(TN[tq]&&!tdone){tdone=true;h.innerHTML="";mk("h2","",TN[tq],h);mk("p","","Ten questions, with the answer straight after each one.",h);HHP.banner(tq,h);var tb=mk("div","pick","",h);mk("button","btn","Start",tb).onclick=function(){topic(tq)};mk("button","btn o","Full mock test",tb).onclick=mhome}}
+var tdone=false;
 function mstart(){lock(true);mq=draw("mock");mi=0;mx=Date.now()+27e5;clearInterval(tick);tick=setInterval(mtick,1000);mdraw()}
 function mtick(){var s=left(),t=$("mtm");if(t)t.textContent=mf(s);if(!s)mfin()}
 function mdraw(){var h=$("mkx"),q=mq[mi];h.innerHTML="";var top=mk("div","tb","",h);mk("span","","Question "+(mi+1)+" of 24",top);mk("b","tm",mf(left()),top).id="mtm";mk("i","","",mk("div","bar","",h)).style.width=((mi+1)/24*100)+"%";head(q,h);mk("h3","",q.q,h);
@@ -132,14 +135,14 @@ var n=mk("div","pick","",h);if(mi>0)mk("button","btn o","Previous",n).onclick=fu
 var u=mq.filter(function(x){return x.p==null||(x.two&&x.p.length<2)}).length;mk("button","btn o","Finish test"+(u?" ("+u+" unanswered)":""),n).onclick=mfin}
 function mfin(){clearInterval(tick);lock(false);var h=$("mkx"),s=mq.filter(hit).length,used=Math.min(2700,Math.round((Date.now()-(mx-27e5))/1000));h.innerHTML="";
 mk("p","","Your mock result",h);mk("div","lv",s+" / 24",h);mk("h2","",s>=18?"Pass mark reached (18 needed)":"Below the pass mark (18 needed)",h);mk("p","","Time used: "+mf(used)+". This is a practice score, not an official result.",h);
-var r=sv("mock",s);mk("p","tag","Your best: "+r.b+"/24 over "+r.n+" attempts",h);rep(mk("div","","",h),mq);var a=mk("button","btn","Try a new mock",h);a.style.marginTop="20px";a.onclick=mhome}
+var r=sv("mock",s);mk("p","tag","Your best: "+r.b+"/24 over "+r.n+" attempts",h);HHP.add("mock",s,24,tops(mq));HHP.share("mock",s,24,h);rep(mk("div","","",h),mq);var a=mk("button","btn","Try a new mock",h);a.style.marginTop="20px";a.onclick=mhome}
 /* 3b: ten questions on one Life in the UK topic, with the same memory as the mock */
 function lock(on){document.querySelectorAll(".tpk button").forEach(function(x){x.disabled=on})}
 function topic(g){clearInterval(tick);var s=seen("uk"),all=[];Object.keys(BANK.uk).forEach(function(k){BANK.uk[k].forEach(function(r,n){if(r[0]==g)all.push([k,n])})});
 var fr=sh(all.filter(function(d){return s.indexOf(d[0]+d[1])<0})).slice(0,10);if(fr.length<10){var id=function(d){return d[0]+d[1]},got=fr.map(id),mine=all.map(id);s=s.filter(function(d){return mine.indexOf(d)<0});fr=fr.concat(sh(all.filter(function(d){return got.indexOf(id(d))<0})).slice(0,10-fr.length))}
 try{localStorage.setItem("hhq_uk",JSON.stringify(s.concat(fr.map(function(d){return d[0]+d[1]}))))}catch(e){}
 Qs=sh(fr.map(function(d){return make("uk",d[0],d[1])}));i=0;sc=0;var h=$("mkx");h.innerHTML="";mk("p","tag",TN[g],h);mk("i","","",mk("div","bar","",h)).id="pb";mk("h3","","",h).id="qq";mk("div","","",h).id="qo";
-fin=function(){h.innerHTML="";mk("p","tag",TN[g],h);mk("div","lv",sc+" / 10",h);mk("p","",sc>=8?"Very good. Try another topic, or a full mock test.":sc>=5?"Getting there. Look at the ones you missed, then try ten more.":"Read the revision sheet for this topic, then try again.",h);rep(mk("div","","",h),Qs);var a=mk("div","pick","",h);a.style.marginTop="20px";mk("button","btn","Ten more questions",a).onclick=function(){topic(g);h.scrollIntoView({block:"start"})};mk("button","btn o","Full mock test",a).onclick=function(){mhome();h.scrollIntoView({block:"start"})};h.scrollIntoView({block:"start"})};
+fin=function(){h.innerHTML="";mk("p","tag",TN[g],h);mk("div","lv",sc+" / 10",h);mk("p","",sc>=8?"Very good. Try another topic, or a full mock test.":sc>=5?"Getting there. Look at the ones you missed, then try ten more.":"Read the revision sheet for this topic, then try again.",h);HHP.add(g,sc,Qs.length,tops(Qs));HHP.share(g,sc,Qs.length,h);rep(mk("div","","",h),Qs);var a=mk("div","pick","",h);a.style.marginTop="20px";mk("button","btn","Ten more questions",a).onclick=function(){topic(g);h.scrollIntoView({block:"start"})};mk("button","btn o","Full mock test",a).onclick=function(){mhome();h.scrollIntoView({block:"start"})};h.scrollIntoView({block:"start"})};
 show();h.scrollIntoView({block:"start"})}
 /* 7: question of the day and flashcards */
 function dk(o){return o.getFullYear()+"-"+(o.getMonth()+1)+"-"+o.getDate()}

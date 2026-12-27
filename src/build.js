@@ -47,7 +47,7 @@ function fontSheet() {
 }
 // Pictures carry a short code that changes with the picture, so phones can keep them.
 const stamp = (html) => html.replace(/\/images\/[\w./-]+\.(?:webp|jpe?g|png|svg)|\/downloads\/[\w-]+\.pdf/g, (u) => { const f = path.join(SRC, u.startsWith('/downloads') ? 'static' : '', u); if (!fs.existsSync(f)) throw new Error('Missing picture ' + u); return `${u}?v=${crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 8)}`; });
-const fonts = fontSheet(), css = asset('site.css'), core = asset('core.js'), practice = asset('practice.js'), talking = asset('talk.js');
+const fonts = fontSheet(), css = asset('site.css'), core = asset('core.js'), practice = asset('practice.js'), talking = asset('talk.js'), progress = asset('progress.js');
 
 function team() {
   const list = JSON.parse(read('teachers.json')).filter((t) => t.name);
@@ -104,7 +104,7 @@ ${nav}
 </main>
 ${footer}
 ${chat}
-<script src="${core}"></script>${p.practice ? `\n<script src="${practice}"></script>` : ''}${p.talk ? `\n<script src="${talking}"></script>` : ''}
+<script src="${core}"></script>${p.practice || p.talk || p.progress ? `\n<script src="${progress}"></script>` : ''}${p.practice ? `\n<script src="${practice}"></script>` : ''}${p.talk ? `\n<script src="${talking}"></script>` : ''}
 </body></html>
 `;
 }
