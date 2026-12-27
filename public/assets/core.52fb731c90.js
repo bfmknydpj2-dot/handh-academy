@@ -34,8 +34,11 @@ $("ax").onclick=function(){ap.hidden=true;save(false);ab.focus()};
 $("af").onsubmit=function(e){e.preventDefault();var v=ai.value;ai.value="";ask(v)};
 document.querySelectorAll(".c2").forEach(function(c){c.onclick=function(){ask(c.textContent)}});
 try{var s=JSON.parse(sessionStorage.getItem("hh_chat")||"null");if(s&&Array.isArray(s.log)){log=s.log;log.forEach(function(m){add(m[0]==="u"?"u":"b",String(m[1]))});if(s.open&&matchMedia("(min-width:900px)").matches){ap.hidden=false;am.scrollTop=am.scrollHeight}}}catch(e){}
-function chk(){var a=ab.getBoundingClientRect(),y=a.top+a.height/2,x=a.left+a.width/2,on=false;document.querySelectorAll(".band,.note,.tband,.fin").forEach(function(b){var r=b.getBoundingClientRect();if(y>=r.top&&y<=r.bottom&&x>=r.left&&x<=r.right)on=true});ab.classList.toggle("inv",on)}
-window.addEventListener("scroll",chk,{passive:true});window.addEventListener("resize",chk);chk();
+/* The question button is sand on plain areas and white as soon as it touches a coloured one. */
+var hue=".scene picture,.band,.ptop,.scn,.note,.ob a,.crs picture,.tph,#fc,.why,.strip,.fin",ct=0;
+function chk(){ct=0;var a=ab.getBoundingClientRect(),g=6,on=[].some.call(document.querySelectorAll(hue),function(b){var r=b.getBoundingClientRect();return r.width&&a.right-g>r.left&&a.left+g<r.right&&a.bottom-g>r.top&&a.top+g<r.bottom});ab.classList.toggle("inv",on)}
+function chq(){if(!ct)ct=requestAnimationFrame(chk)}
+document.addEventListener("scroll",chq,{passive:true,capture:true});window.addEventListener("resize",chq);window.addEventListener("load",chq);chk();
 })();
 
 /* Home page: days left until the B2 rule change, worked out from today's date. */
