@@ -355,3 +355,4 @@ a.btn::after,#go::after,#en::after,#fs::after{content:"";flex:none;width:17px;he
 @media(min-width:1080px){.scn.con .btn{padding:16px 19px;gap:9px;font-size:1rem;white-space:nowrap}}
 @media(max-width:375px){.btn,.scene .btn{padding:16px 19px 16px 21px;font-size:.98rem;gap:9px}}
 @media(prefers-reduced-motion:reduce){.btn,.btn::after{transition:none}}
+@media(max-width:899px){#mb{background:#DCE7DF;color:var(--g)}#mb:hover{background:#C9DACF}#mb:active{background:#BCD0C3}}
