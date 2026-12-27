@@ -21,5 +21,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/testimonials",
+      "destination": "/about",
+      "permanent": false
+    }
   ]
 }
