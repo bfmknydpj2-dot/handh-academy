@@ -10,3 +10,6 @@ Picture types: `quiz` (4 items under 26 letters), `steps` (3 pairs, line under 3
 Colours: sand, blush, blue, sage. Spots (pictures): cards check cup finder guard level listen mic mock notes planner speak.
 Title: at most two lines of about 20 letters.
 Video: `question` under 60 letters, `weak` under 16, `after` under 24, `title` under 18, three `steps` with `line` under 34 letters, `ask` under 18, `end` under 30. No voice: Sabbir did not like the computer voices, so do not add one. The video is always 30 seconds, with our own music.
+
+## Example names
+When a post, picture, video, form or message needs an example person, call her **Miss Begum**. Do not use Amina, Sarah or other made-up names. She is only an example: never write a review, quote or success story in her name.
