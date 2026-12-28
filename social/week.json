@@ -1,31 +1,64 @@
 {
   "posts": [
-    {"file": "post-1", "type": "quiz", "color": "sand", "spot": "guard", "title": "Which one<br>came first?", "items": ["The Great Fire of London", "Magna Carta", "The NHS begins", "The Battle of Hastings"]},
-    {"file": "post-2", "type": "compare", "color": "sage", "spot": "finder", "title": "B1 or B2 for ILR?", "sub": "It depends on the date you apply.", "left": ["Before<br>26 March 2027", "B1", "on most routes"], "right": ["On or after<br>26 March 2027", "B2", "on most routes"], "note": "Speaking and listening. Some routes and people are different. General information, not immigration advice."}
+    {
+      "file": "post-1",
+      "type": "quiz",
+      "color": "sand",
+      "spot": "guard",
+      "title": "Which one<br>came first?",
+      "items": [
+        "The Great Fire of London",
+        "Magna Carta",
+        "The NHS begins",
+        "The Battle of Hastings"
+      ]
+    },
+    {
+      "file": "post-2",
+      "type": "compare",
+      "color": "sage",
+      "spot": "finder",
+      "title": "B1 or B2 for ILR?",
+      "sub": "It depends on the date you apply.",
+      "left": [
+        "Before<br>26 March 2027",
+        "B1",
+        "on most routes"
+      ],
+      "right": [
+        "On or after<br>26 March 2027",
+        "B2",
+        "on most routes"
+      ],
+      "note": "Speaking and listening. Some routes and people are different. General information, not immigration advice."
+    }
   ],
   "video": {
-    "file": "video", "spot": "mic",
+    "file": "video",
+    "spot": "mic",
     "question": "Would you rather live in a village or a city?",
     "weak": "A city.",
-    "after": "And then… silence.",
+    "after": "Now tell me why!",
     "title": "Try three steps",
     "steps": [
-      {"label": "Your opinion", "line": "I’d rather live in a city."},
-      {"label": "Your reason", "line": "It’s easier to find work there."},
-      {"label": "An example", "line": "I found my job in a week."}
+      {
+        "label": "Your opinion",
+        "line": "I’d rather live in a city."
+      },
+      {
+        "label": "Your reason",
+        "line": "It’s easier to find work there."
+      },
+      {
+        "label": "An example",
+        "line": "I found my job in a week."
+      }
     ],
     "turn": "Now it’s your turn",
     "ask": "Village or city?",
     "comment": "Tell us in the comments",
     "end": "Free speaking practice",
     "link": "handhacademy.com",
-    "say": {
-      "question": "Would you rather live in a village, or a city?",
-      "after": "And then... silence.",
-      "title": "Try three steps instead.",
-      "labels": ["One. Give your opinion.", "Two. Give a reason.", "Three. Add an example."],
-      "turn": "Now it's your turn. Village, or city? Tell us in the comments.",
-      "end": "And practise more, free, on our website."
-    }
+    "voice": "none"
   }
 }
