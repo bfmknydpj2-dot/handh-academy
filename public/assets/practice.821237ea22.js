@@ -109,8 +109,8 @@ if(L.length==2)mk("p","","Both together: £"+(parseInt(Z[L[0]].p.slice(1))+parse
 if((u==2&&g<2)||(g==3&&u>0))mk("p","","The Life in the UK test is often required for settlement and citizenship. Check GOV.UK for your route.",h);
 mk("p","","General guidance, not immigration advice. Check GOV.UK for your own route. Prices may change.",h).style.color="var(--muted)";
 mk("button","btn o","Start again",h).onclick=function(){cfa=[];cf()}}
-/* 2: countdown and planner. A B2 course is 20 classes of 1.5 hours, so 30 hours of the total happen with a teacher. */
-var LIVE=30;
+/* 2: countdown and planner. A B2 course is 20 classes of 1.25 hours, so 25 hours of the total happen with a teacher. */
+var LIVE=25;
 function cd(){var N=new Date(),t0=new Date(N.getFullYear(),N.getMonth(),N.getDate()),d=Math.round((new Date(2027,2,26)-t0)/864e5),h=+$("ch").value,c=document.querySelector("input[name=lv]:checked");$("chv").textContent=h;
 $("cdn").textContent=Math.max(d,0);$("cdw").textContent=d>0?"days until 26 March 2027":"days left. The date has passed, so check GOV.UK.";
 var r=$("cr");r.innerHTML="";if(d<=0)return;
