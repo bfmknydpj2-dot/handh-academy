@@ -26,7 +26,7 @@ const cards = {
   'share-prices-1': scene('Course prices', 'One price for the whole course', 'skyline-pier.webp'),
   'share-about-1': spot('Meet your<br>teachers', 'Live online classes for<br>B1, B2 and Life in the UK', `<div class="te">${face('anamul-haque-sabbir')}${face('ka-faisal')}</div>`, 'blush'),
   'share-faq-1': full('Questions<br>people ask us', 'About the courses,<br>classes and tests', 'wide-faq.webp'),
-  'share-contact-1': full('Write to us', 'We will tell you which<br>course fits', 'wide-con.webp'),
+  'share-contact-2': full('Write to us', 'Ask about our courses,<br>classes or your level', 'wide-con.webp'),
   'share-enrol-1': spot('Enrol in<br>a course', 'Choose your course and<br>send us your details', one('cup'), 'sand', 'cu'),
   'share-level-1': spot('Free<br>level test', 'Ten questions, then a list<br>of topics to work on', one('level'), 'sand'),
   'share-tools-1': spot('Free<br>study tools', 'Practise for B1, B2 and<br>the Life in the UK test', `<div class="q4">${['speak', 'listen', 'mock', 'cards'].map(one).join('')}</div>`, 'blue'),
