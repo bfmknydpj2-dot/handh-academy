@@ -40,7 +40,7 @@ const sheetsHtml = () => '<div class="rvs">' + sheets.sheets.map((s) => `<sectio
 const b64 = (f) => fs.readFileSync(path.join(SRC, 'fonts', f)).toString('base64');
 function fontSheet() {
   const face = (name, weight, file, extra = '') => `@font-face{font-family:"${name}";font-style:normal;font-weight:${weight};font-display:block;${extra}src:url(data:font/woff2;base64,${b64(file)}) format("woff2")}`;
-  const body = face('Cabin', '400 700', 'cabin.woff2', 'size-adjust:97%;') + '\n' + face('DM Sans', '100 1000', 'dm-sans-latin-wght-normal.woff2') + '\n';
+  const body = face('Cabin', '400 600', 'cabin-var.woff2', 'size-adjust:97%;') + '\n' + face('DM Sans', '400 700', 'dm-sans-opsz.woff2') + '\n';
   const file = `/assets/fonts.${crypto.createHash('sha256').update(body).digest('hex').slice(0, 10)}.css`;
   fs.writeFileSync(path.join(OUT, file), body);
   return file;
