@@ -71,6 +71,7 @@ function schema(id, p) {
     out.push({ '@type': 'BreadcrumbList', itemListElement: trail.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + u })) });
   }
   if (p.course) out.push({ '@type': 'Course', name: p.course.name, description: p.description, url: SITE + url(id), provider: org, offers: { '@type': 'Offer', price: p.course.price, priceCurrency: 'GBP', category: 'Paid', url: SITE + url(id) } });
+  if (p.guide) out.push({ '@type': 'Article', headline: p.guide.h1, description: p.description, image: SITE + '/' + p.share, datePublished: p.guide.published, dateModified: p.guide.checked, inLanguage: 'en-GB', mainEntityOfPage: SITE + url(id), author: org, publisher: org });
   if (id === 'faq') { const f = JSON.parse(read('faq.json')); delete f['@context']; out.push(f); }
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': out }).replace(/</g, '\\u003c')}</script>`;
 }
