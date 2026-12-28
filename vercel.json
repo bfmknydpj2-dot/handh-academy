@@ -59,5 +59,15 @@
       "destination": "/study-tools",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/google502039c9bb7e84c9.html",
+      "destination": "/google502039c9bb7e84c9.txt"
+    },
+    {
+      "source": "/google502039c9bb7e84c9",
+      "destination": "/google502039c9bb7e84c9.txt"
+    }
   ]
 }
