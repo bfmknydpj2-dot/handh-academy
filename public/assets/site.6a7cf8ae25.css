@@ -523,7 +523,7 @@ h3{font-size:var(--t5);line-height:1.28;font-weight:530;letter-spacing:-.004em}
 .crumb,.fl a,.fl span,.gs{font-size:var(--t1);line-height:1.5;letter-spacing:.004em}
 .two dd,.lvl dd{font-weight:500}
 /* Reading text */
-.gtx p,.gtx li,.two p,.two li,.qs p,.sec>p,article>p{max-width:68ch}
+.gtx p,.gtx li,.two p,.two li,.qs p,.sec>p,article>p{max-width:58ch}
 .gtx p,.gtx li,.qs details p{line-height:1.64}
 .gov p,.gans p,.d,.fo,.ob .d,.hw .d,.gcard p,.lrn p,.lrn li,.fee p,.facts p,.tl p,.note{line-height:1.52}
 summary{line-height:1.4;font-weight:500;letter-spacing:-.002em}
@@ -544,3 +544,15 @@ form legend,.qq legend,legend{font-weight:530;line-height:1.28}
 .tools .tl h3,.start h2,.nxt h2{margin-bottom:6px}
 .price,.fee .p,.cdc .cdn,.big-n,.lv{font-weight:470}
 @media(max-width:899px){#mn>a:not(.navcta):not(.mlg),#mn .dt{font-weight:500}}
+/* Details found page by page */
+body{text-wrap:pretty}
+.fc,.fc span{text-wrap:balance}
+.c2{font-size:var(--t1);line-height:1.4;padding:5px 13px}
+.ah small,.an{font-size:var(--t1);letter-spacing:.002em}
+.gs{font-size:var(--t2)}
+article>ul,article>ul>li,.sec>ul,.sec>ul>li{max-width:58ch}
+@media(min-width:900px){article>.note,section>.note{padding-right:max(24px,calc(50vw - 516px + 350px))}}
+.tag{color:#96392F}
+.gans p{max-width:58ch}.aft{max-width:58ch}
+.lv{line-height:1.12;text-wrap:balance}
+.lv+p{margin-top:8px}
