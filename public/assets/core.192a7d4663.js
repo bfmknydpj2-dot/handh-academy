@@ -75,7 +75,7 @@ B.forEach(function(x){x.onclick=function(){go(x.getAttribute("data-k"))}});docum
 document.querySelectorAll("[data-share]").forEach(function(b){b.onclick=function(){var u=location.origin+location.pathname,t=document.querySelector("h1").textContent,s=b.parentNode.querySelector("[role=status]");if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:t,text:t,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){s.textContent="Link copied. Paste it into WhatsApp or any message."},function(){s.textContent=u})}else s.textContent=u}});
 /* Home: the doors open one after another when you reach them, and the wall stops at the doorsteps */
 (function(){var d=document.querySelector(".doors");if(!d)return;var L=d.querySelectorAll(".leaf"),s=d.querySelector(".stp");
-function wall(){d.style.setProperty("--wall",(s.getBoundingClientRect().bottom-d.getBoundingClientRect().top-6)+"px")}
+function wall(){d.style.setProperty("--wall",(s.getBoundingClientRect().bottom-d.getBoundingClientRect().top-6)+"px");d.style.setProperty("--pl",(d.querySelector("ul").getBoundingClientRect().top-d.getBoundingClientRect().top)+"px")}
 wall();addEventListener("resize",wall);addEventListener("load",wall);document.fonts&&document.fonts.ready.then(wall);
 if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 L.forEach(function(x,i){x.style.transitionDelay=i*.22+"s"});d.classList.add("shut");
