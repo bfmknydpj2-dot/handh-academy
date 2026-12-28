@@ -38,6 +38,7 @@ const cards = {
   'share-planner-1': spot('How much time<br>do you have?', 'Free study planner for<br>B2 English', one('planner'), 'blue'),
   'share-mock-1': spot('Free Life in the<br>UK mock test', '24 questions in 45 minutes', one('mock'), 'blue'),
   'share-cards-1': spot('Life in the UK<br>flashcards', 'A new question every day', one('cards'), 'sand'),
+  'share-guides-1': spot('Free guides', 'Plain answers about B1, B2, ILR<br>and the Life in the UK test', `<div class="q4">${['finder', 'mic', 'planner', 'guard'].map(one).join('')}</div>`, 'sage'),
   'share-g-level-1': spot('Do I need B1<br>or B2 for ILR?', 'It depends on the date<br>you apply', one('finder'), 'sand'),
   'share-g-speaking-1': spot('What happens in<br>the B2 test?', 'The three parts of the<br>speaking and listening test', one('mic'), 'blush'),
   'share-g-time-1': spot('B1 to B2: how<br>long does it take?', 'An honest answer, and a plan<br>for your week', one('planner'), 'blue'),
