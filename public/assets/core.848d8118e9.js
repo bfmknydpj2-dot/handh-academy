@@ -1,21 +1,42 @@
 /* Shared by every page: menu, chat, scroll effects and the home countdown. */
 function $(x){return document.getElementById(x)}
-$("mb").onclick=function(){var open=$("mn").hidden;$("mn").hidden=!open;$("mb").setAttribute("aria-expanded",String(open));$("mb").setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu")};
-document.querySelectorAll("#mn a").forEach(function(a){a.onclick=function(){$("mn").hidden=true;$("mb").setAttribute("aria-expanded","false")}});
-(function(){var d=document.querySelector(".dd"),b=document.getElementById("dt");if(!d||!b)return;function set(x){d.classList.toggle("open",x);b.setAttribute("aria-expanded",x)}
-b.onclick=function(e){e.stopPropagation();set(!d.classList.contains("open"))};document.addEventListener("click",function(e){if(!d.contains(e.target))set(false)});
-d.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){set(false)})});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)})})();
-(function(){var n=document.getElementById("mn"),b=document.getElementById("mb"),x=n.querySelector(".mx");function c(){n.hidden=true;b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Open navigation menu")}x.onclick=function(){c();b.focus()};b.addEventListener("click",function(){if(!n.hidden)x.focus()});document.addEventListener("click",function(e){if(!n.hidden&&matchMedia("(max-width:899px)").matches&&!n.contains(e.target)&&!b.contains(e.target)){e.preventDefault();e.stopPropagation();c()}},true);document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!n.hidden&&matchMedia("(max-width:899px)").matches){c();b.focus()}})})();
+/* Phones only show a pressed state when the page listens for touches. */
+document.addEventListener("touchstart",function(){},{passive:true});
+var calm=matchMedia("(prefers-reduced-motion:reduce)");
+/* Lets a panel leave before it is hidden. Opening it again at once cancels that. */
+function leave(x,ms){if(x.hidden||x._t)return;if(calm.matches){x.hidden=true;return}x.classList.add("out");x._t=setTimeout(function(){x.hidden=true;stay(x)},ms)}
+function stay(x){clearTimeout(x._t);x._t=0;x.classList.remove("out")}
+/* Menu: a drawer on phones. The keyboard stays inside it, Escape closes it, and focus goes back to the button. */
+(function(){var n=$("mn"),b=$("mb"),x=n.querySelector(".mx"),small=matchMedia("(max-width:899px)");
+function says(open){b.setAttribute("aria-expanded",String(open));b.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu")}
+function shut(back){leave(n,200);says(false);if(back)b.focus({preventScroll:true})}
+b.onclick=function(){if(n.hidden||n._t){stay(n);n.hidden=false;says(true);x.focus()}else shut(true)};
+x.onclick=function(){shut(true)};
+n.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(e){if(e.metaKey||e.ctrlKey)return;stay(n);n.hidden=true;says(false)})});
+document.addEventListener("click",function(e){if(!n.hidden&&small.matches&&!n.contains(e.target)&&!b.contains(e.target)){e.preventDefault();e.stopPropagation();shut()}},true);
+document.addEventListener("keydown",function(e){if(n.hidden||!small.matches)return;if(e.key==="Escape")shut(true);else if(e.key==="Tab"){var L=[].filter.call(n.querySelectorAll("a,button"),function(q){return q.offsetParent}),f=L[0],l=L[L.length-1];if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}}})})();
+/* Course list: opens on hover, click, Enter or the down arrow. Arrows move through it, Escape closes it. */
+(function(){var d=document.querySelector(".dd"),b=$("dt");if(!d||!b)return;var L=[].slice.call(d.querySelectorAll(".ddm a"));
+function set(x){d.classList.toggle("open",x);if(x)d.classList.remove("esc");b.setAttribute("aria-expanded",x)}
+b.onclick=function(e){e.stopPropagation();set(!d.classList.contains("open"))};
+document.addEventListener("click",function(e){if(!d.contains(e.target))set(false)});
+d.addEventListener("focusout",function(e){if(matchMedia("(min-width:900px)").matches&&e.relatedTarget&&!d.contains(e.relatedTarget))set(false)});
+d.addEventListener("pointerleave",function(){d.classList.remove("esc")});
+L.forEach(function(a){a.addEventListener("click",function(){set(false)})});
+d.addEventListener("keydown",function(e){var i=L.indexOf(document.activeElement),k=e.key;if(k==="ArrowDown"||k==="ArrowUp"){e.preventDefault();if(!d.classList.contains("open"))set(true);var t=k==="ArrowDown"?i+1:i-1;if(i<0)t=k==="ArrowDown"?0:L.length-1;if(t<0)b.focus();else L[Math.min(t,L.length-1)].focus()}else if(k==="Home"&&i>=0){e.preventDefault();L[0].focus()}else if(k==="End"&&i>=0){e.preventDefault();L[L.length-1].focus()}});
+document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(d.contains(document.activeElement)&&d.classList.contains("open"))b.focus();if(d.matches(":hover"))d.classList.add("esc");set(false)})})();
+/* A box marked as needing attention clears as soon as the person starts to correct it. */
+document.addEventListener("input",function(e){if(e.target.getAttribute("aria-invalid"))e.target.removeAttribute("aria-invalid")});
 /* Leaving with the menu open and coming back should show it closed. */
-window.addEventListener("pageshow",function(e){if(e.persisted){$("mn").hidden=true;$("mb").setAttribute("aria-expanded","false")}});
+window.addEventListener("pageshow",function(e){if(e.persisted){stay($("mn"));$("mn").hidden=true;$("mb").setAttribute("aria-expanded","false")}});
 
 /* Chat. The conversation is kept for this visit, so it survives moving between pages. */
 (function(){
 var ab=$("ab"),ap=$("ap"),am=$("am"),ai=$("ai"),log=[];
 $("as").textContent="Automatic replies, not a person";
-function add(c,t){var r=document.createElement("div");r.className="r "+c;if(c==="b"){var a=document.createElement("span");a.className="av";a.textContent="H";r.appendChild(a)}var d=document.createElement("div");d.className="m "+c;d.textContent=t;r.appendChild(d);am.appendChild(r);am.scrollTop=am.scrollHeight}
+function add(c,t,fresh){var r=document.createElement("div");r.className="r "+c+(fresh?" new":"");if(c==="b"){var a=document.createElement("span");a.className="av";a.textContent="H";r.appendChild(a)}var d=document.createElement("div");d.className="m "+c;d.textContent=t;r.appendChild(d);am.appendChild(r);am.scrollTop=am.scrollHeight}
 function save(open){try{sessionStorage.setItem("hh_chat",JSON.stringify({open:open,log:log.slice(-30)}))}catch(e){}}
-function say(c,t){log.push([c,t]);add(c,t)}
+function say(c,t){log.push([c,t]);add(c,t,true)}
 function kb(q){q=q.toLowerCase();
 if(/price|cost|fee|how much|pay|£/.test(q))return "B1 English is £199 (20 live classes), B2 English for ILR is £250 (20 live classes), and the Life in the UK Test course is £149 (10 live classes). You do not pay on the website. We email payment details after you enrol.";
 if(/b2|ilr|2027|march|settle/.test(q))return "Many people who apply to settle from 26 March 2027 will need B2 speaking and listening. Some routes stay at B1, so check GOV.UK for yours. Our B2 course is 20 live classes. The free B2 test will show you where you stand.";
@@ -29,8 +50,9 @@ if(/contact|email|phone|whatsapp|talk/.test(q))return "You can email info@handha
 return "Sorry, I do not have an answer for that one. Email info@handhacademy.com and a person will reply.";}
 function ask(q){q=q.trim();if(!q)return;say("u",q);say("b",kb(q));save(true)}
 function greet(){if(!log.length)say("b","Hi! These are automatic answers about our courses, prices and the free test. For anything else, email us and a person will reply.")}
-ab.onclick=function(){ap.hidden=!ap.hidden;if(!ap.hidden){greet();am.scrollTop=am.scrollHeight;ai.focus()}save(!ap.hidden)};
-$("ax").onclick=function(){ap.hidden=true;save(false);ab.focus()};
+function shut(){leave(ap,150);ab.setAttribute("aria-expanded","false");save(false);ab.focus({preventScroll:true})}
+ab.onclick=function(){if(ap.hidden||ap._t){stay(ap);ap.hidden=false;ab.setAttribute("aria-expanded","true");greet();am.scrollTop=am.scrollHeight;ai.focus();save(true)}else shut()};
+$("ax").onclick=shut;ap.addEventListener("keydown",function(e){if(e.key==="Escape"){e.stopPropagation();shut()}});ab.setAttribute("aria-expanded","false");ab.setAttribute("aria-controls","ap");
 $("af").onsubmit=function(e){e.preventDefault();var v=ai.value;ai.value="";ask(v)};
 document.querySelectorAll(".c2").forEach(function(c){c.onclick=function(){ask(c.textContent)}});
 try{var s=JSON.parse(sessionStorage.getItem("hh_chat")||"null");if(s&&Array.isArray(s.log)){log=s.log;log.forEach(function(m){add(m[0]==="u"?"u":"b",String(m[1]))});if(s.open&&matchMedia("(min-width:900px)").matches){ap.hidden=false;am.scrollTop=am.scrollHeight}}}catch(e){}

@@ -100,7 +100,7 @@ ${p.noindex ? '' : `<link rel="canonical" href="${address}">\n`}<meta name="them
 ${p.noindex ? '' : schema(id, p) + '\n'}<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/downloads/*"}}]},"eagerness":"moderate"}]}</script>
 </head><body>
 ${nav}
-<main class="w">
+<main class="w" id="main" tabindex="-1">
 <div class="pg on" id="pg-${id}">${body.trim()}</div>
 </main>
 ${footer}
