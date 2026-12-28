@@ -484,3 +484,4 @@ a.btn::after,#go::after,#en::after,#fs::after{content:"";flex:none;width:17px;he
 .gcol aside{display:grid;gap:30px;align-content:start}.gbox{background:#D3E2EA;border-radius:20px;padding:22px}.gcol aside h2{font-size:1.25rem;margin:0 0 10px}.gcol aside ul{list-style:none;margin:0;padding:0}.gcol aside li{margin:0;padding:11px 0;line-height:1.4}.gcol aside li+li{border-top:1px solid rgba(27,67,50,.16)}.gcol aside a{color:var(--g)}.gsrc p{font-size:.95rem;color:#55514a;margin:12px 0 0}
 @media(min-width:700px){.gtop{display:grid;grid-template-columns:1fr 210px;gap:48px;align-items:center;padding-bottom:112px}.gtop img{display:block;width:210px;height:210px}.gtop h1{text-wrap:balance}.gans{padding:28px 36px;margin-bottom:56px}.cmp{grid-template-columns:1fr 1fr}}
 @media(min-width:900px){.gcol{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:72px}}
+.gtx .note{border-radius:20px;padding:22px 24px}
