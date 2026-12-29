@@ -551,7 +551,7 @@ body{text-wrap:pretty}
 .c2{font-size:var(--t1);line-height:1.4;padding:5px 13px}
 .ah small,.an{font-size:var(--t1);letter-spacing:.002em}
 .gs{font-size:var(--t2)}
-article>ul,article>ul>li,.sec>ul,.sec>ul>li{max-width:58ch}
+article>ul:not([class]),.sec>ul:not([class]){max-width:58ch}
 @media(min-width:900px){article>.note,section>.note{padding-right:max(24px,calc(50vw - 516px + 350px))}}
 .tag{color:#96392F}
 .gans p{max-width:58ch}.aft{max-width:58ch}
