@@ -724,3 +724,38 @@ input:not([type=radio]):not([type=checkbox]):not([type=range]),.o2{border-color:
 #qd,#fc{border-radius:22px}#qd{border-color:transparent;box-shadow:0 14px 36px -14px rgba(27,67,50,.28)}#qd .o2{border-radius:12px}
 .gtop .gp{display:none}@media(max-width:699px){.gtop .gp{display:block}}
 .gtx .mins,.mins{color:var(--red2)}
+
+/* The confident version: the same colours, used with more strength and more contrast between one part and the next */
+:root{--sageT:#B9D1C0;--sage:#C9DECF;--sage2:#B2CCB9;--sage0:#E6F0E9;--sandT:#DCC89A;--sand:#E6D6B1;--sand2:#D7C292;--sand0:#F4ECDB;--blueT:#B6CEDB;--blue:#C7DBE6;--blue2:#AFC9D6;--blue0:#E5EFF4;--blushT:#E6C1AD;--blush:#EFD0C0;--blush2:#E1BBA6;--blush0:#F8EAE2;}
+.ptop,.ptop.sage{background:var(--sageT)}.ptop.sand{background:var(--sandT)}.ptop.blue{background:var(--blueT)}.ptop.blush{background:var(--blushT)}
+.ptop .lead,.ptop .crumb,.ptop .crumb a{color:#2A2F29}
+/* Small buttons on plain pages keep a light green */
+#mb,.btn.o{background:#CFE1D4}@media(hover:hover){#mb:hover,.btn.o:hover{background:#BFD5C5}}
+.scn .btn.o,.start .btn.o,.ptop .btn.o,#fc .btn.o{background:rgba(255,254,252,.9)}
+/* Home: the rule change is the one red card, the three steps sit in one green card */
+.band .bi{background:var(--red);box-shadow:0 18px 36px -18px rgba(60,20,14,.6)}
+.band .bt,.band .cdc .cdn{color:#FCFBF8}.band .bk,.band .cdc p,.band .cdc #hcl,.band .cdc #hcs{color:#F8E6D8}
+.band a,.band .bs{color:#FCFBF8}.band .cdc{border-color:rgba(252,251,248,.4)}
+.band .cdd i{background:rgba(252,251,248,.3)}.band .cdd i.on{background:#F1DCA8}
+#pg-home .sec:last-child{background:var(--g);border:0;border-radius:24px;padding:34px 24px 32px;margin-top:52px;margin-bottom:26px}
+#pg-home .sec:last-child h2,#pg-home .hw b{color:#FCFBF8}#pg-home .hw .n{color:#F1DCA8}#pg-home .hw .d{color:#D5E3DA}
+#pg-home .hw a:focus-visible{outline-color:#F1DCA8}
+@media(min-width:900px){#pg-home .sec:last-child{padding:48px 52px 50px;margin-top:64px}}
+/* Course pages: the details become a card, the advice section a proper blue */
+.course .two>div:last-child{background:var(--sand);border-radius:24px;padding:26px 22px 28px}
+.course .two>div:last-child .btn.o{background:rgba(255,254,252,.9)}.course .two>div:last-child dl div{border-color:rgba(27,67,50,.2)}.course .two dt{color:var(--ink2)}
+@media(min-width:900px){.course .two>div:last-child{padding:32px 34px 36px}.course .two{gap:52px;align-items:start}}
+.gov{background:var(--blue)}.gov li p,.gov .gs{color:#2A2F29}
+article>.note,section>.note{background:var(--blush)}.note,.note a{color:#4A1F18}
+/* Study tools: the first question is green, the second sand */
+.start:not(.two){background:var(--g)}.start:not(.two) h2{color:#FCFBF8}.start:not(.two) p{color:#D5E3DA}.start:not(.two) .btn{background:#F1DCA8;color:var(--g9)}
+@media(hover:hover){.start:not(.two) .btn:hover{background:#F8EACB}}.start:not(.two) .btn:focus-visible{outline-color:#F1DCA8}
+.start.two{background:var(--sand)}
+/* Prices: the figures in brick red, the three notes as cards */
+.fee .p{color:var(--red)}
+.facts>div{background:var(--sage);border-radius:20px;padding:20px 22px 22px}.facts>div:nth-child(2){background:var(--sand)}.facts>div:nth-child(3){background:var(--blue)}.facts p{color:var(--ink2)}
+.facts{gap:14px}@media(min-width:900px){.facts{gap:22px}}
+#ab{background:#F1DCA8}@media(hover:hover){#ab:hover{background:#E9D094}}
+#ab.inv{background:var(--card)}
+.tag,.mins{color:#7A332B}
+#cdn,.beat h3{color:var(--red2)}
