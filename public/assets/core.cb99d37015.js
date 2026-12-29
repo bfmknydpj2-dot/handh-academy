@@ -38,9 +38,9 @@ function add(c,t,fresh){var r=document.createElement("div");r.className="r "+c+(
 function save(open){try{sessionStorage.setItem("hh_chat",JSON.stringify({open:open,log:log.slice(-30)}))}catch(e){}}
 function say(c,t){log.push([c,t]);add(c,t,true)}
 function kb(q){q=q.toLowerCase();
-if(/friend|refer|bring|£20|20 off/.test(q))return "Yes, you both get £20 off. The new student writes your name on the enrolment form when they join any course.";
+if(/friend|refer|bring|£20|20 off/.test(q))return "Yes. When a new student joins any course and writes your name on the enrolment form, you get £20 off your course.";
 var of=window.OFF&&OFF.on();
-if(/offer|discount|sale|new year|january/.test(q))return (of?"All our courses are 25% off until 31 January: B1 English is £149, B2 English for ILR is £187 and Life in the UK is £111. ":"")+"If you bring a new student, you both get £20 off.";
+if(/offer|discount|sale|new year|january/.test(q))return (of?"All our courses are 25% off until 31 January: B1 English is £149, B2 English for ILR is £187 and Life in the UK is £111. ":"")+"If you bring a new student, you get £20 off your course.";
 if(of&&/price|cost|fee|how much|pay|£/.test(q))return "Until 31 January, with 25% off: B1 English is £149 (normally £199), B2 English for ILR is £187 (normally £250) and Life in the UK is £111 (normally £149). You do not pay on the website. We email payment details after you enrol.";
 if(/price|cost|fee|how much|pay|£/.test(q))return "B1 English is £199 (20 live classes), B2 English for ILR is £250 (20 live classes), and the Life in the UK Test course is £149 (10 live classes). You do not pay on the website. We email payment details after you enrol.";
 if(/b2|ilr|2027|march|settle/.test(q))return "Many people who apply to settle from 26 March 2027 will need B2 speaking and listening. Some routes stay at B1, so check GOV.UK for yours. Our B2 course is 20 live classes. The free B2 test will show you where you stand.";
