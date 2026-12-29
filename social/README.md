@@ -6,7 +6,19 @@
 - `dictionary`: a dictionary page. Five or six entries in ABC order, `mark: true` on the funniest one. `from` and `to` are the first and last words.
 - `quiz`: a title, four options under 28 letters and a drawing. `answer` is 0 to 3 and shows a tick. For a REAL question use `"answer": -1`, so the answer is not given away, and put the answer in the notes for Sabbir.
 - `drawing` is a file in `social/funny/`. `chair` exists. Draw a new one as SVG in the same style: gold lines (#DDBF80, 4 wide), dark green fill (#1B4632), one brick red part (#A5463A), viewBox about 520x430.
-Jokes already used: small talk departures (weather, more weather, late bus, let's meet up, your feelings), the honest dictionary (chilly, not bad, pop round, quite good, right, sorry), saying sorry to a chair. Do not use them again.
+- `bingo`: 12 squares under 45 letters and three scores [range, funny name]. People count their own score.
+- `fill`: one sentence with `____` in it and up to three funny examples under 45 letters.
+
+## Interactive videos, 17 seconds, with music (since 29 December 2026)
+`node social/funny-video.js video.json out stills` draws test frames into `out/tmp`. Look at them, then run it again without `stills` to make the mp4. Copy one of `social/funny/video-guess.json`, `video-board.json` or `video-pause.json`.
+- `guess`: title under 60 letters, four options under 30 letters, a countdown, then the answer and a `reveal` line under 75 letters. Good for real questions and for silly ones.
+- `board`: four or five rows of [time, words under 14 letters, "On time", "ok", new status under 11 letters]. Every status changes at the end, and that is the joke.
+- `pause`: people press pause and get one of the `items`. Use 13 or 17 items, never a number that 2, 3 or 5 goes into, each under 40 letters.
+
+## What to make today
+`python3 social/today.py` gives the two ideas and the types for the day.
+
+Jokes already used: small talk departures (weather, more weather, late bus, let's meet up, your feelings), the honest dictionary (chilly, not bad, pop round, quite good, right, sorry), saying sorry to a chair, "How British have you become?" bingo, "I knew I lived in Britain when I", "I will bear it in mind", British summer plans, British excuses. Do not use them again.
 
 ## The older square pictures and the video
 Makes two 1080x1080 pictures and one vertical video of about 30 seconds from one file, `week.json`. No paid service. Not part of the website.
