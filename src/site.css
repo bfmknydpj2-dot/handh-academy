@@ -683,3 +683,8 @@ a.btn:focus-visible,#mn a.navcta:focus-visible{border-radius:99px}
 .tcard .tfig{border-radius:22px;overflow:hidden;border-bottom:0}
 .course .note{border-radius:20px}
 .qs summary::after,.car{border-width:0 1.75px 1.75px 0}
+/* The small arrows on "Show the words" match the ones in the questions list */
+.tr summary{list-style:none;display:inline-flex;align-items:center;gap:12px;padding:8px 0}
+.tr summary::-webkit-details-marker{display:none}
+.tr summary::after{content:"";width:8px;height:8px;border:solid var(--g);border-width:0 1.75px 1.75px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform var(--mid) var(--ease)}
+.tr[open] summary::after,.tr details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}

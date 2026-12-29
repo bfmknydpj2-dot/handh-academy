@@ -214,7 +214,7 @@ Object.assign(obj, {
   level: [440, 440, shade(220, 170) + P('M70 424V404Q70 392 84 392H356Q370 392 370 404V424Z', C.g) + P('M300 392H356Q370 392 370 404V424H300Z', C.ink) + P('M150 392Q158 340 146 300H294Q282 340 290 392Z', C.g) + P('M236 300H294Q282 340 290 392H250Q254 340 236 300Z', C.ink)
     + `<circle cx="220" cy="190" r="166" fill="${C.brass}"/><path d="M262 30A166 166 0 0 1 262 350A190 190 0 0 0 262 30Z" fill="#8E6D40"/><circle cx="220" cy="190" r="140" fill="${C.cream}"/>`
     + rep(17, (i) => { const a = (150 + i * 15) * Math.PI / 180, c = Math.cos(a), q = Math.sin(a), k = i % 4 ? 112 : 100; return L(`M${(220 + c * k).toFixed(1)} ${(190 + q * k).toFixed(1)}L${(220 + c * 124).toFixed(1)} ${(190 + q * 124).toFixed(1)}`, i > 8 ? C.red : C.g, i % 4 ? 5 : 8); })
-    + TX(158, 246, 62, 'B1', C.g) + TX(284, 246, 62, 'B2', C.red) + L('M206 208L270 96', C.ink, 9, 'stroke-linecap="round"') + `<circle cx="220" cy="184" r="17" fill="${C.ink}"/><circle cx="220" cy="184" r="7" fill="${C.gold}"/>` + R(176, 286, 88, 6, C.soft, 'rx="3"')],
+    + TX(168, 272, 50, 'B1', C.g) + TX(276, 272, 50, 'B2', C.red) + L('M206 208L270 96', C.ink, 9, 'stroke-linecap="round"') + `<circle cx="220" cy="184" r="17" fill="${C.ink}"/><circle cx="220" cy="184" r="7" fill="${C.gold}"/>` + R(196, 298, 48, 6, C.soft, 'rx="3"')],
   // a brass alarm clock
   planner: [440, 440, shade(220, 140) + P('M116 420L150 344L182 362L150 424H120Z', C.ink) + P('M324 420L290 344L258 362L290 424H320Z', C.ink) + L('M172 66Q220 14 268 66', C.brass, 11) + R(213, 84, 14, 34, C.ink) + RR(200, 74, 40, 18, 6, C.redD)
     + P('M62 146Q60 64 158 58Q176 58 180 74Z', C.red) + P('M378 146Q380 64 282 58Q264 58 260 74Z', C.redD) + L('M118 104L134 124M322 104L306 124', C.ink, 9) + clock(220, 246, 146, C.brass, C.cream, C.g) + `<path d="M220 100A146 146 0 0 1 220 392A146 146 0 0 0 310 246A146 146 0 0 0 220 100Z" fill="#8E6D40" opacity=".28"/>` + L('M220 246L276 262', C.red, 5, 'stroke-linecap="round"')],
@@ -279,7 +279,7 @@ const FQ = { k0: 'phonebox', bg: '#D5E1D7', sun: C.sun, r1: '#BFD1C4', r2: '#B3C
 Object.assign(scenes, {
   'tall-faq': () => street(600, 1500, { ...FQ, s: .8, w: 130, cx: 300, row: [142, 300, 458], f: 1, t: [], c: [[30, 1080, 110], [470, 1110, 96]], l: [], k: .75 }),
   'tall-con': () => street(600, 1700, { ...CT, s: .88, w: 130, cx: 420, f: 1, t: [[80, 1.05], [560, .9]], c: [[40, 1290, 110]], l: [230], k: .75 }),
-  'wide-faq': () => street(1200, 560, { ...FQ, s: .9, w: 130, cx: 905, row: [728, 905, 1082], f: .9, t: [], c: [[610, 84, 120], [1070, 64, 110]], l: [604], k: 1 }),
+  'wide-faq': () => street(1200, 560, { ...FQ, s: .9, w: 130, cx: 905, row: [728, 905, 1082], f: .9, t: [], c: [[610, 84, 120], [1070, 64, 110]], l: [], k: 1 }),
   'wide-con': () => street(1200, 560, { ...CT, s: .98, w: 130, cx: 905, f: .9, t: [[1090, 1.35], [700, .95]], c: [[660, 100, 120], [1050, 60, 110]], l: [770], k: 1 }),
 });
 
