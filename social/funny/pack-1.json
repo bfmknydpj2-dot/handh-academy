@@ -1,0 +1,342 @@
+[
+ {
+  "name": "post-01-road-sign",
+  "type": "sign",
+  "style": "road",
+  "title": "Learning English",
+  "rows": [
+   [
+    "Hello",
+    "1"
+   ],
+   [
+    "B1 English",
+    "20"
+   ],
+   [
+    "B2 English",
+    "40"
+   ],
+   [
+    "Phone calls",
+    "95"
+   ],
+   [
+    "Jokes",
+    "160"
+   ],
+   [
+    "Station announcements",
+    "9,999"
+   ]
+  ]
+ },
+ {
+  "name": "post-02-henry",
+  "type": "board",
+  "title": "Henry VIII’s wives are now departing",
+  "head": "Platform VIII",
+  "clock": "1547",
+  "rows": [
+   [
+    "1509",
+    "C. of Aragon",
+    "Cancelled",
+    "no"
+   ],
+   [
+    "1533",
+    "Anne Boleyn",
+    "Cut short",
+    "no"
+   ],
+   [
+    "1536",
+    "Jane Seymour",
+    "Ended"
+   ],
+   [
+    "1540",
+    "Anne of Cleves",
+    "Refunded"
+   ],
+   [
+    "1540",
+    "C. Howard",
+    "Cut short",
+    "no"
+   ],
+   [
+    "1543",
+    "Catherine Parr",
+    "Survived"
+   ]
+  ],
+  "note": "Please mind the gap between marriages."
+ },
+ {
+  "name": "post-03-landlord",
+  "type": "chat",
+  "who": "Landlord",
+  "status": "last seen in 2019",
+  "messages": [
+   [
+    "me",
+    "Hello, the heating has been broken since Monday. Could you send someone, please?"
+   ],
+   [
+    "them",
+    "Have you tried a jumper?"
+   ],
+   [
+    "me",
+    "I am wearing four."
+   ],
+   [
+    "them",
+    "Lovely. Which colour?"
+   ],
+   [
+    "me",
+    "Blue. So are my hands."
+   ],
+   [
+    "them",
+    "Ha ha 👍 I’ll look into it"
+   ]
+  ]
+ },
+ {
+  "name": "post-04-look",
+  "type": "dictionary",
+  "title": "One verb, no mercy",
+  "from": "look after",
+  "to": "look up to",
+  "page": "312",
+  "entries": [
+   {
+    "word": "look after",
+    "kind": "phr. v.",
+    "text": "To take care of someone."
+   },
+   {
+    "word": "look down on",
+    "kind": "phr. v.",
+    "text": "To think you are better. No stairs needed."
+   },
+   {
+    "word": "look into",
+    "kind": "phr. v.",
+    "text": "To investigate. In emails: goodbye forever.",
+    "mark": true
+   },
+   {
+    "word": "look out",
+    "kind": "phr. v.",
+    "text": "Danger! By now, too late."
+   },
+   {
+    "word": "look up",
+    "kind": "phr. v.",
+    "text": "To find in a dictionary. You are doing it."
+   },
+   {
+    "word": "look up to",
+    "kind": "phr. v.",
+    "text": "To admire. The person can be very short."
+   }
+  ]
+ },
+ {
+  "name": "post-05-biscuit",
+  "type": "quiz",
+  "title": "One biscuit is left at work. What happens next?",
+  "drawing": "biscuit",
+  "options": [
+   "Somebody eats it",
+   "Somebody cuts it in half",
+   "Somebody halves the half",
+   "It is now crumbs. Nobody ate it."
+  ],
+  "answer": 3
+ },
+ {
+  "name": "post-06-thinking",
+  "type": "bingo",
+  "title": "B2 bingo: buying time while your brain loads",
+  "cells": [
+   "That’s a good question",
+   "Let me think",
+   "It depends",
+   "How can I put this?",
+   "To be honest",
+   "Well…",
+   "I’ve never thought about that",
+   "If I had to choose",
+   "What I mean is",
+   "On the other hand",
+   "As far as I know",
+   "Could you say that again, please?"
+  ],
+  "scores": [
+   [
+    "0 to 3",
+    "Too fast. Breathe."
+   ],
+   [
+    "4 to 8",
+    "Nobody noticed"
+   ],
+   [
+    "9 to 12",
+    "Ready for TV"
+   ]
+  ]
+ },
+ {
+  "name": "post-07-perfect",
+  "type": "fill",
+  "title": "My English was perfect until ____.",
+  "examples": [
+   "the phone rang",
+   "someone asked me to spell my surname",
+   "someone gave me directions"
+  ]
+ },
+ {
+  "name": "post-08-first-year",
+  "type": "receipt",
+  "title": "Your first year in Britain",
+  "sub": "Thank you for staying",
+  "items": [
+   [
+    "Umbrellas bought",
+    "6"
+   ],
+   [
+    "Umbrellas left",
+    "0"
+   ],
+   [
+    "Said “sorry”",
+    "4,812"
+   ],
+   [
+    "Was your fault",
+    "3"
+   ],
+   [
+    "Tea accepted",
+    "365"
+   ],
+   [
+    "Tea wanted",
+    "41"
+   ],
+   [
+    "Bags for life",
+    "29"
+   ]
+  ],
+  "total": "ONE OF US",
+  "thanks": "No refunds. Sorry."
+ },
+ {
+  "name": "post-09-quiet",
+  "type": "sign",
+  "title": "Quiet carriage",
+  "lines": [
+   "No phone calls",
+   "No loud music",
+   "No crisps with corners",
+   "No life stories",
+   "Tutting is allowed"
+  ]
+ },
+ {
+  "name": "post-10-emails",
+  "type": "dictionary",
+  "title": "Work emails, translated",
+  "from": "as per",
+  "to": "thanks",
+  "page": "88",
+  "entries": [
+   {
+    "word": "as per my last email",
+    "kind": "phrase",
+    "text": "You did not read it."
+   },
+   {
+    "word": "gentle reminder",
+    "kind": "noun",
+    "text": "It is not gentle."
+   },
+   {
+    "word": "kind regards",
+    "kind": "ending",
+    "text": "We are fine."
+   },
+   {
+    "word": "noted",
+    "kind": "adj.",
+    "text": "I will remember this in ten years."
+   },
+   {
+    "word": "regards",
+    "kind": "ending",
+    "text": "We are no longer fine.",
+    "mark": true
+   },
+   {
+    "word": "thanks in advance",
+    "kind": "phrase",
+    "text": "You have no choice."
+   }
+  ]
+ },
+ {
+  "name": "post-11-definitely",
+  "type": "quiz",
+  "title": "“I will ____ be there!” Pick the right word.",
+  "drawing": "pencil",
+  "options": [
+   "definately",
+   "definitly",
+   "definitely",
+   "defiantly"
+  ],
+  "answer": -1
+ },
+ {
+  "name": "post-12-friend",
+  "type": "chat",
+  "who": "Your British friend",
+  "status": "online, making tea",
+  "messages": [
+   [
+    "me",
+    "What does “no offence” mean?"
+   ],
+   [
+    "them",
+    "Some offence is coming"
+   ],
+   [
+    "me",
+    "And “with all due respect”?"
+   ],
+   [
+    "them",
+    "There is no respect left"
+   ],
+   [
+    "me",
+    "And “I’m sure it’s fine”?"
+   ],
+   [
+    "them",
+    "Leave the building"
+   ]
+  ]
+ }
+]

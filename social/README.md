@@ -9,6 +9,11 @@
 - `bingo`: 12 squares under 45 letters and three scores [range, funny name]. People count their own score.
 - `fill`: one sentence with `____` in it and up to three funny examples under 45 letters.
 
+- `sign`: `"style": "road"` is a road sign with six rows of [place, miles], the last one is the joke. Without a style it is a screwed-on notice with a short title and four or five `lines`, the last one in gold is the joke.
+- `chat`: a phone chat. `who`, `status`, and six messages of ["me" or "them", words]. The learner ("me") is polite and clever.
+- `receipt`: seven items of [words, number], a `total` and a `thanks` line.
+More drawings for `quiz`: `biscuit`, `pencil`. See `social/funny/pack-1.json` for good examples of every type.
+
 ## Interactive videos, 17 seconds, with music (since 29 December 2026)
 `node social/funny-video.js video.json out stills` draws test frames into `out/tmp`. Look at them, then run it again without `stills` to make the mp4. Copy one of `social/funny/video-guess.json`, `video-board.json` or `video-pause.json`.
 - `guess`: title under 60 letters, four options under 30 letters, a countdown, then the answer and a `reveal` line under 75 letters. Good for real questions and for silly ones.
@@ -18,7 +23,7 @@
 ## What to make today
 `python3 social/today.py` gives the two ideas and the types for the day.
 
-Jokes already used: small talk departures (weather, more weather, late bus, let's meet up, your feelings), the honest dictionary (chilly, not bad, pop round, quite good, right, sorry), saying sorry to a chair, "How British have you become?" bingo, "I knew I lived in Britain when I", "I will bear it in mind", British summer plans, British excuses. Do not use them again.
+Jokes already used: small talk departures (weather, more weather, late bus, let's meet up, your feelings), the honest dictionary (chilly, not bad, pop round, quite good, right, sorry), saying sorry to a chair, "How British have you become?" bingo, "I knew I lived in Britain when I", "I will bear it in mind", British summer plans, British excuses, everything in `pack-1.json`, fake British events (speed queueing), silly opinions to defend, tonight's study plan. Do not use them again.
 
 ## The older square pictures and the video
 Makes two 1080x1080 pictures and one vertical video of about 30 seconds from one file, `week.json`. No paid service. Not part of the website.
