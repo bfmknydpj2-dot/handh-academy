@@ -1,0 +1,10 @@
+{
+  "about": "Price offer. It switches on and off by itself. from and to are UK time (January is GMT). Normal prices show at all other times.",
+  "from": "2027-01-01T00:00:00Z",
+  "to": "2027-02-01T00:00:00Z",
+  "tag": "January offer",
+  "prices": { "£199": "£149", "£250": "£187", "£149": "£111" },
+  "bar": "<b>New Year offer:</b> 25% off every course until 31 January. <a href=\"/prices\">See prices</a>",
+  "barOn": ["home", "courses", "b1-english", "b2-english-ilr", "life-in-the-uk"],
+  "ticket": "<section class=\"tk ny-only\" aria-label=\"New Year offer\"><p class=\"tka\"><b>25%</b> off</p><div class=\"tkb\"><h2>New Year offer</h2><p>25% off every course when you send us your details between 1 and 31 January 2027.</p></div></section>"
+}

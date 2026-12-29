@@ -747,3 +747,19 @@ a.btn:focus-visible,#mn a.navcta:focus-visible{border-radius:99px}
 @media(max-width:1099px),(pointer:coarse){.soft .pm input[type=range]{height:44px;margin:-11px 0}}
 @media(max-width:359px){.start{padding:22px 18px}}
 .nx.pl{display:block}
+
+/* Offers. "ny" is on <html> only while the dates in offer.json are running. */
+html:not(.ny) .ny-only,html.ny .ny-off{display:none!important}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nyb{margin:0;padding:11px var(--gut);background:#F1E4C6;color:#19201C;text-align:center;font-size:var(--t3);line-height:1.45;text-wrap:balance}.nyb b{font-weight:600}.nyb a{color:var(--g);font-weight:500;white-space:nowrap}
+.fee .p .ny-only,.pk .p .ny-only,dd .ny-only{display:inline-flex;align-items:baseline;gap:.4em;color:inherit;white-space:nowrap}.fee .p .ny-off{color:inherit}
+.fee .p span span,.pk .p span span{display:inline;color:inherit}
+.fee .p s,.pk .p s,dd s,.price s{font:400 var(--t3)/1 "DM Sans",system-ui,sans-serif;color:#545750;letter-spacing:0;text-decoration-thickness:1.5px}
+.fee .nw,.pk .nw{color:#A5463A}dd .nw{font-weight:600}
+/* A ticket: two holes punched where the stub tears off */
+.tk{--c:150px;--h:11px;display:grid;grid-template-columns:var(--c) 1fr;margin:30px 0 0;background:#F1E4C6;border-radius:18px;-webkit-mask:radial-gradient(circle at var(--c) 0,#0000 var(--h),#000 calc(var(--h) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at var(--c) 100%,#0000 var(--h),#000 calc(var(--h) + .5px)) bottom/100% 51% no-repeat;mask:radial-gradient(circle at var(--c) 0,#0000 var(--h),#000 calc(var(--h) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at var(--c) 100%,#0000 var(--h),#000 calc(var(--h) + .5px)) bottom/100% 51% no-repeat}
+.tk.gr{background:#DCE7DF;margin-top:44px;scroll-margin-top:24px}
+.tka{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 8px;border-right:2px dashed rgba(27,67,50,.32);font:500 var(--t5)/1.1 Cabin,system-ui,sans-serif;color:#19201C}.tka b{font-weight:500;font-size:2.7rem;line-height:1;letter-spacing:-.02em;color:#A5463A}.tk.gr .tka b{color:var(--g)}
+.tkb{padding:24px 30px 24px 28px}.tkb h2{margin:0 0 6px;font-size:var(--t6)}.tkb p{margin:0;max-width:62ch;line-height:1.55}.tkb .sm{margin-top:8px;font-size:var(--t2);color:#3B3F39}
+.tk+.fee{margin-top:26px}
+@media(max-width:599px){.tk{--c:104px;--h:9px}.tka b{font-size:2rem}.tka{font-size:var(--t4)}.tkb{padding:20px 18px 20px 20px}.pk .p .ny-only{flex-direction:column;align-items:flex-end;gap:5px}}

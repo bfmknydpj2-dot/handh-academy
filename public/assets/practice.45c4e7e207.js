@@ -3,6 +3,9 @@ var BANK={"b1":{"G":[["I ___ to the gym every Monday.","go","going","goes","gone
 var MAIL="info@handhacademy.com";
 var ENQUIRY_ENDPOINT="/api/enquiry"; 
 var Z={b1:{n:"B1 English",t:"B1 · Intermediate",p:"£199",c:"20 classes"},b2:{n:"B2 English for ILR",t:"B2 · Upper-intermediate",p:"£250",c:"20 classes"},uk:{n:"Life in the UK Test",t:"Citizenship · Settlement",p:"£149",c:"10 classes"}};
+/* The January offer: the prices and dates are in src/offer.json. */
+function px(c){return window.OFF&&OFF.on()?OFF.p[Z[c].p]||Z[c].p:Z[c].p}
+function pt(c){return px(c)!=Z[c].p?px(c)+" ("+OFF.tag+")":Z[c].p}
 var cur="b2",Qs=[],i=0,sc=0,U={},lvl="";
 function sh(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
 /* The question bank (BANK) comes from src/bank. Every question has a kind, and each browser remembers what it has shown,
@@ -47,7 +50,7 @@ $("rt").onclick=function(e){e.preventDefault();start();$("box").scrollIntoView()
 $("en").onclick=function(){panels("sf");$("fh").textContent="Enrol: "+Z[cur].n+" ("+Z[cur].c+", "+Z[cur].p+")";$("fn").value=U.n;$("fe").value=U.e;$("box").scrollIntoView()};
 $("fs").onclick=async function(){var n=$("fn").value.trim(),e=$("fe").value.trim(),p=$("fp").value.trim();if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)||!p){$("fx").textContent="Please complete your name, a valid email address and phone number.";mark([["fn",n],["fe",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)],["fp",p]]);return}
 if($("hp")&&$("hp").value)return;
-var notes=$("fm").value.trim();var d={name:n,email:e,phone:p,notes:notes,course:Z[cur].n,classes:Z[cur].c,price:Z[cur].p,practiceResult:lvl,score:String(sc)};
+var notes=$("fm").value.trim();var d={name:n,email:e,phone:p,notes:notes,course:Z[cur].n,classes:Z[cur].c,price:pt(cur),practiceResult:lvl,score:String(sc)};
 var btn=$("fs");btn.disabled=true;btn.textContent="Sending…";$("fx").textContent="";
 var res=await sendEnquiry(d);btn.disabled=false;btn.textContent="Send enquiry";
 if(res==="sent"){panels("sd");$("sdg").textContent="Dear "+n+",";$("sdp").textContent="Thank you for your interest in H&H Academy. We have received your enquiry about our "+Z[cur].n+" course.";["fn","fe","fp","fm"].forEach(function(x){$(x).value=""});$("box").scrollIntoView({block:"center"});$("sdh").focus({preventScroll:true});return}
@@ -66,7 +69,7 @@ $("ef").onsubmit=async function(v){v.preventDefault();var X=$("n7"),c=document.q
 if(!c){X.textContent="Please choose a course.";document.querySelector("input[name=ec]").focus();return}
 if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)||!p){X.textContent="Please complete your name, a valid email address and phone number.";mark([["n1",n],["n2",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)],["n3",p]]);return}
 if($("n5").value)return;
-var z=Z[c.value],b=$("n6");b.disabled=true;b.textContent="Sending…";var res=await sendEnquiry({name:n,email:e,phone:p,notes:$("n4").value.trim(),course:z.n,classes:z.c,price:z.p,practiceResult:"",score:""});b.disabled=false;b.textContent="Send my details";
+var z=Z[c.value],b=$("n6");b.disabled=true;b.textContent="Sending…";var res=await sendEnquiry({name:n,email:e,phone:p,notes:($("n12").value.trim()?"Sent by: "+$("n12").value.trim().slice(0,100)+". ":"")+$("n4").value.trim(),course:z.n,classes:z.c,price:pt(c.value),practiceResult:"",score:""});b.disabled=false;b.textContent="Send my details";
 if(res==="sent"){$("ef").hidden=true;$("n8").hidden=false;$("n10").textContent="Dear "+n+",";$("n11").textContent="Thank you for your interest in H&H Academy. We have received your enquiry about our "+z.n+" course.";$("ebox").scrollIntoView({block:"center"});$("n9").focus({preventScroll:true})}
 else if(res&&res.error)emailErr(res,"n2","n7","n6");
 else X.textContent="We could not send your details just now. Please try again, or email "+MAIL+"."};
@@ -106,7 +109,7 @@ mk("p","tag",g==2?"Check your visa first":"Likely fit",h);mk("p","",why,h);
 if(lv=="b1"&&sp==1)mk("p","","You sound confident. If your route needs B2, look at the B2 course too.",h);
 if(lv=="b2"&&sp==0)mk("p","","B2 is a step up from everyday conversation. Try the free B2 test to see how it feels.",h);
 if(!lv&&g!=2)["b1","b2"].forEach(function(c){mk("button","btn o","Take the free "+Z[c].n+" test",h).onclick=function(){location.href="/free-level-test?course="+c}});
-L.forEach(function(c){var r=mk("div","row","",h);r.style.gridTemplateColumns="1fr auto";var d=mk("div","","",r);mk("h3","",Z[c].n,d);mk("p","",Z[c].c+", live online",d);var p=mk("div","","",r);p.style.textAlign="right";mk("p","price",Z[c].p,p);mk("a","btn","Enrol",p).href="/enrolment-information?course="+c;mk("a","aft","or take the free test",p).href="/free-level-test?course="+c});L.length&&h.classList.add("done");
+L.forEach(function(c){var r=mk("div","row","",h);r.style.gridTemplateColumns="1fr auto";var d=mk("div","","",r);mk("h3","",Z[c].n,d);mk("p","",Z[c].c+", live online",d);var p=mk("div","","",r);p.style.textAlign="right";var pr=mk("p","price",px(c),p);if(px(c)!=Z[c].p){var o=document.createElement("s");o.textContent=Z[c].p;pr.prepend(o," ")}mk("a","btn","Enrol",p).href="/enrolment-information?course="+c;mk("a","aft","or take the free test",p).href="/free-level-test?course="+c});L.length&&h.classList.add("done");
 if(L.length==2)mk("p","","Both together: £"+(parseInt(Z[L[0]].p.slice(1))+parseInt(Z[L[1]].p.slice(1)))+".",h);
 if((u==2&&g<2)||(g==3&&u>0))mk("p","","The Life in the UK test is often required for settlement and citizenship. Check GOV.UK for your route.",h);
 mk("p","","General guidance, not immigration advice. Check GOV.UK for your own route. Prices may change.",h).style.color="var(--muted)";

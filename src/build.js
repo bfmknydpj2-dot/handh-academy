@@ -78,6 +78,10 @@ function schema(id, p) {
 
 // Links saved or shared before the site had separate pages, such as /#prices.
 const oldLinks = `<script>(function(){var h=location.hash.slice(1);if(h==="home"||${JSON.stringify(ids.filter((i) => i !== 'home'))}.indexOf(h)>-1)location.replace(h==="home"?"/":"/"+h)})()</script>\n`;
+// A price offer that switches itself on and off (src/offer.json). Both prices are in the page; the class "ny" on <html> picks one.
+const offer = JSON.parse(read('offer.json'));
+const offerScript = `<script>window.OFF={p:${JSON.stringify(offer.prices)},tag:${JSON.stringify(offer.tag)},on:function(){var t=Date.now();return t>=${Date.parse(offer.from)}&&t<${Date.parse(offer.to)}}};if(OFF.on())document.documentElement.className="ny"</script>\n`;
+const priced = (html) => html.replace(/(<(p|span) class="p">|<dt>Price<\/dt><dd>)(£\d+)</g, (m, open, tag, p) => `${open}<span class="ny-off">${p}</span><span class="ny-only"><s><span class="vh">Normal price </span>${p}</s> <span class="nw"><span class="vh">Offer price </span>${offer.prices[p]}</span></span><`);
 const header = read('header.html').trim(), footer = read('footer.html').trim(), chat = read('chat.html').trim();
 
 function render(id, p, body) {
@@ -97,9 +101,9 @@ ${p.noindex ? '' : `<link rel="canonical" href="${address}">\n`}<meta name="them
 <link rel="stylesheet" href="${fonts}">
 <script>document.fonts&&document.fonts.forEach(function(f){f.load()})</script>
 <link rel="stylesheet" href="${css}">
-${p.noindex ? '' : schema(id, p) + '\n'}<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/downloads/*"}}]},"eagerness":"moderate"}]}</script>
+${offerScript}${p.noindex ? '' : schema(id, p) + '\n'}<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/downloads/*"}}]},"eagerness":"moderate"}]}</script>
 </head><body>
-${nav}
+${nav}${offer.barOn.includes(id) ? `\n<p class="nyb ny-only">${offer.bar}</p>` : ''}
 <main class="w" id="main" tabindex="-1">
 <div class="pg on" id="pg-${id}">${body.trim()}</div>
 </main>
@@ -112,7 +116,7 @@ ${chat}
 
 for (const id of ids) {
   const body = read(`pages/${id}.html`).replace('<div id="team"></div>', team).replace('<!--checks-->', checksHtml).replace('<!--sheets-->', sheetsHtml);
-  fs.writeFileSync(path.join(OUT, id === 'home' ? 'index.html' : id + '.html'), stamp(render(id, pages[id], body)));
+  fs.writeFileSync(path.join(OUT, id === 'home' ? 'index.html' : id + '.html'), stamp(render(id, pages[id], priced(body).replace('<!--ticket-->', offer.ticket))));
 }
 const lost = '<article><div class="ptop sage"><h1>We cannot find that page</h1><p class="lead">The link may be old or mistyped. Try one of these instead.</p></div><div class="cta"><a class="btn" href="/">Go to the home page</a><a class="btn o" href="/courses">See our courses</a></div></article>';
 fs.writeFileSync(path.join(OUT, '404.html'), stamp(render('404', { title: 'Page not found | H&H Academy', description: 'This page does not exist.', noindex: true }, lost)));
