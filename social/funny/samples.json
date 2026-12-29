@@ -1,0 +1,94 @@
+[
+ {
+  "name": "funny-1-departures",
+  "type": "board",
+  "title": "The next British conversation departs in 2 minutes",
+  "head": "Small talk",
+  "clock": "08:58",
+  "rows": [
+   [
+    "09:00",
+    "The weather",
+    "On time"
+   ],
+   [
+    "09:02",
+    "More weather",
+    "On time"
+   ],
+   [
+    "09:05",
+    "The late bus",
+    "Delayed",
+    "late"
+   ],
+   [
+    "09:09",
+    "“Let’s meet up”",
+    "Cancelled",
+    "no"
+   ],
+   [
+    "09:12",
+    "Your feelings",
+    "Cancelled",
+    "no"
+   ]
+  ],
+  "note": "Please stand behind the yellow line and say “can’t complain”."
+ },
+ {
+  "name": "funny-2-dictionary",
+  "type": "dictionary",
+  "title": "British English, honestly",
+  "from": "chilly",
+  "to": "sorry",
+  "page": "247",
+  "entries": [
+   {
+    "word": "chilly",
+    "kind": "adj.",
+    "text": "I cannot feel my face."
+   },
+   {
+    "word": "not bad",
+    "kind": "phrase",
+    "text": "Excellent. The highest praise available."
+   },
+   {
+    "word": "pop round",
+    "kind": "verb",
+    "text": "To visit for five minutes. <span class=x>See also:</span> four hours."
+   },
+   {
+    "word": "quite good",
+    "kind": "phrase",
+    "text": "Nobody knows. Not even the person who said it."
+   },
+   {
+    "word": "right",
+    "kind": "exclam.",
+    "text": "(said while slapping both knees) I am leaving now.",
+    "mark": true
+   },
+   {
+    "word": "sorry",
+    "kind": "exclam.",
+    "text": "<b>1</b> Excuse me. <b>2</b> Please move. <b>3</b> This is your fault."
+   }
+  ]
+ },
+ {
+  "name": "funny-3-chair",
+  "type": "quiz",
+  "title": "You walk into a chair. What do you say?",
+  "drawing": "chair",
+  "options": [
+   "Sorry",
+   "Oh, sorry",
+   "So sorry, my fault",
+   "All of them, to the chair"
+  ],
+  "answer": 3
+ }
+]
