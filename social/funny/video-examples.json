@@ -1,0 +1,226 @@
+[
+ {
+  "name": "meme-fun-alright",
+  "type": "mug",
+  "theme": "brick",
+  "tune": 0,
+  "title": "POV: a British person asks “You alright?”",
+  "scenes": [
+   {
+    "say": "You start telling them the truth",
+    "face": "happy"
+   },
+   {
+    "say": "They are still walking",
+    "face": "side"
+   },
+   {
+    "say": "You are still talking",
+    "face": "sweat"
+   },
+   {
+    "say": "It was never a question",
+    "face": "dead",
+    "zoom": true
+   }
+  ]
+ },
+ {
+  "name": "meme-fun-means",
+  "type": "means",
+  "theme": "night",
+  "tune": 3,
+  "title": "English to English translation",
+  "pairs": [
+   [
+    "It’s only five minutes away",
+    "Bring food and water"
+   ],
+   [
+    "I’ll be there in a sec",
+    "I am in the shower"
+   ],
+   [
+    "We’re nearly ready",
+    "We have found one shoe"
+   ],
+   [
+    "Shall I put the kettle on?",
+    "I have bad news"
+   ]
+  ]
+ },
+ {
+  "name": "meme-fun-search",
+  "type": "search",
+  "theme": "brick",
+  "tune": 0,
+  "title": "What Britain is really searching for",
+  "query": "is it rude to",
+  "results": [
+   "leave without saying goodbye",
+   "<b>say goodbye for 45 minutes</b>",
+   "eat the last biscuit",
+   "<b>hide the last biscuit</b>",
+   "<b>be the biscuit</b>"
+  ]
+ },
+ {
+  "name": "meme-study-brain",
+  "type": "bars",
+  "theme": "cream",
+  "tune": 1,
+  "title": "My brain in the B2 speaking test",
+  "bars": [
+   [
+    "Grammar",
+    9
+   ],
+   [
+    "New words",
+    14
+   ],
+   [
+    "“What do I do with my hands?”",
+    62
+   ],
+   [
+    "Song from 2009",
+    100
+   ]
+  ]
+ },
+ {
+  "name": "meme-study-chat",
+  "type": "chat",
+  "theme": "night",
+  "tune": 2,
+  "title": "When your friend asks for one word",
+  "who": "Your friend",
+  "status": "has one quick question",
+  "messages": [
+   [
+    "them",
+    "What does “get” mean?"
+   ],
+   [
+    "me",
+    "How long have you got?"
+   ],
+   [
+    "them",
+    "Got?"
+   ],
+   [
+    "me",
+    "That is also “get”"
+   ],
+   [
+    "them",
+    "I don’t get it"
+   ],
+   [
+    "me",
+    "You just did"
+   ]
+  ]
+ },
+ {
+  "name": "meme-study-phone",
+  "type": "mug",
+  "theme": "green",
+  "tune": 2,
+  "title": "POV: the phone rings, and it’s in English",
+  "scenes": [
+   {
+    "say": "“Hello?” Perfect. Very professional.",
+    "face": "smug"
+   },
+   {
+    "say": "They speak at 400 words a minute",
+    "face": "sweat"
+   },
+   {
+    "say": "You say “yes” to everything",
+    "face": "happy"
+   },
+   {
+    "say": "You now own a boat",
+    "face": "shock",
+    "zoom": true
+   }
+  ]
+ },
+ {
+  "name": "daily-video-guess",
+  "type": "guess",
+  "title": "A British person says “I’ll bear it in mind”. What will happen?",
+  "options": [
+   "They will think about it",
+   "They will call you back",
+   "They will do it tomorrow",
+   "Nothing. Ever."
+  ],
+  "answer": 3,
+  "reveal": "Sorry. It was over before you finished the sentence."
+ },
+ {
+  "name": "daily-video-board",
+  "type": "board",
+  "title": "The British summer is now arriving",
+  "head": "Summer plans",
+  "clock": "12:00",
+  "rows": [
+   [
+    "12:00",
+    "Barbecue",
+    "On time",
+    "ok",
+    "Indoors"
+   ],
+   [
+    "12:20",
+    "Sun cream",
+    "On time",
+    "ok",
+    "Umbrella"
+   ],
+   [
+    "12:45",
+    "Picnic",
+    "On time",
+    "ok",
+    "In the car"
+   ],
+   [
+    "13:00",
+    "Shorts",
+    "On time",
+    "ok",
+    "Regret"
+   ]
+  ],
+  "note": "We are sorry for any sunshine this may have caused."
+ },
+ {
+  "name": "daily-video-pause",
+  "type": "pause",
+  "title": "Which British excuse are you using today?",
+  "label": "Today you will say",
+  "items": [
+   "My phone was on silent",
+   "I was just about to message you",
+   "The trains were a nightmare",
+   "I thought it was Thursday",
+   "I’ve only just seen this",
+   "I’m five minutes away",
+   "It went to my junk mail",
+   "The kettle had just boiled",
+   "I had to wait in for a parcel",
+   "I couldn’t find a parking space",
+   "It looked like rain",
+   "I’d already put my pyjamas on",
+   "The bus drove straight past me"
+  ]
+ }
+]

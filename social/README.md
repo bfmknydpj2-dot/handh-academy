@@ -1,4 +1,19 @@
-# Weekly social posts
+# Daily social videos
+
+THE JOB SINCE 30 DECEMBER 2026: two meme videos a day, for Facebook and Instagram. Start with `python3 social/today.py`.
+Make a video: `node social/funny-video.js video.json out stills`, look at `out/tmp/still-*.jpg`, then run it again without `stills`. It prints `layout ok` or `FIX:`.
+Every file has `name`, `type`, `title`, `theme` (green, brick, night, cream) and `tune` (0 to 3). All are 1080x1920 and 17 seconds, with our own music and sounds. `social/funny/video-examples.json` has a good example of every type.
+
+- `mug`: our own character, a mug of tea with a face. Title under 45 letters. Exactly four `scenes` of {say, face}, each `say` under 34 letters. The last one has `"zoom": true` and is the joke. Faces: calm, happy, smug, side (looking away), sweat, shock, dead, cry.
+- `means`: four `pairs` of [what they say, what they mean], each under 34 letters. `left` and `right` change the two small labels.
+- `chat`: `who`, `status` and six `messages` of ["me" or "them", words]. Under 34 letters each is best. The last one is the joke.
+- `bars`: four `bars` of [label under 28 letters, number]. The last bar is the joke. `unit` changes the % sign. The mug reacts underneath. `faces` can change its five faces.
+- `search`: `query` under 22 letters and four or five `results` under 34 letters, stranger each time.
+- `guess`: title, four `options` under 30 letters, `answer` 0 to 3, and a `reveal` line under 75 letters. Works for silly and real questions.
+- `board`: a station board. Four or five `rows` of [time, words under 14 letters, "On time", "ok", new status under 11 letters], with `head`, `clock` and `note`.
+- `pause`: people press pause to get one of 13 or 17 `items` under 40 letters.
+
+# Older picture posts
 
 ## Funny pictures (the main style since 29 December 2026)
 `node social/funny.js posts.json out` makes one 1080x1350 picture for each post, in green, gold and cream. Copy `social/funny/samples.json` and change the words. It prints `ok` or `FIX:` for each picture. Fix every FIX, then look at the picture yourself.
@@ -23,7 +38,7 @@ More drawings for `quiz`: `biscuit`, `pencil`. See `social/funny/pack-1.json` fo
 ## What to make today
 `python3 social/today.py` gives the two ideas and the types for the day.
 
-Jokes already used: small talk departures (weather, more weather, late bus, let's meet up, your feelings), the honest dictionary (chilly, not bad, pop round, quite good, right, sorry), saying sorry to a chair, "How British have you become?" bingo, "I knew I lived in Britain when I", "I will bear it in mind", British summer plans, British excuses, everything in `pack-1.json`, fake British events (speed queueing), silly opinions to defend, tonight's study plan. Do not use them again.
+Jokes already used: small talk departures (weather, more weather, late bus, let's meet up, your feelings), the honest dictionary (chilly, not bad, pop round, quite good, right, sorry), saying sorry to a chair, "How British have you become?" bingo, "I knew I lived in Britain when I", "I will bear it in mind", British summer plans, British excuses, everything in `pack-1.json`, fake British events (speed queueing), silly opinions to defend, tonight's study plan, everything in `video-examples.json`. Do not use them again.
 
 ## The older square pictures and the video
 Makes two 1080x1080 pictures and one vertical video of about 30 seconds from one file, `week.json`. No paid service. Not part of the website.
