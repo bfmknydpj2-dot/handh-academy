@@ -664,3 +664,22 @@ a.btn:focus-visible,#mn a.navcta:focus-visible{border-radius:99px}
 /* For people who ask their device for less movement: colours still respond, nothing travels */
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;scroll-behavior:auto!important}.btn:active:not(:disabled),#mb:active,#ab:active,.pb:active,.gcard:hover,#mn a.navcta:active{transform:none}.ddm,.skip,.gcard,#mn>a::after,.dt::after,.car,.btn::after,.qs summary::after{transition-duration:.01ms!important;transition-delay:0s!important}}
 @media print{.skip{display:none}}
+
+/* Pictures. Every object stands on something, is lit from the left and sits on a flat colour from the set.
+   Corners: 24 for scenes, 22 for cards, 16 for small tiles. */
+.tl img{box-sizing:border-box;border-radius:16px;padding:9px;background:#DCE7DF;object-fit:contain}
+.tl:nth-of-type(4n+2) img{background:#F1E4C6}.tl:nth-of-type(4n+3) img{background:#D3E2EA}.tl:nth-of-type(4n) img{background:#F1DBCF}
+@media(max-width:699px){.tl.cp{grid-template-columns:72px 1fr!important}.tl img{width:72px;height:72px;padding:7px}}
+@media(min-width:700px){.tl.cp{grid-template-columns:96px 1fr auto!important}.tl img{width:96px;height:96px}}
+.gcard img{object-fit:contain}
+/* Page tops: one object, standing on the lower edge of the band */
+.pta{float:right;width:100px;height:auto;margin:-4px -4px 0 14px;shape-outside:inset(0 round 8px)}
+.ptop:has(.pta)::after{content:"";display:block;clear:both}
+@media(min-width:600px){.pta{width:150px;margin-left:28px}}
+@media(min-width:900px){.pta{float:none;position:absolute;margin:0;bottom:-7px;right:max(24px,calc(50vw - 516px));width:auto;height:min(230px,calc(100% - 44px))}.ptop:has(.pta) .lead,.ptop:has(.pta) h1{max-width:min(36em,calc(100% - 300px))}
+.gtop{align-items:end}.gtop img{width:auto;height:216px;justify-self:end;margin-bottom:-59px}}
+@media(min-width:1080px){.scn{border-radius:24px}}
+@media(min-width:900px){.ob a{border-radius:22px}}
+.tcard .tfig{border-radius:22px;overflow:hidden;border-bottom:0}
+.course .note{border-radius:20px}
+.qs summary::after,.car{border-width:0 1.75px 1.75px 0}
