@@ -80,8 +80,8 @@ function schema(id, p) {
 const oldLinks = `<script>(function(){var h=location.hash.slice(1);if(h==="home"||${JSON.stringify(ids.filter((i) => i !== 'home'))}.indexOf(h)>-1)location.replace(h==="home"?"/":"/"+h)})()</script>\n`;
 // A price offer that switches itself on and off (src/offer.json). Both prices are in the page; the class "ny" on <html> picks one.
 const offer = JSON.parse(read('offer.json'));
-const offerScript = `<script>window.OFF={p:${JSON.stringify(offer.prices)},tag:${JSON.stringify(offer.tag)},on:function(){var t=Date.now();return t>=${Date.parse(offer.from)}&&t<${Date.parse(offer.to)}}};if(OFF.on())document.documentElement.className="ny"</script>\n`;
-const priced = (html) => html.replace(/(<(p|span) class="p">|<dt>Price<\/dt><dd>)(£\d+)</g, (m, open, tag, p) => `${open}<span class="ny-off">${p}</span><span class="ny-only"><s><span class="vh">Normal price </span>${p}</s> <span class="nw"><span class="vh">Offer price </span>${offer.prices[p]}</span></span><`);
+const offerScript = `<script>window.OFF={p:${JSON.stringify(offer.prices)},tag:${JSON.stringify(offer.tag)},after:${JSON.stringify(offer.after)},on:function(){var t=Date.now();return t>=${Date.parse(offer.from)}&&t<${Date.parse(offer.to)}}};if(OFF.on())document.documentElement.className="ny"</script>\n`;
+const priced = (html) => html.replace(/(<(p|span) class="p">|<dt>Price<\/dt><dd>)(£\d+)</g, (m, open, tag, p) => `${open}<span class="ny-off">${p}</span><span class="ny-only"><span class="nw">${offer.prices[p]}</span> <small>${p} ${offer.after}</small></span><`);
 const header = read('header.html').trim(), footer = read('footer.html').trim(), chat = read('chat.html').trim();
 
 function render(id, p, body) {
