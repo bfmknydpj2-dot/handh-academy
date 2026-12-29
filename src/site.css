@@ -756,10 +756,8 @@ html:not(.ny) .ny-only,html.ny .ny-off{display:none!important}
 .fee .p span span,.pk .p span span{display:inline;color:inherit}
 .fee .p s,.pk .p s,dd s,.price s{font:400 var(--t3)/1 "DM Sans",system-ui,sans-serif;color:#545750;letter-spacing:0;text-decoration-thickness:1.5px}
 .fee .nw,.pk .nw{color:#A5463A}dd .nw{font-weight:600}
-/* A ticket: two holes punched where the stub tears off */
-.tk{--c:150px;--h:11px;display:grid;grid-template-columns:var(--c) 1fr;margin:30px 0 0;background:#F1E4C6;border-radius:18px;-webkit-mask:radial-gradient(circle at var(--c) 0,#0000 var(--h),#000 calc(var(--h) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at var(--c) 100%,#0000 var(--h),#000 calc(var(--h) + .5px)) bottom/100% 51% no-repeat;mask:radial-gradient(circle at var(--c) 0,#0000 var(--h),#000 calc(var(--h) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at var(--c) 100%,#0000 var(--h),#000 calc(var(--h) + .5px)) bottom/100% 51% no-repeat}
-.tk.gr{background:#DCE7DF;margin-top:44px;scroll-margin-top:24px}
-.tka{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 8px;border-right:2px dashed rgba(27,67,50,.32);font:500 var(--t5)/1.1 Cabin,system-ui,sans-serif;color:#19201C}.tka b{font-weight:500;font-size:2.7rem;line-height:1;letter-spacing:-.02em;color:#A5463A}.tk.gr .tka b{color:var(--g)}
-.tkb{padding:24px 30px 24px 28px}.tkb h2{margin:0 0 6px;font-size:var(--t6)}.tkb p{margin:0;max-width:62ch;line-height:1.55}.tkb .sm{margin-top:8px;font-size:var(--t2);color:#3B3F39}
-.tk+.fee{margin-top:26px}
-@media(max-width:599px){.tk{--c:104px;--h:9px}.tka b{font-size:2rem}.tka{font-size:var(--t4)}.tkb{padding:20px 18px 20px 20px}.pk .p .ny-only{flex-direction:column;align-items:flex-end;gap:5px}}
+/* The January offer on Prices: a red bus with an advert on its side, standing on the line above the prices */
+.nyo{margin:26px 0 0;line-height:0}.nyo svg{width:100%;max-width:400px;height:auto;display:block}.nyo+.fee{margin-top:0}
+.nyl{margin:26px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}.nyl b{font:500 var(--t7)/1.2 Cabin,system-ui,sans-serif;color:#A5463A}.nyl+.fee{margin-top:16px}
+.frd{margin:30px 0 0;padding-top:18px;border-top:1px solid rgba(27,67,50,.2);font-size:var(--t2);color:#545750;max-width:none;scroll-margin-top:24px}
+.soft .hnt{margin:-10px 0 18px;font-size:var(--t2);color:#545750}
