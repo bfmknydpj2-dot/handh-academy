@@ -1,0 +1,2 @@
+mug.wav: "Midlands_Bedfordshire_Dialect" from the Unmute Voice Donation Project (kyutai/tts-voices), CC0, free for any use.
+posh.wav: speaker p225 from the VCTK corpus, University of Edinburgh, CC BY 4.0. Credit is needed if it is used.
