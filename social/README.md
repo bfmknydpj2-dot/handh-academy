@@ -5,7 +5,7 @@ Make a video: `node social/funny-video.js video.json out stills`, look at `out/t
 Every file has `name`, `type`, `title`, `theme` (green, brick, night, cream) and `tune` (0 to 3). All are 1080x1920 and 17 seconds, with our own music and sounds. `social/funny/video-examples.json` has a good example of every type.
 
 - `mug`: our own character, a mug of tea with a face. Title under 45 letters. Exactly four `scenes` of {say, face}, each `say` under 34 letters. The last one has `"zoom": true` and is the joke. Faces: calm, happy, smug, side (looking away), sweat, shock, dead, cry.
-- `means`: four `pairs` of [what they say, what they mean], each under 34 letters. `left` and `right` change the two small labels.
+- `means`: three `pairs` of [what they say, what they mean], each under 34 letters. `left` and `right` change the two small labels.
 - `chat`: `who`, `status` and six `messages` of ["me" or "them", words]. Under 34 letters each is best. The last one is the joke.
 - `bars`: four `bars` of [label under 28 letters, number]. The last bar is the joke. `unit` changes the % sign. The mug reacts underneath. `faces` can change its five faces.
 - `search`: `query` under 22 letters and four or five `results` under 26 letters, stranger each time.
@@ -14,6 +14,13 @@ Every file has `name`, `type`, `title`, `theme` (green, brick, night, cream) and
 - `pause`: people press pause to get one of 13 or 17 `items` under 40 letters.
 
 VOICES ARE ALWAYS ON (Sabbir chose this on 30 December 2026: "The voice matched the energy of the video, the tone, the sarcasm, the humor"). Put `"voice": true` in every file and run `sh social/setup-voice.sh` once. The mug talks with its mouth moving, `chat` has two voices, `means` has a posh voice and the mug. It prints `voice ok` or `FIX` for every line. If a title is spoken too fast, add a short `spokenTitle` (under 20 letters for bars and means). A `mug` scene can have `spoken` when the spoken words should differ from the written ones. Do not change the voices, and never add a plain narrator. `pause` and `board` hardly speak, so they are not used in the daily plan.
+
+ACTING, THE MOST IMPORTANT PART. On 30 December 2026 Sabbir watched the first voices again and said they fell short: "it lacks the energy, the expression... match the energy with expression, make it sound like realistic voice expression". So every video needs an `act` list with one feeling for each spoken line, in the order they are spoken (title first, then each line; `chat` has no title line). Without it the kit prints FIX.
+- Feelings: calm, happy, excited, proud, smug, sarcastic, side (quiet, looking away), confused, sweat (nervous), panic, shock, dead (gives up), cry, whisper.
+- Act it like a comedian. Start normal, build the energy, then turn. The last line must feel the OPPOSITE of the line before it: panic then dead, happy then shock, proud then whisper. Never the same feeling twice in a row unless it is the joke. Match each feeling to what the words really mean, and to the face in a `mug` video.
+- The feeling can change inside a line: `[["You now own","side"],["a BOAT?!","shock"]]`. The words in the list are what is spoken. Use ! and ? and CAPITALS on the one word that matters. Do not cut a line into more than two pieces, or leave one short word alone.
+- Dry lines need time. Use three `pairs` in `means`, not four, so the punchline can breathe. Shorter lines are always better than faster lines. Keep the printed pace under 1.3.
+- After it is made, run `python3 social/listen.py video.mp4`. It writes the words that can really be heard. If a word is wrong or missing, change that line or its feeling and make it again. (Small slips like "all right" for "alright" are fine.)
 
 # Older picture posts
 

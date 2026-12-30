@@ -26,7 +26,46 @@
    }
   ],
   "voice": true,
-  "spokenTitle": "The phone rings. And it's in English."
+  "spokenTitle": "The phone rings. And it's in English.",
+  "act": [
+   [
+    [
+     "The phone rings.",
+     "calm"
+    ],
+    [
+     "And it's in ENGLISH!",
+     "panic"
+    ]
+   ],
+   [
+    [
+     "Hello?",
+     "happy"
+    ],
+    [
+     "Perfect. Very professional.",
+     "smug"
+    ]
+   ],
+   [
+    [
+     "They speak at 400 words a minute!",
+     "panic"
+    ]
+   ],
+   "happy",
+   [
+    [
+     "You now own",
+     "side"
+    ],
+    [
+     "a BOAT?!",
+     "shock"
+    ]
+   ]
+  ]
  },
  {
   "name": "meme-fun-alright-voice",
@@ -54,7 +93,33 @@
    }
   ],
   "voice": true,
-  "spokenTitle": "A British person asks: you alright?"
+  "spokenTitle": "A British person asks: you alright?",
+  "act": [
+   [
+    [
+     "A British person asks:",
+     "calm"
+    ],
+    [
+     "You alright?",
+     "happy"
+    ]
+   ],
+   "excited",
+   [
+    [
+     "They are still walking.",
+     "side"
+    ]
+   ],
+   "sweat",
+   [
+    [
+     "It was never a question.",
+     "dead"
+    ]
+   ]
+  ]
  },
  {
   "name": "meme-study-brain-voice",
@@ -81,7 +146,23 @@
    ]
   ],
   "voice": true,
-  "spokenTitle": "My B2 speaking test"
+  "spokenTitle": "My B2 speaking test",
+  "act": [
+   "excited",
+   "calm",
+   "happy",
+   "panic",
+   [
+    [
+     "A song",
+     "smug"
+    ],
+    [
+     "from 2009!",
+     "excited"
+    ]
+   ]
+  ]
  },
  {
   "name": "meme-fun-means-voice",
@@ -95,10 +176,6 @@
     "Bring food and water"
    ],
    [
-    "I’ll be there in a sec",
-    "I am in the shower"
-   ],
-   [
     "We’re nearly ready",
     "We have found one shoe"
    ],
@@ -108,7 +185,30 @@
    ]
   ],
   "voice": true,
-  "spokenTitle": "English to English"
+  "spokenTitle": "English to English",
+  "act": [
+   "excited",
+   "happy",
+   "dead",
+   "excited",
+   "side",
+   [
+    [
+     "Shall I put the kettle on?",
+     "happy"
+    ]
+   ],
+   [
+    [
+     "I have",
+     "side"
+    ],
+    [
+     "bad news.",
+     "dead"
+    ]
+   ]
+  ]
  },
  {
   "name": "meme-study-chat-voice",
@@ -144,7 +244,25 @@
     "You just did"
    ]
   ],
-  "voice": true
+  "voice": true,
+  "act": [
+   "confused",
+   "sarcastic",
+   "confused",
+   "smug",
+   [
+    [
+     "I don't GET it!",
+     "panic"
+    ]
+   ],
+   [
+    [
+     "You just did.",
+     "smug"
+    ]
+   ]
+  ]
  },
  {
   "name": "example-search",
@@ -160,7 +278,20 @@
    "<b>hide the last biscuit</b>",
    "<b>be the biscuit</b>"
   ],
-  "voice": true
+  "voice": true,
+  "act": [
+   "confused",
+   "calm",
+   "excited",
+   "side",
+   "whisper",
+   [
+    [
+     "Be the BISCUIT.",
+     "shock"
+    ]
+   ]
+  ]
  },
  {
   "name": "example-guess",
@@ -174,6 +305,28 @@
   ],
   "answer": 3,
   "reveal": "Sorry. It was over before you finished the sentence.",
-  "voice": true
+  "voice": true,
+  "act": [
+   [
+    [
+     "A British person says: I'll bear it in mind.",
+     "calm"
+    ],
+    [
+     "What will HAPPEN?",
+     "confused"
+    ]
+   ],
+   [
+    [
+     "Nothing. Ever.",
+     "dead"
+    ],
+    [
+     "Sorry. It was over before you finished the sentence.",
+     "smug"
+    ]
+   ]
+  ]
  }
 ]

@@ -57,7 +57,7 @@ for b,s in v['events']:
     elif s=='flap':[put(fx,b+k*.09,mar(1900+90*(k%3),.05),.10) for k in range(6)]
     elif s=='win':[put(fx,b+k*.17,bell(f),.34) for k,f in enumerate((1046.5,1318.5,1568))]
     elif s=='boom':
-        put(fx,b,boom,.85);i=int(b*B*SR);j=int((b+2.6)*B*SR);duck[i:j]=.10;k=int(.25*SR);duck[j:j+k]=np.linspace(.10,1,k)
+        put(fx,b,boom,.85);i=int((b-(.55 if v.get('voice') else 0))*B*SR);j=int((b+2.6)*B*SR);duck[i:j]=.02 if v.get('voice') else .10;k=int(.25*SR);duck[j:j+k]=np.linspace(.10,1,k)
 vo=np.zeros(n);vd=np.ones(n);fg=1
 if v.get('voice'):
     w=wave.open(v['voice']);vo[:]=np.resize(np.frombuffer(w.readframes(w.getnframes()),'<i2')/32768,n);w.close()

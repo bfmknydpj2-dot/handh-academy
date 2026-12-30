@@ -12,3 +12,4 @@ print('VIDEO 1, STUDY | kind:',k1,'| theme:',t1,'| tune:',(n//2)%4,'| idea:',(I[
 print('VIDEO 2, VIRAL | kind:',k2,'| theme:',t2,'| tune:',(n//2+2)%4,'| idea:',(I['fun'][n] if n<N else 'think of a completely new one'))
 if n>=N:print('WARNING: every idea on the list has been used once. Think of two completely new ideas, and tell Sabbir to ask for a new idea list in his main chat.')
 elif N-n<=7:print('NOTE: only',N-n,'days of ideas left, counting today. Tell Sabbir to ask for a new idea list in his main chat.')
+print('ACTING: Sabbir wants real energy and expression in the voices. Write an "act" list with a feeling for every spoken line, build up, and turn on the last line. Then check the words with social/listen.py. See ACTING in social/README.md.')
