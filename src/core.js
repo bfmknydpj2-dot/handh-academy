@@ -99,3 +99,7 @@ function go(k){L.forEach(function(x){x.hidden=x.getAttribute("data-for")!=k});B.
 B.forEach(function(x){x.onclick=function(){go(x.getAttribute("data-k"))}});document.querySelectorAll(".ckl input").forEach(function(x){var c=x.getAttribute("data-c");x.checked=!!S[c];x.onchange=function(){if(x.checked)S[c]=1;else delete S[c];try{localStorage.setItem("hhp_check",JSON.stringify(S))}catch(e){}}});go(new URLSearchParams(location.search).get("for")=="uk"?"uk":"english")})();
 
 document.querySelectorAll("[data-share]").forEach(function(b){b.onclick=function(){var u=location.origin+location.pathname,t=document.querySelector("h1").textContent,s=b.parentNode.querySelector("[role=status]");if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:t,text:t,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){s.textContent="Link copied. Paste it into WhatsApp or any message."},function(){s.textContent=u})}else s.textContent=u}});
+
+/* Home: the little bus drives along the road once, when it comes into view. Without scripts it is parked at the end. */
+(function(){var r=document.querySelector(".rt");if(!r||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+r.classList.add("wait");var o=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;o.disconnect();r.classList.remove("wait");r.classList.add("go")},{threshold:1});o.observe(r)})();
