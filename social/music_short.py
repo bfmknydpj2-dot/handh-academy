@@ -58,5 +58,9 @@ for b,s in v['events']:
     elif s=='win':[put(fx,b+k*.17,bell(f),.34) for k,f in enumerate((1046.5,1318.5,1568))]
     elif s=='boom':
         put(fx,b,boom,.85);i=int(b*B*SR);j=int((b+2.6)*B*SR);duck[i:j]=.10;k=int(.25*SR);duck[j:j+k]=np.linspace(.10,1,k)
-y=np.stack([mus[c][:n]*duck[:n]+fx[c][:n] for c in(0,1)]);d=np.arange(n)/SR;y*=np.clip(d/.01,0,1)*np.clip((total-d)/.5,0,1);y=np.tanh(y*1.15);y*=.89/np.abs(y).max()
+vo=np.zeros(n);vd=np.ones(n);fg=1
+if v.get('voice'):
+    w=wave.open(v['voice']);vo[:]=np.resize(np.frombuffer(w.readframes(w.getnframes()),'<i2')/32768,n);w.close()
+    e=np.convolve(np.abs(vo)[::441],np.ones(28)/28,'same');vd=np.interp(np.arange(n),np.arange(len(e))*441,1-.62*np.clip(e/.02,0,1));fg=.62
+y=np.stack([mus[c][:n]*duck[:n]*vd*(.8 if fg<1 else 1)+fx[c][:n]*fg+vo*1.75 for c in(0,1)]);d=np.arange(n)/SR;y*=np.clip(d/.01,0,1)*np.clip((total-d)/.5,0,1);y=np.tanh(y*1.15);y*=.89/np.abs(y).max()
 w=wave.open(O+'/mix.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((y.T*32767).astype('<i2').tobytes());w.close();json.dump(dict(total=total,beat=B),open(O+'/times.json','w'))

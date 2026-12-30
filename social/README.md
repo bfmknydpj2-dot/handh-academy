@@ -13,6 +13,8 @@ Every file has `name`, `type`, `title`, `theme` (green, brick, night, cream) and
 - `board`: a station board. Four or five `rows` of [time, words under 14 letters, "On time", "ok", new status under 11 letters], with `head`, `clock` and `note`.
 - `pause`: people press pause to get one of 13 or 17 `items` under 40 letters.
 
+Voices (only when the job says to use them): add `"voice": true`, run `sh social/setup-voice.sh` once, and the characters speak: the mug talks with its mouth moving, `chat` has two voices, `means` has a posh voice and the mug, `board` has a station announcer. It prints `voice ok` or `FIX`. If a title is spoken too fast, add a short `spokenTitle` (under 20 letters for bars and means). A `mug` scene can have `spoken` when the spoken words should differ. Never a plain narrator voice: Sabbir did not like it.
+
 # Older picture posts
 
 ## Funny pictures (the main style since 29 December 2026)
