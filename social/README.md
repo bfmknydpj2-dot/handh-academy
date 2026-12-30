@@ -8,12 +8,12 @@ Every file has `name`, `type`, `title`, `theme` (green, brick, night, cream) and
 - `means`: four `pairs` of [what they say, what they mean], each under 34 letters. `left` and `right` change the two small labels.
 - `chat`: `who`, `status` and six `messages` of ["me" or "them", words]. Under 34 letters each is best. The last one is the joke.
 - `bars`: four `bars` of [label under 28 letters, number]. The last bar is the joke. `unit` changes the % sign. The mug reacts underneath. `faces` can change its five faces.
-- `search`: `query` under 22 letters and four or five `results` under 34 letters, stranger each time.
+- `search`: `query` under 22 letters and four or five `results` under 26 letters, stranger each time.
 - `guess`: title, four `options` under 30 letters, `answer` 0 to 3, and a `reveal` line under 75 letters. Works for silly and real questions.
 - `board`: a station board. Four or five `rows` of [time, words under 14 letters, "On time", "ok", new status under 11 letters], with `head`, `clock` and `note`.
 - `pause`: people press pause to get one of 13 or 17 `items` under 40 letters.
 
-Voices (only when the job says to use them): add `"voice": true`, run `sh social/setup-voice.sh` once, and the characters speak: the mug talks with its mouth moving, `chat` has two voices, `means` has a posh voice and the mug, `board` has a station announcer. It prints `voice ok` or `FIX`. If a title is spoken too fast, add a short `spokenTitle` (under 20 letters for bars and means). A `mug` scene can have `spoken` when the spoken words should differ. Never a plain narrator voice: Sabbir did not like it.
+VOICES ARE ALWAYS ON (Sabbir chose this on 30 December 2026: "The voice matched the energy of the video, the tone, the sarcasm, the humor"). Put `"voice": true` in every file and run `sh social/setup-voice.sh` once. The mug talks with its mouth moving, `chat` has two voices, `means` has a posh voice and the mug. It prints `voice ok` or `FIX` for every line. If a title is spoken too fast, add a short `spokenTitle` (under 20 letters for bars and means). A `mug` scene can have `spoken` when the spoken words should differ from the written ones. Do not change the voices, and never add a plain narrator. `pause` and `board` hardly speak, so they are not used in the daily plan.
 
 # Older picture posts
 

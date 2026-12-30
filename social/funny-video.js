@@ -19,7 +19,7 @@ if(V.type==='means'){s(.2,2.7,'mug',t);V.pairs.forEach((x,i)=>{const z=i===V.pai
 if(V.type==='chat')V.messages.forEach((x,i)=>{const z=i===V.messages.length-1;s(3+i*4.2+(z?1.1:.15),z?6:3.9,x[0]==='me'?'mug':'friend',x[1],z?'smug':'')});
 if(V.type==='bars'){s(.2,3.1,'mug',t);V.bars.forEach((x,i)=>{const z=i===V.bars.length-1;s(z?5.6+i*4.6+1.1:3.7+i*4.6,z?6:4.2,'mug',x[0],z?'dead':i>1?'sweat':'calm')})}
 if(V.type==='search'){s(2,4.6,'mug',V.query);V.results.forEach((x,i)=>{const z=i===V.results.length-1;s(7.5+i*3.4+(z?1.1:.1),z?6:3.2,'mug',x,z?'dead':i>1?'sweat':'calm')})}
-if(V.type==='guess'){s(.3,9,'mug',t);s(20.8,10.4,'mug',V.options[V.answer]+'. '+(V.reveal||''),'side')}
+if(V.type==='guess'){s(.3,9,'mug',t);s(20.8,10.4,'mug',V.options[V.answer].replace(/\.$/,'')+'. '+(V.reveal||''),'side')}
 if(V.type==='board'){s(.3,3.8,'station',t);s(25.2,6.4,'station',V.note)}
 if(V.type==='pause')s(.3,6,'mug',t);
 fs.writeFileSync(M+'/say.json',JSON.stringify(SAY));console.log(execFileSync('python3',[path.join(__dirname,'speak.py'),M+'/say.json',M],{stdio:['ignore','pipe','ignore']}).toString().trim())}
