@@ -3,7 +3,7 @@ import json,sys,os,re,time,hashlib,warnings;warnings.filterwarnings('ignore')
 import numpy as np,torch,librosa,wave,pyworld as pw,sherpa_onnx as so
 from chatterbox.tts import ChatterboxTTS
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE);torch.set_num_threads(os.cpu_count() or 2)
-L=json.load(open(sys.argv[1]));O=sys.argv[2];R=os.environ.get('VOICE_REFS') or HERE+'/voices';TAKES=int(os.environ.get('TAKES','3'))
+L=json.load(open(sys.argv[1]));O=sys.argv[2];R=os.environ.get('VOICE_REFS') or HERE+'/voices';TAKES=int(os.environ.get('TAKES','2'))
 D=(os.environ.get('LISTEN_MODEL') or HERE+'/models/sherpa-onnx-whisper-base.en')+'/base.en-'
 ear=so.OfflineRecognizer.from_whisper(encoder=D+'encoder.int8.onnx',decoder=D+'decoder.int8.onnx',tokens=D+'tokens.txt',language='en',task='transcribe')
 m=ChatterboxTTS.from_pretrained('cpu');SR=44100;B=60/112;n=int(32*B*SR);out=np.zeros(n+SR*3)
