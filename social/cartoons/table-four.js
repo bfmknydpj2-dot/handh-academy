@@ -1,0 +1,27 @@
+// Used on 30 December 2026. An example, never use this joke again.
+module.exports={
+name:"video-2-funny-table-four",tune:2,
+// beat = when (there are 32, each about half a second), slot = how long it may last
+lines:[
+  {"beat": 0.3, "slot": 4.4, "who": "friend", "text": [["Table four said it was quite good.", "happy"]]},
+  {"beat": 4.9, "slot": 3.8, "who": "mug", "text": [["How did they say it?", "panic"]]},
+  {"beat": 9.0, "slot": 3.5, "who": "mug", "text": [["Oh! That's quite good!", "excited"]]},
+  {"beat": 12.9, "slot": 4.5, "who": "mug", "text": [["Or, yeah. It's... quite good.", "dead"]]},
+  {"beat": 17.8, "slot": 6, "who": "friend", "text": [["They said it, and then looked out of the window.", "side"]]},
+  {"beat": 26.0, "slot": 5.4, "who": "mug", "text": [["Right. Sell the restaurant.", "dead"]]}
+],
+sounds:[[0.2, "ding"], [4.7, "pop"], [8.9, "win"], [12.7, "low"], [17.6, "pop"], [24.4, "boom"]],
+stills:[2,4,7,11,16.5,18.5,22.5,25.4,28,31],
+show:(t,b)=>{const a=tk(t),T=title('When a British customer says “quite good”');
+ const pad=`<g transform="translate(0 -46) rotate(-8)"><rect x="-52" y="-70" width="104" height="130" rx="8" fill="#FFFDF6" ${S(7)}/><path d="M-30 -36H30M-30 -8H30M-30 20H8" ${S(6)} opacity=".5"/></g>`;
+ if(b<4.7)return cam(kitchen(t)+waitress({x:mix(-150,310,E(b/1.1)),y:1130,s:1.1,t,talk:a,mood:'happy',look:[12,0],armL:[8,-12],armR:[34,-165],itemR:pad})+chef({x:800,y:1150,s:1.04,t,mood:b<2.9?'calm':'panic',look:[-13,-2],armL:[24,-70+Math.sin(t*6)*12*(b<2.9?1:0)],armR:[14,-20]})+counter()+pot(700,1390,t),540,960,1+b*.006)+T+sub('“Table 4 said it was <b>quite good</b>!”',b-.2,{top:1440});
+ if(b<8.9){const d=b-4.7;return cam(kitchen(t)+chef({x:540,y:1120,s:1.62,t,talk:a,mood:'panic',hatY:-20*BK(d*1.4),armL:[118,58+Math.sin(t*20)*3],armR:[118,58+Math.cos(t*20)*3]}),540,930,1.02+.09*E(d/3),d<1.2?10*Math.exp(-d*3):0,b)+sub('“<b>How</b> did they SAY it?”',d-.1,{top:1440})}
+ const rays=(c1,c2,t)=>{let r=`<rect x="-200" y="-200" width="1500" height="2400" fill="${c1}"/>`;for(let i=0;i<14;i++){const p=(i/14)*6.283+t*.25,q=p+.224;r+=`<path d="M540 960L${540+1800*Math.cos(p)} ${960+1800*Math.sin(p)}L${540+1800*Math.cos(q)} ${960+1800*Math.sin(q)}Z" fill="${c2}"/>`}return r};
+ if(b<12.7){const d=b-8.9;return cam(rays('#2B7355','#378565',t)+chef({x:540,y:1130+Math.abs(Math.sin(t*6))*-16,s:1.5,t,talk:a,mood:'excited',armL:[128,30+Math.sin(t*8)*10],armR:[128,30-Math.sin(t*8)*10]}),540,960,1.02)+title('“Oh! That’s quite <b>GOOD</b>!”')+tag(540,1500,'= very good',"#DDBF80",(d-1.6)*1.2,-3)}
+ if(b<17.6){const d=b-12.7;let rn='';for(let i=0;i<40;i++){const x=(i*137)%1080,y=((i*211)+t*900)%1920;rn+=`<path d="M${x} ${y}l-8 46" stroke="#8FA3AE" stroke-width="5" opacity=".45"/>`}return cam(`<rect x="-100" y="-100" width="1300" height="2200" fill="#4A5B66"/>`+rn+chef({x:540,y:1160,s:1.5,t:t*.6,talk:a,mood:'dead',tilt:6,hatR:-6,armL:[4,-4],armR:[4,-4]}),540,960,1.02+d*.006)+title('“Yeah. It’s… quite good.”')+tag(540,1500,'= just OK',"#C6CED0",(d-3)*1.2,2)}
+ if(b<19.2){const d=b-17.6;return cam(kitchen(t)+chef({x:850,y:1190,s:1.0,t,mood:'panic',look:[-13,0],armL:[30,-150],armR:[30,-150]})+waitress({x:400,y:1100,s:1.35,t,talk:a,mood:'side',look:[-14,2],tilt:-4,armL:[8,-12],armR:[34,-160],itemR:pad}),540,950,1.02+d*.01)+sub('“They said it…',d-.1,{top:1440})}
+ if(b<24.2){const d=b-19.2;let rn='';for(let i=0;i<26;i++){const x=300+(i*97)%480,y=600+((i*173)+t*520)%440;rn+=`<path d="M${x} ${y}l-6 34" stroke="#DCE8EE" stroke-width="5" opacity=".7"/>`}
+  return cam(`<rect x="-100" y="-100" width="1300" height="2200" fill="#5E2A24"/><rect x="-100" y="1080" width="1300" height="24" fill="#DDBF80"/><clipPath id="wn"><rect x="290" y="590" width="500" height="450"/></clipPath><rect x="290" y="590" width="500" height="450" fill="#7E95A3"/><g clip-path="url(#wn)"><path d="M290 1040V900Q420 830 540 900T790 880V1040Z" fill="#4E7F5C"/>${rn}</g><rect x="290" y="590" width="500" height="450" fill="none" stroke="#FBF6EA" stroke-width="26"/><path d="M540 590V1040M290 815H790" stroke="#FBF6EA" stroke-width="14"/>`+crowd(3,{x:190,y:1170,s:.98,t,mood:'dead',look:[14,-9],tilt:9})+crowd(1,{x:890,y:1170,s:.98,t,mood:'side',look:[-14,-9],tilt:-9})+`<rect x="60" y="1390" width="960" height="70" rx="20" fill="#FBF6EA" ${S()}/><path d="M110 1460H970V1920H110Z" fill="#EFE3C7" ${S()}/><ellipse cx="300" cy="1392" rx="130" ry="26" fill="#fff" ${S(7)}/><path d="M220 1384q80 -70 160 0z" fill="#C9743A" ${S(7)}/><ellipse cx="780" cy="1392" rx="130" ry="26" fill="#fff" ${S(7)}/><path d="M700 1384q80 -70 160 0z" fill="#C9743A" ${S(7)}/><g transform="translate(540 1330)"><path d="M-46 60L0 -50L46 60Z" fill="#1F5A42" ${S(7)}/><text y="44" text-anchor="middle" font-family="Cab" font-weight="700" font-size="54" fill="#fff">4</text></g>`,540,970,1.02+d*.014)+sub('…and then <b>looked out of the window</b>.”',d-.05,{top:1440})}
+ const d=b-24.2,sh=d<1.3?14*Math.exp(-d*3.2):0,off=E((d-1)/1.1);
+ return cam(kitchen(t)+chef({x:540,y:1130,s:1.6,t,talk:a,mood:'dead',hatX:0,hat:off>0?'':'chef',armL:[6,-6],armR:off>0?[mix(130,22,off),mix(42,-128,off)]:[mix(6,130,E(d/1)),mix(-6,42,E(d/1))],itemR:off>0?`<g transform="translate(-10 130) scale(.62) rotate(${mix(0,10,off)})"><path d="M-92 -232L-100 -318Q-168 -330 -150 -398Q-120 -452 -62 -424Q-32 -480 32 -458Q70 -470 92 -426Q160 -438 152 -376Q148 -326 100 -318L92 -232Q0 -254 -92 -232Z" fill="#FFFDF6" ${S()}/></g>`:''}),540,930-d*5,1.0+d*.024,sh,b)+sub('“Right. <b>Sell the restaurant.</b>”',b-26,{top:1440})}
+};
