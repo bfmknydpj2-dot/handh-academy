@@ -93,7 +93,7 @@ function render(id, p, body) {
 ${id === 'home' ? oldLinks : ''}<title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
 <meta name="robots" content="${p.noindex ? 'noindex' : 'index,follow'}">
-${p.noindex ? '' : `<link rel="canonical" href="${address}">\n`}<meta name="theme-color" content="#1B4332">
+${p.noindex ? '' : `<link rel="canonical" href="${address}">\n`}<meta name="color-scheme" content="only light"><meta name="darkreader-lock"><meta name="theme-color" content="#1B4332">
 <link rel="icon" type="image/svg+xml" href="/icon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="H&amp;H Academy"><meta property="og:locale" content="en_GB">
 <meta property="og:url" content="${address}"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.description)}">
