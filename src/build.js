@@ -35,7 +35,7 @@ function talk() {
 const sheets = JSON.parse(read('sheets.json'));
 const pdfLink = (f) => { if (!fs.existsSync(path.join(SRC, 'static/downloads', f + '.pdf'))) throw new Error('Missing PDF ' + f); return `/downloads/${f}.pdf`; };
 const checksHtml = () => sheets.checks.map((c, n) => `<section class="ckl" data-for="${c.id}"${n ? ' hidden' : ''}><div class="ckh"><div><h2>${c.title}</h2><p>${c.sub}</p></div><a class="btn o" href="${pdfLink(c.file)}" download>Download PDF</a></div><div class="ckg">${c.parts.map(([h, L], i) => `<div class="panel soft"><h3>${h}</h3>${L.map((x, j) => `<label><input type="checkbox" data-c="${c.id}${i}${j}"><span>${x}</span></label>`).join('')}</div>`).join('')}</div></section>`).join('');
-const sheetArt = ['notes', 'speak', 'guard', 'cup'];
+const sheetArt = ['tower', 'nelson', 'number10', 'globe'];
 const sheetsHtml = () => '<nav class="rvn" aria-label="Sheets">' + sheets.sheets.map((s, i) => `<a href="#${s.id}"><img src="/images/art/spot-${sheetArt[i]}.webp" alt="" width="880" height="880"><b>${s.t}</b></a>`).join('') + '</nav><div class="rvs">' + sheets.sheets.map((s) => `<section id="${s.id}"><h2>${s.t}</h2><dl>${s.rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>`).join('') + '</div>';
 // Fonts travel inside this stylesheet, so text is never drawn before its font has arrived.
 const b64 = (f) => fs.readFileSync(path.join(SRC, 'fonts', f)).toString('base64');
